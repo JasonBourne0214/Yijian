@@ -1,0 +1,168 @@
+package cn.yiju.xiangqi;
+
+import java.util.Arrays;
+
+/** No stored skin or orientation required. Match the strokes independently of
+ * the palette, then learn the local colours only from an unambiguous board. */
+final class ColdBoard {
+    private static final String TYPES="rnbakcpRNBAKCP";
+    private static final int N=197;
+    private static final int[] X=new int[N],Y=new int[N];
+    private static final float[] NORM=new float[56];
+    static {
+        int k=0;
+        for(int y=-8;y<=8;y++)for(int x=-8;x<=8;x++)if(x*x+y*y<=64){
+            X[k]=x;Y[k++]=y;
+        }
+        for(int c=0;c<56;c++){
+            int sum=0;
+            for(int i=0;i<N;i++){
+                int a=GlyphWeights.FILTERS[N*c+i];sum+=a*a;
+            }
+            NORM[c]=(float)(1/Math.sqrt(sum));
+        }
+    }
+    private final int[] p;
+    private final int w,h;
+    private final boolean jj;
+    private final int[] green=new int[N],red=new int[N],patch=new int[21*21];
+    private final float[] score=new float[7];
+    private final float[] lift=new float[90],scale=new float[90];
+    private float dx,dy;
+    private int family;
+    private boolean palace;
+    private ColdBoard(int[] p,int w,int h,boolean jj){
+        this.p=p;this.w=w;this.h=h;this.jj=jj;
+    }
+    static AutoBoard find(int[] p,int w,int h,boolean jj){
+        return new AutoBoard.Finder(p,w,h,jj).midgame();
+    }
+    static AutoBoard find(int[] p,int w,int h,boolean jj,Vision.Grid lines,Vision.Grid opening){
+        ColdBoard reader=new ColdBoard(p,w,h,jj);
+        AutoBoard a=reader.check(lines);
+        if(a!=null)return a;
+        a=reader.check(opening);
+        if(a!=null)return a;
+        if(lines==null){
+            lines=Locator.find(p,w,h,true,true);
+            if(lines==null)return null;
+            a=reader.check(lines);
+            if(a!=null)return a;
+        }
+        float step=(lines.y1-lines.y0)/9;
+        for(int offset:new int[]{0,1,-1,2,-2}){
+            float shift=(offset+.035f)*step;
+            for(int pass=0;pass<2;pass++){
+                float inset=pass*.075f*step;
+                a=reader.check(new Vision.Grid(lines.x0,lines.y0+shift+inset,lines.x1,lines.y1+shift-inset));
+                if(a!=null)return a;
+            }
+        }
+        return null;
+    }
+    private AutoBoard check(Vision.Grid g){
+        if(!Vision.valid(g,w,h)||g.x1-g.x0<Math.min(w,h*.9f)*.62f)return null;
+        dx=(g.x1-g.x0)/8;dy=(g.y1-g.y0)/9;
+        family=jj?14:0;
+        char[] b=new char[90];
+        Arrays.fill(b,'.');Arrays.fill(lift,0);Arrays.fill(scale,1);
+        // Reject other screens and rank aliases before scanning the rest.
+        int kings=0;
+        for(int start=0;start<=63;start+=63){
+            int seen=0;
+            for(int j=0;j<9;j++){
+                int i=start+3+j%3+9*(j/3);
+                char c=b[i]=cell(g,i);
+                if(c=='?')return null;
+                if(c=='k'||c=='K'){
+                    int bit=c=='k'?1:2;
+                    if(seen!=0||(kings&bit)!=0)return null;
+                    kings|=bit;seen++;
+                }
+            }
+            if(seen!=1)return null;
+        }
+        boolean bottom=false;
+        for(int i=0;i<90;i++){
+            if(!((i<27||i>=63)&&i%9>=3&&i%9<=5))b[i]=cell(g,i);
+            if(b[i]=='?')return null;
+            if(i<27&&b[i]=='k')bottom=true;
+        }
+        char[] normalized=b;
+        if(!bottom){
+            normalized=new char[90];
+            for(int i=0;i<90;i++)normalized[i]=b[89-i];
+        }
+        boolean canRed=Engine.validate(normalized,true)==null;
+        if(!canRed&&Engine.validate(normalized,false)!=null)return null;
+        Vision.Model learned=Vision.midgame(p,w,h,g,b,lift,scale);
+        if(learned==null)return null;
+        Vision.Scan scan=Vision.read(p,w,h,g,learned,jj);
+        if(!Arrays.equals(b,scan.board))return null;
+        for(boolean u:scan.unsure)if(u)return null;
+        // The session or photo reader resolves the turn separately.
+        return new AutoBoard(g,learned,scan,bottom,canRed);
+    }
+    private float contrast,best,second;
+    private char choice;
+    private static final float[][] EXTRA={{0,.91f},{0,1.10f},{-.16f,1.14f},{-.35f,1.14f},{0,1.26f}};
+    private char cell(Vision.Grid g,int i){
+        float x=g.x0+dx*(i%9),y=g.y0+dy*(i/9);
+        palace=(i<27||i>=63)&&i%9>=3&&i%9<=5;
+        classify(x,y,1);
+        if(contrast<21)return '.';
+        if(best>.54f&&best-second>.043f)return choice;
+        float normal=best,sd=contrast;
+        if(!jj&&sd<34&&normal<.41f)return '.';
+        for(float[] alt:EXTRA){
+            classify(x,y+dy*alt[0],alt[1]);
+            if(contrast>=19&&best>Math.max(.57f,normal+.030f)&&best-second>.069f){
+                if(alt[0]!=0||alt[1]>1.2f){lift[i]=alt[0];scale[i]=alt[1];}
+                return choice;
+            }
+        }
+        return sd<31&&normal<.44f?'.':'?';
+    }
+    // Zero-mean correlation separates stroke shape from brightness.
+    // The ivory/charcoal bank also covers light strokes on dark discs.
+    private void classify(float x,float y,float zoom){
+        best=second=contrast=0;choice='.';Arrays.fill(score,0);
+        float sx=dx*zoom/25,sy=dy*zoom/25;
+        int base=-1;
+        for(int j=-10;j<=10;j++)for(int i=-10;i<=10;i++)
+            patch[21*(10+j)+10+i]=Vision.sample(p,w,h,x+i*sx,y+j*sy);
+        for(int oy=-2;oy<=2;oy++)for(int ox=-2;ox<=2;ox++){
+            int sum=0,squares=0,chroma=0,warmth=0;
+            for(int k=0;k<N;k++){
+                int rgb=patch[21*(10+Y[k]+oy)+10+X[k]+ox];
+                int a=green[k]=rgb>>8&255;red[k]=rgb>>16;
+                sum+=a;squares+=a*a;chroma+=red[k]-a;warmth+=a-(rgb&255);
+            }
+            int mean=(sum+N/2)/N;
+            float variance=squares/(float)N-(sum/(float)N)*(sum/(float)N);
+            if(variance<1)continue;
+            float sd=(float)Math.sqrt(variance);
+            if(ox==0&&oy==0)contrast=sd;
+            if(sd<13)continue;
+            int count=0,ink=0;
+            for(int k=0;k<N;k++){
+                green[k]-=mean;
+                if(green[k]<-sd*.5f){count++;ink+=red[k]-mean-green[k];}
+            }
+            if(count<12)continue;
+            boolean isRed=ink>count*45||ink>count*26&&ink>count*(chroma/N+6);
+            boolean ivory=!jj&&warmth<N*23;
+            int group=(ivory?28:family)+(isRed?7:0);
+            float norm=(float)(1/Math.sqrt(variance*N));
+            for(int bank=0;bank<(jj?2:1);bank++,group+=28)for(int c=0;c<7;c++){
+                if(!palace&&(c==3||c==4))continue;
+                int dot=0,kernel=(group+c)*N;
+                for(int k=0;k<N;k++)dot+=green[k]*GlyphWeights.FILTERS[kernel+k];
+                float value=dot*NORM[group+c]*norm;
+                if(value>score[c])score[c]=value;
+                if(value>best){best=value;choice=TYPES.charAt(group%14+c);base=c;}
+            }
+        }
+        for(int c=0;c<7;c++)if(c!=base)second=Math.max(second,score[c]);
+    }
+}

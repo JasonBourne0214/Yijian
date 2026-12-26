@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cn.yiju.xiangqi'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cn.yiju.xiangqi.next'
+        minSdk 26
+        targetSdk 35
+        versionCode 7
+        versionName '0.7.0'
+    }
+    sourceSets.main.assets.srcDir '../web'
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ["**/libpikafish.so"]
+        }
+    }
+    androidResources { noCompress += ["nnue"] }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

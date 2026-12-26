@@ -1,0 +1,18 @@
+Replayed 16 games in 8 color-swapped pairs. All FENs, players and stop conditions match.
+Pikafish perft 1 validated 54 setup plies and 838 played plies.
+Opening 1 Central cannon, Pika red, 29 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 1 Central cannon, Pika black, 48 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 2 Vanguard pawn, Pika black, 58 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 2 Vanguard pawn, Pika red, 37 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 3 Flying elephant, Pika red, 73 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 3 Flying elephant, Pika black, 52 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 4 Opposing cannons, Pika black, 48 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 4 Opposing cannons, Pika red, 37 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 5 Flank rook sortie, Pika red, 61 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 5 Flank rook sortie, Pika black, 67 post-opening plies: unresolved: third occurrence legal replies = 2 checked = True
+Opening 6 Edge horse, Pika black, 66 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 6 Edge horse, Pika red, 95 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 7 Cannon for horse, Pika red, 38 post-opening plies: unresolved: third occurrence legal replies = 1 checked = True
+Opening 7 Cannon for horse, Pika black, 34 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 8 Early pawn concession, Pika black, 40 post-opening plies: Pikafish checkmate legal replies = 0 checked = True
+Opening 8 Early pawn concession, Pika red, 55 post-opening plies: Pikafish checkmate legal replies = 0 checked = True

@@ -1,0 +1,88 @@
+First certain 90/90 NEW, frames from 1, tick=100ms, limit=25
+rookie/home cold=2 awayFalse=0/8 return=2
+rookie/home+shift cold=2 awayFalse=0/8 return=2
+rookie/same cold=2 awayFalse=0/8 return=2
+rookie/down+57 cold=2 awayFalse=0/8 return=2
+rookie/ply1 cold=2 awayFalse=0/8 return=2
+wood/home cold=2 awayFalse=0/8 return=2
+wood/home+shift cold=2 awayFalse=0/8 return=2
+wood/same cold=2 awayFalse=0/8 return=2
+wood/down+50 cold=2 awayFalse=0/8 return=2
+wood/ply1 cold=2 awayFalse=0/8 return=2
+jj-play/home cold=2 awayFalse=0/8 return=2
+jj-play/home+shift cold=2 awayFalse=0/8 return=2
+jj-play/same cold=2 awayFalse=0/8 return=2
+jj-play/down+34 cold=2 awayFalse=0/8 return=2
+xm1718610304943_3 exact=15/15 missed=0 wrong=0
+xm1752731536059_3 deferred 3
+xm1752731536059_3 deferred 17
+xm1752731536059_3 exact=15/17 missed=2 wrong=0
+j0-1 exact=1/1 missed=0 wrong=0
+j0-2 exact=1/1 missed=0 wrong=0
+jj-play frame 17 39?. 40?. 41?. 48?. 49?. 50?.
+jj-play frame 18 39?. 40?. 41?. 48?. 49?. 50?.
+jj-play frames=788 grid=true exact=111/788 uncertain=677 wrong=0 seen=1/1 off-sequence=0 after=696 raisedRook=689/689
+wood lifted 27 exact=true
+wood off-sequence 42 rnbakabnr..........c.....c.p.p.p.p.p..................P.P.P.P.P.C................RNBAKABNR
+wood lifted 708 exact=true
+wood off-sequence 717 r.bakabr...........cn...nc.p.p.p.p.p..................P.P.P.P.P....C.N...........RNBAKABR.
+wood frames=727 grid=true exact=8/8 uncertain=0 wrong=0 seen=8/8 off-sequence=2 after=-1 raisedRook=0/0
+rookie off-sequence 111 RNBAKAB.R..........C.....C.P.P.P...P......P....p......p...p.p.p.c..b..c..........rn.akabnr
+rookie off-sequence 141 RNBAKAB.R..........C....C..P.P.P...P.....NP....p......p...p.p.p.c..b..c....n.....r..akabnr
+rookie off-sequence 142 RNBAKAB.R..........C...C...P.P.P...P.....NP....p......p...p.p.p.c..b..c....n.....r..akabnr
+rookie frame 359 21?. 22?. 23?P 30?. 31!. 32?. 39?. 40?. 41?.
+rookie frame 712 21?. 22?. 23?. 30?. 31!. 32?. 39?. 40?. 41?.
+rookie frame 729 21?. 22?. 23?. 30?. 31!. 32?. 39?. 40?. 41?.
+rookie frame 741 21?. 22?. 23?. 30?. 31!. 32?. 39?. 40?. 41?.
+rookie frames=904 grid=true exact=55/59 uncertain=4 wrong=0 seen=55/59 off-sequence=19 after=888 raisedRook=0/0
+t5-1 exact=1/1 missed=0 wrong=0
+t5-3 exact=1/1 missed=0 wrong=0
+t6-5 deferred 1
+t6-5 deferred 17
+t6-5 exact=7/9 missed=2 wrong=0
+cold reader xm1718610304943_3.gif#6 miss
+cold reader xm1718610304943_3.gif#23 miss
+cold reader xm1718610304943_3.gif#24 miss
+cold xm1718610304943_3.gif  attempts=27 exact=17 missed=10 uncertain=0 wrong=0
+cold reader xm1752731536059_3.gif#8 miss
+cold reader xm1752731536059_3.gif#21 miss
+cold reader xm1752731536059_3.gif#24 miss
+cold xm1752731536059_3.gif  attempts=24 exact=16 missed=8 uncertain=0 wrong=0
+cold reader jj-play.mp4#85 miss
+cold reader jj-play.mp4#200 miss
+cold reader jj-play.mp4#540 miss
+cold jj-play.mp4            attempts=18 exact=8 missed=10 uncertain=0 wrong=0
+cold j0-1.gif               attempts=9 exact=6 missed=3 uncertain=0 wrong=0
+cold j0-2.gif               attempts=9 exact=6 missed=3 uncertain=0 wrong=0
+cold rookie.mp4             attempts=18 exact=18 missed=0 uncertain=0 wrong=0
+cold wood.mp4               attempts=15 exact=13 missed=2 uncertain=0 wrong=0
+cold t5-1.gif               attempts=9 exact=9 missed=0 uncertain=0 wrong=0
+cold t5-3.gif               attempts=12 exact=12 missed=0 uncertain=0 wrong=0
+cold reader t6-5.gif#24 miss
+cold t6-5.gif               attempts=15 exact=8 missed=7 uncertain=0 wrong=0
+cold 90%                    attempts=52 exact=30 missed=22 uncertain=0 wrong=0
+cold 100%                   attempts=52 exact=42 missed=10 uncertain=0 wrong=0
+cold 150%                   attempts=52 exact=41 missed=11 uncertain=0 wrong=0
+cold all boards             attempts=156 exact=113 missed=43 uncertain=0 wrong=0
+cold BoardReader 100%       attempts=52 exact=42 missed=10 uncertain=0 wrong=0
+cold non-game attempts=36 false-positive=0
+TT session, simulated frames: same board 2, changed seat and board 3, idle/timeout/interrupt/lift/unmarked OK
+JJ session, simulated frames: same board 2, changed seat and board 3, idle/timeout/interrupt/lift/unmarked OK
+JJ 25fps start+0: 788 frames, 148 requests, first stable=6, visible during overlay=4/679, first stable after overlay=697, confirmed=21, lost=52, undecided=0, wrong=0
+wood 25fps start+0 requests=177 confirmed=140 distinct=7/8 after overlay=-1 unknown=0 wrong=0 missing=[7] plies=[0, 1, 2, 3, 4, 5, 6]
+rookie 25fps start+0 requests=350 confirmed=159 distinct=55/59 after overlay=889 unknown=0 wrong=0 missing=[23, 49, 50, 51] plies=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56, 57, 58]
+JJ 25fps start+1: 788 frames, 146 requests, first stable=7, visible during overlay=0/679, first stable after overlay=698, confirmed=20, lost=50, undecided=0, wrong=0
+wood 25fps start+1 requests=175 confirmed=140 distinct=7/8 after overlay=-1 unknown=0 wrong=0 missing=[7] plies=[0, 1, 2, 3, 4, 5, 6]
+rookie 25fps start+1 requests=351 confirmed=158 distinct=55/59 after overlay=889 unknown=0 wrong=0 missing=[23, 49, 50, 51] plies=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56, 57, 58]
+JJ 25fps start+2: 788 frames, 148 requests, first stable=8, visible during overlay=1/679, first stable after overlay=698, confirmed=20, lost=56, undecided=0, wrong=0
+wood 25fps start+2 requests=179 confirmed=138 distinct=7/8 after overlay=-1 unknown=0 wrong=0 missing=[7] plies=[0, 1, 2, 3, 4, 5, 6]
+rookie 25fps start+2 requests=353 confirmed=157 distinct=55/59 after overlay=889 unknown=0 wrong=0 missing=[23, 49, 50, 51] plies=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56, 57, 58]
+JJ 25fps start+3: 788 frames, 148 requests, first stable=9, visible during overlay=2/679, first stable after overlay=697, confirmed=20, lost=54, undecided=0, wrong=0
+wood 25fps start+3 requests=174 confirmed=140 distinct=7/8 after overlay=-1 unknown=0 wrong=0 missing=[7] plies=[0, 1, 2, 3, 4, 5, 6]
+rookie 25fps start+3 requests=352 confirmed=157 distinct=55/59 after overlay=889 unknown=0 wrong=0 missing=[23, 49, 50, 51] plies=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56, 57, 58]
+JJ 25fps start+4: 788 frames, 147 requests, first stable=10, visible during overlay=3/679, first stable after overlay=698, confirmed=20, lost=52, undecided=0, wrong=0
+wood 25fps start+4 requests=174 confirmed=140 distinct=7/8 after overlay=-1 unknown=0 wrong=0 missing=[7] plies=[0, 1, 2, 3, 4, 5, 6]
+rookie 25fps start+4 requests=349 confirmed=158 distinct=55/59 after overlay=889 unknown=0 wrong=0 missing=[23, 49, 50, 51] plies=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56, 57, 58]
+JJ 25fps start+5: 788 frames, 147 requests, first stable=11, visible during overlay=4/679, first stable after overlay=697, confirmed=20, lost=52, undecided=0, wrong=0
+wood 25fps start+5 requests=176 confirmed=139 distinct=7/8 after overlay=-1 unknown=0 wrong=0 missing=[7] plies=[0, 1, 2, 3, 4, 5, 6]
+rookie 25fps start+5 requests=350 confirmed=157 distinct=55/59 after overlay=889 unknown=0 wrong=0 missing=[23, 49, 50, 51] plies=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56, 57, 58]

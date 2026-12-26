@@ -1,0 +1,28 @@
+Opening 1 h2e2 h9g7 h0g2 i9h9 i0h0 b9c7 c3c4 g6g5 b0c2 h7i7 -> r1bakabr1/9/1cn3n1c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1
+Opening 2 c3c4 b7c7 h2e2 h9g7 h0g2 g6g5 -> rnbakab1r/9/2c3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2C1N2/9/RNBAKAB1R w - - 0 1
+Opening 3 c0e2 g6g5 h0g2 b9c7 c3c4 h9g7 -> r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2B1NC1/9/RN1AKAB1R w - - 0 1
+Opening 4 h2e2 b7e7 h0g2 b9c7 i0h0 a9b9 b0c2 h9g7 -> 1rbakab1r/9/2n1c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1
+Opening 5 a3a4 g6g5 a4a5 a6a5 a0a5 h9g7 -> rnbakab1r/9/1c4nc1/2p1p3p/R5p2/9/2P1P1P1P/1C5C1/9/1NBAKABNR w - - 0 1
+Opening 6 b0a2 h7e7 a0b0 h9g7 b2b6 b9c7 -> r1bakab1r/9/1cn1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/N6C1/9/1RBAKABNR w - - 0 1
+Opening 7 b2b9 a9b9 h0g2 b7e7 c0e2 h9g7 -> 1rbakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/4B1NC1/9/RN1AKAB1R w - - 0 1
+Opening 8 c3c4 h7e7 c4c5 c6c5 b0c2 b9c7 -> r1bakabnr/9/1cn1c4/p3p1p1p/2p6/9/P3P1P1P/1CN4C1/9/R1BAKABNR w - - 0 1
+Engine: Pikafish dev-20261224-74587598 / single-thread / 16 MiB hash / 120 ms each
+Opening 1 Central cannon, Pika red, 29 post-opening plies: Pikafish checkmate. Final FEN r1bakab2/1R2n4/2PN2n2/p3p3p/9/4P4/P7P/2C1C4/4Ap3/2BAK1c2 b - - 0 1
+Opening 1 Central cannon, Pika black, 48 post-opening plies: Pikafish checkmate. Final FEN 4ka3/1P2a4/4bc3/4R3p/6p2/9/4P1P1P/4r4/2nCN4/1c1AKA3 w - - 0 1
+Opening 2 Vanguard pawn, Pika black, 58 post-opening plies: Pikafish checkmate. Final FEN 2b1kab2/4c4/9/9/4P1p1P/9/2p6/B4nN2/9/3AKAB2 w - - 0 1
+Opening 2 Vanguard pawn, Pika red, 37 post-opening plies: Pikafish checkmate. Final FEN 4kR3/3na4/3rb3b/p3C4/9/2p6/P3P1P1p/9/4AK3/2BA2B2 b - - 0 1
+Opening 3 Flying elephant, Pika red, 73 post-opening plies: Pikafish checkmate. Final FEN 4ka2C/4aR3/2r2cR2/p1p6/8p/2P5n/P3P4/4B4/9/3AKAB2 b - - 0 1
+Opening 3 Flying elephant, Pika black, 52 post-opening plies: Pikafish checkmate. Final FEN 1r1akab2/9/4c4/3P5/1P6P/6B2/1c2Nr3/2n6/4A1n2/R3KA1C1 w - - 0 1
+Opening 4 Opposing cannons, Pika black, 48 post-opening plies: Pikafish checkmate. Final FEN C1bakab2/9/9/2p6/2n6/9/P7P/B2r1A3/3R4c/3K2r2 w - - 0 1
+Opening 4 Opposing cannons, Pika red, 37 post-opening plies: Pikafish checkmate. Final FEN 2bakR3/4n4/4c3b/p1p1C4/6p2/2P6/P3P4/5K2C/4A4/2BA2p2 b - - 0 1
+Opening 5 Flank rook sortie, Pika red, 61 post-opening plies: Pikafish checkmate. Final FEN 5k3/1C7/9/9/9/5R3/2P5P/4K4/9/5AB2 b - - 0 1
+Opening 5 Flank rook sortie, Pika black, 67 post-opening plies: unresolved: third occurrence. Final FEN 2ba1k1RN/4a4/4br3/2p5p/c3P4/2P3C2/4c3P/4B4/2nCN4/3AKA3 b - - 0 1
+Opening 6 Edge horse, Pika black, 66 post-opening plies: Pikafish checkmate. Final FEN 2b1kab2/9/9/p1p5p/9/P3C1P1P/2P6/6n2/4p4/3rNKB2 w - - 0 1
+Opening 6 Edge horse, Pika red, 95 post-opening plies: Pikafish checkmate. Final FEN 3ak4/4a2N1/3N5/9/9/2P6/1p6P/5A3/9/4K4 b - - 0 1
+Opening 7 Cannon for horse, Pika red, 38 post-opening plies: unresolved: third occurrence. Final FEN 2ba1kb1N/4a4/9/p1p5p/6p2/2P6/P7P/4C4/9/2RAKrB2 w - - 0 1
+Opening 7 Cannon for horse, Pika black, 34 post-opening plies: Pikafish checkmate. Final FEN 3k1ab2/9/6n2/p1p1p3p/2P3p2/P8/4c1P1P/2c1B4/4N4/3rKAB2 w - - 0 1
+Opening 8 Early pawn concession, Pika black, 40 post-opening plies: Pikafish checkmate. Final FEN 3k1ab2/4a4/9/p7p/4pn1R1/1c4B2/P1p1c3P/4C4/4A4/3rKAB2 w - - 0 1
+Opening 8 Early pawn concession, Pika red, 55 post-opening plies: Pikafish checkmate. Final FEN 1CbRk4/4n4/4b4/p3p3p/6p2/9/4c3n/B3B4/9/3K5 b - - 0 1
+Pika W=14 L=0 unresolved=2, 100.62s playing, 106.17s including warmup
+Pikafish: 422 plies, mean 121.28 ms, median 121.92 ms, p95 157.57 ms
+Java: 416 plies, mean 110.92 ms, median 122.33 ms, p95 153.52 ms

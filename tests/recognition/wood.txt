@@ -1,0 +1,14 @@
+# https://game.xiaomi.com/viewpoint/1400711184_1745142461946_100
+# https://video.kts.g.mi.com/ultra/d2fb183fa0873023096037516534978b.mp4
+# ffmpeg -i URL -t 29 -an -c:v copy -fs 4500000 wood.mp4
+# 1080x1920 25fps first_frame=0 last_frame=726; red bottom, intersection TL=(141,364), BR=(928,1272)
+# ply frame fromX fromY toX toY; screen coordinates (0,0) top-left (8,9) bottom-right; 0: standard starting position
+# 27: red cannon selected at (7,7), 478: red rook settling at (7,9), 708: red cannon selected at (1,7). 726: red cannon landed at (3,7), still enlarged.
+0 0 -1 -1 -1 -1
+1 66 7 7 4 7
+2 150 1 0 2 2
+3 397 7 9 6 7
+4 450 7 0 6 2
+5 500 8 9 7 9
+6 650 8 0 7 0
+7 726 1 7 3 7

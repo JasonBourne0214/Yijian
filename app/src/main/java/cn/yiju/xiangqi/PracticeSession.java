@@ -1,0 +1,246 @@
+package cn.yiju.xiangqi;
+
+import android.graphics.PixelFormat;
+import android.hardware.display.VirtualDisplay;
+import android.media.Image;
+import android.media.ImageReader;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.os.SystemClock;
+import java.util.Arrays;
+
+/** One capture surface and one decoder per explicit, visible practice session. */
+final class PracticeSession {
+    interface Listener {
+        boolean dragging();
+        boolean away();
+        boolean hasArrow();
+        void refresh();
+        void moving();
+        void lost(String why);
+        void uncertain(boolean bottom);
+        void steady(Match board);
+        void pause(String why);
+    }
+    private final Handler main=new Handler(Looper.getMainLooper());
+    private final VirtualDisplay display;
+    private final ImageReader reader;
+    private final HandlerThread thread=new HandlerThread("PracticeVision");
+    private final Handler vision;
+    private final Listener listener;
+    private final Match.Setup setup;
+    private final int width,height;
+    private final BoardReader scanner;
+    private final CaptureTiming timing=new CaptureTiming();
+    private Vision.Grid savedGrid;
+    private Vision.Model savedModel;
+    private boolean savedBottom,connected,holding,offBoard;
+    private volatile boolean stopped;
+    private int timeouts,misses,confirmedSource=-1;
+    private Match trusted,unknown,confirm;
+    private int confirmTurn,confirmSource;
+    private Vision.Model confirmModel;
+    boolean player;
+
+    PracticeSession(VirtualDisplay display,int w,int h,Match.Setup setup,Listener listener){
+        this.display=display;this.listener=listener;this.setup=setup;
+        width=w;height=h;
+        Vision.Model[] known=setup.models();
+        savedGrid=known.length>0?setup.savedGrid(w,h):null;
+        savedModel=known.length>0?known[0]:null;
+        savedBottom=setup.bottom();
+        scanner=new BoardReader(w,h,setup.jj,savedGrid,known);
+        reader=ImageReader.newInstance(w,h,PixelFormat.RGBA_8888,3);
+        thread.start();vision=new Handler(thread.getLooper());
+        reader.setOnImageAvailableListener(this::receive,vision);
+        schedule(120);
+    }
+    private final Runnable sampleTask=this::sample;
+    private void schedule(int delay){
+        main.removeCallbacks(sampleTask);
+        if(!stopped)main.postDelayed(sampleTask,delay);
+    }
+    private int fastRetry(){
+        int delay=timing.unsettled(SystemClock.elapsedRealtime(),false);
+        return offBoard?Math.max(70,delay):delay;
+    }
+    private void invalidate(boolean locate){
+        timing.interrupt(locate);main.removeCallbacks(timeout);
+        confirm=unknown=null;
+    }
+    void screenChanged(){
+        if(stopped)return;
+        invalidate(false);
+        if(!hold())schedule(0);
+    }
+    // Ignore in-flight images during drags, appearance edits or a return to our own app.
+    private boolean hold(){
+        boolean away=listener.away();
+        if(away||listener.dragging()){
+            if(away&&!offBoard){listener.lost("等棋盘");offBoard=true;}
+            if(!holding)invalidate(false);
+            holding=true;
+            schedule(100);return true;
+        }
+        if(!holding)return false;
+        holding=false;timing.active(SystemClock.elapsedRealtime());listener.moving();return false;
+    }
+    private final Runnable timeout=this::timedOut;
+    private void timedOut(){
+        if(stopped)return;
+        int left=timing.timeout(SystemClock.elapsedRealtime());
+        if(left<0)return;
+        if(left>0){main.postDelayed(timeout,left);return;}
+        if(hold())return;
+        listener.lost("等画面");offBoard=true;confirm=unknown=null;
+        schedule(++timeouts>2?280:80);
+    }
+    private void sample(){
+        if(stopped||hold())return;
+        try{
+            timing.begin(SystemClock.elapsedRealtime(),!listener.hasArrow());
+            if(!connected){display.setSurface(reader.getSurface());connected=true;}
+            listener.refresh();
+            main.postDelayed(timeout,CaptureTiming.FRAME_MS);
+        }catch(RuntimeException|OutOfMemoryError ex){listener.pause("屏幕读取中断");}
+    }
+    private void receive(ImageReader source){
+        if(stopped)return;
+        CaptureTiming.Request request=timing.peek();
+        boolean claimed=false;
+        try(Image frame=source.acquireLatestImage()){
+            if(frame==null||!timing.claim(request))return;
+            claimed=true;
+            if(request.relocate)scanner.relocate();
+            else if(request.restart)scanner.restart();
+            Image.Plane plane=frame.getPlanes()[0];
+            if(plane.getPixelStride()!=4)throw new IllegalArgumentException();
+            BoardReader.Reading reading=scanner.read(plane.getBuffer(),plane.getRowStride(),
+                    SystemClock.elapsedRealtime(),request.marks,request.rapid);
+            deliver(request,reading);
+        }catch(RuntimeException ex){
+            if(claimed)deliver(request,new BoardReader.Reading(BoardReader.MISSING));
+        }catch(OutOfMemoryError ex){
+            main.post(()->{if(!stopped)listener.pause("内存不足");});
+        }
+    }
+    private void deliver(CaptureTiming.Request request,BoardReader.Reading reading){
+        main.post(()->{
+            if(stopped||!timing.complete(request))return;
+            main.removeCallbacks(timeout);timeouts=0;
+            if(!hold())accept(reading);
+        });
+    }
+    private void retry(boolean lost,int delay){
+        vision.post(()->scanner.retry(lost));schedule(delay);
+    }
+    private void missing(){
+        confirm=unknown=null;offBoard=true;
+        listener.lost(++misses<3?"正在找盘":setup.ready()?"等棋盘恢复":"等棋盘清晰");
+        retry(true,fastRetry());
+    }
+    void relocate(){
+        if(stopped||listener.away()||listener.dragging())return;
+        invalidate(true);offBoard=true;
+        listener.moving();schedule(0);
+    }
+    private boolean sameGrid(Vision.Grid a,Vision.Grid b){
+        return a==b||a!=null&&b!=null&&Math.abs(a.x0-b.x0)<1.6f&&Math.abs(a.y0-b.y0)<1.6f
+            &&Math.abs(a.x1-b.x1)<1.6f&&Math.abs(a.y1-b.y1)<1.6f;
+    }
+    private void verified(BoardReader.Reading frame,Match m){
+        if(savedModel!=frame.model||!sameGrid(savedGrid,m.grid)||savedBottom!=m.bottom){
+            setup.save(width,height,m.grid,m.bottom,savedModel==frame.model?null:frame.model);
+            savedModel=frame.model;savedGrid=m.grid;savedBottom=m.bottom;
+        }
+        vision.post(()->scanner.verified(frame.model));
+        if(offBoard||misses>0)timing.active(SystemClock.elapsedRealtime());
+        misses=0;offBoard=false;
+    }
+    private void publish(Match m,int source){
+        long now=SystemClock.elapsedRealtime();
+        boolean changed=trusted!=null&&!Arrays.equals(m.board,trusted.board);
+        if(trusted==null||m.red!=trusted.red||m.bottom!=trusted.bottom||
+                changed||!sameGrid(m.grid,trusted.grid)){
+            if(changed&&m.bottom==trusted.bottom&&sameGrid(m.grid,trusted.grid))timing.moved(now);
+            trusted=m;confirmedSource=source;
+        }
+        timing.active(now);
+        player=trusted.bottom;confirm=unknown=null;
+        listener.steady(trusted);
+    }
+    // A single optional "轮我" corrects an unmarked midgame. Never ask for a colour.
+    void myTurn(){
+        if(stopped||unknown==null||confirm!=unknown||holding||offBoard||listener.away()||listener.dragging())return;
+        Match m=unknown;m.red=m.bottom;
+        if(m.check()==null)publish(m,-1);
+    }
+    private void accept(BoardReader.Reading frame){
+        int state=frame.state;
+        if(state==BoardReader.MISSING){missing();return;}
+        if(state==PracticeProbe.MOVING){
+            // Keep the last stable board even when its turn was undecided.
+            // Its next legal change is evidence, but a tap must wait for a fresh reading.
+            confirm=null;listener.moving();
+            schedule(timing.moving(SystemClock.elapsedRealtime(),offBoard));return;
+        }
+        if(state==PracticeProbe.SAME){
+            if(trusted==null||unknown!=null||offBoard){retry(false,fastRetry());return;}
+            listener.steady(trusted);schedule(timing.steady(SystemClock.elapsedRealtime(),player==trusted.red));return;
+        }
+        Match m=new Match(frame.scan,savedBottom,frame.grid);
+        boolean same=trusted!=null&&m.bottom==trusted.bottom&&Arrays.equals(m.board,trusted.board);
+        Match prior=unknown!=null?unknown:trusted;
+        if(prior!=null&&m.bottom==prior.bottom&&
+                (PracticeTurns.possibleLift(prior.board,prior.red,m.board,m.unsure)||
+                unknown!=null&&PracticeTurns.possibleLift(prior.board,!prior.red,m.board,m.unsure))){
+            confirm=null;listener.moving();retry(false,fastRetry());return;
+        }
+        if(state==PracticeProbe.RECHECK&&m.doubts()!=0){
+            confirm=null;listener.moving();retry(false,fastRetry());return;
+        }
+        if(!m.plausible()){missing();return;}
+        int source=-1;
+        if(m.doubts()>0){
+            if(m.doubts()!=1||trusted==null||m.bottom!=trusted.bottom){missing();return;}
+            if(same&&confirmedSource>=0&&m.unsure[confirmedSource])source=confirmedSource;
+            else source=PracticeTurns.source(trusted.board,trusted.red,m.board,m.unsure);
+            if(source<0){missing();return;}
+            m.accept();
+        }
+        int mark=frame.mark!=null&&frame.mark.valid(m.board,m.bottom)?BoardTurn.color(frame.mark.red):BoardTurn.UNKNOWN;
+        int known=unknown!=null||trusted==null?BoardTurn.UNKNOWN:BoardTurn.color(trusted.red);
+        int path=BoardTurn.after(prior==null?null:prior.board,known,m.board);
+        int turn=BoardTurn.infer(m.board,path,mark);
+        if(turn==BoardTurn.INVALID){missing();return;}
+        // A discontinuous position, newly learned skin or marker-based answer must
+        // repeat on a second independent decode. Never publish a transitional frame.
+        // A piece can still bounce after it lands. Two independent reads must
+        // agree on the whole board and turn before such a change is accepted.
+        boolean verify=((offBoard||!same)&&state==PracticeProbe.RECHECK)||
+                source>=0&&!same||path==BoardTurn.UNKNOWN||frame.model!=savedModel||
+                !sameGrid(savedGrid,frame.grid)||trusted!=null&&m.bottom!=trusted.bottom;
+        if(verify&&(confirm==null||confirmTurn!=turn||confirmSource!=source||confirmModel!=frame.model||!sameGrid(confirm.grid,frame.grid)||
+                confirm.bottom!=m.bottom||!Arrays.equals(confirm.board,m.board))){
+            confirm=m;confirmTurn=turn;confirmModel=frame.model;confirmSource=source;
+            listener.moving();retry(false,timing.review(SystemClock.elapsedRealtime()));return;
+        }
+        verified(frame,m);
+        if(turn==BoardTurn.UNKNOWN){
+            confirm=unknown=m;listener.uncertain(m.bottom);retry(false,200);return;
+        }
+        m.red=turn==BoardTurn.RED;
+        if(m.check()!=null){missing();return;}
+        publish(m,source);
+        schedule(timing.steady(SystemClock.elapsedRealtime(),player==trusted.red));
+    }
+    void close(){
+        if(stopped)return;
+        stopped=true;main.removeCallbacksAndMessages(null);timing.interrupt(false);
+        if(connected)try{display.setSurface(null);}catch(RuntimeException ignored){}
+        reader.setOnImageAvailableListener(null,null);
+        vision.post(()->{scanner.close();reader.close();});
+        thread.quitSafely();
+    }
+}

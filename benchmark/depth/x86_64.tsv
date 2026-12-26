@@ -1,0 +1,25 @@
+opening	case	bestmove	score	nodes	fen
+1	black	d9d3	cp 0	24903	3rkab2/4a4/1c2b3c/p1p1P3p/6p2/2P6/P5P1P/4C1N2/9/R1BAKAB2 b - - 0 1
+1	red	a9b9	cp -452	50378	r1bakab2/4n4/4c1n2/p1P1p3p/6p2/2N1P4/P7P/2C1C1N2/4A4/R1BAK1c2 b - - 0 1
+1	start	h0h9	cp 49	13643	r1bakabr1/9/1cn3n1c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1
+2	black	d9e8	cp 152	51343	1r1akabr1/3R2c2/2c1b1n2/p1p1p3p/9/2P6/P3P3P/1CN1C1N2/R8/2BAKAB2 b - - 0 1
+2	red	g9i7	cp -360	100649	r1bakab1r/9/2c3c2/p1n1C3p/6C2/2p3p2/P3P1P1P/6N2/9/1RBAKABR1 b - - 0 1
+2	start	i0h0	cp 36	62361	rnbakab1r/9/2c3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2C1N2/9/RNBAKAB1R w - - 0 1
+3	black	e6e5	cp 188	65816	r2akab2/9/1Rn1b2c1/p1C1p3C/6pn1/2P6/P3P1c1P/2N1B1N2/5r3/3AKAB1R b - - 0 1
+3	red	c7e6	cp -190	40707	r1bakab2/8r/1cn6/p1p1NR2p/9/2P3p2/PC2P3P/4C1c2/9/3AKAB1R b - - 0 1
+3	start	b0c2	cp 8	16215	r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2B1NC1/9/RN1AKAB1R w - - 0 1
+4	black	e7e2	cp 241	44237	2bakabr1/4n1c2/4c4/p1p3R1p/9/2Pn5/Pr2P1P1P/RC2C1N2/4N4/2BAKAB2 b - - 0 1
+4	red	i5h5	cp -335	66650	3akab2/9/b1n1c1ncr/p1p1p2Rp/1R4p1r/C7P/P1P1P1P2/2N1C1N2/9/2BAKAB2 b - - 0 1
+4	start	a0b0	cp 30	18025	1rbakab1r/9/2n1c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1
+5	black	c9a7	cp -343	17937	2bakr3/4a2c1/R3b1n2/2p1p3p/c5p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 b - - 0 1
+5	red	f1h0	cp -526	12288	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C3R3/1c3n1c1/R1BAKABN1 b - - 0 1
+5	start	a5a9	cp 463	3961	rnbakab1r/9/1c4nc1/2p1p3p/R5p2/9/2P1P1P1P/1C5C1/9/1NBAKABNR w - - 0 1
+6	black	b6b2	cp 286	38810	2bakab2/9/2n1c1R2/prp1p3p/9/9/P1P1P1P1P/N5N1B/9/2BAKA3 b - - 0 1
+6	red	g3g5	cp -54	41180	2bakab2/9/r1n3n2/pCR1p1p1p/5N3/7r1/2P3c1P/N8/9/2BAKAB1R b - - 0 1
+6	start	h2b2	cp -133	9415	r1bakab1r/9/1cn1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/N6C1/9/1RBAKABNR w - - 0 1
+7	black	h9h2	cp 364	11232	2bakabr1/9/4c4/p1p1p3p/5n3/6B1P/P1P1P4/1rN3N2/8R/2RAKAB2 b - - 0 1
+7	red	g7g2	cp -72	42827	2bakab1r/9/4c1c2/p1p1p3p/6p2/2P6/P3P2RP/2N1C1N2/1r2A4/2R1KAB2 b - - 0 1
+7	start	b0c2	cp -198	52459	1rbakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/4B1NC1/9/RN1AKAB1R w - - 0 1
+8	black	f9e8	cp 416	35400	1rbakabr1/9/2c1c1n2/p5p1p/3np4/1CB4C1/P3P1P1P/R1N5R/4N4/3AKAB2 b - - 0 1
+8	red	b7a7	cp 4	45563	2bakab2/4nr3/1cn6/p3p1p1p/2p6/3N2Pr1/P3N3P/2C1B4/9/1RBAKA2R b - - 0 1
+8	start	g0e2	cp -146	15288	r1bakabnr/9/1cn1c4/p3p1p1p/2p6/9/P3P1P1P/1CN4C1/9/R1BAKABNR w - - 0 1

@@ -1,0 +1,60 @@
+perft 1  44
+perft 2  1920
+perft 3  79666
+perft 4  3290240
+500 ms search: 炮8平7 depth 7 score 16 took 500 ms
+EngineTest passed: 426 checks.
+Vision OK: auto grid, standard opening, moves, marker, scale, both orientations, persistence and invalid inputs
+PikaTest FEN, coordinates, notation and invalid moves OK
+PikaTest MultiPV, scores, bounds, mate orientation and legal continuations OK
+PikaTest Java fallback MultiPV, mate and terminal board OK
+ForecastTest two sides, 3×3 replies, exact hits, missed lines, focus, cancellation and stale callbacks OK (340 checks)
+PracticeTurnsTest passed: 5416 transitions
+PracticeProbeTest passed: 5025 checks for RGBA, padding, orientation, settling, JJ lift, captures and retry.
+Image 0 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 1 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 2 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 3 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 1 markers OK  36 frames
+Image 3 markers OK  31 frames
+Animation OK  23 raised and 17 landed frames, 21 sampling paths, red reply and two-ply transition
+3000 simulated drags: button cancellation, normal taps, clamping, resize and position persistence OK
+StudyPanelTest PASS (11 requests, lifecycle, stale results, manual verification)
+PikaTest FEN, coordinates, notation and invalid moves OK
+PikaTest MultiPV, scores, bounds, mate orientation and legal continuations OK
+PikaTest Java fallback MultiPV, mate and terminal board OK
+皮卡鱼 · 245 层  红方 4 步杀  兵四进一  将5平6  马五进三  将6进1
+皮卡鱼 · 245 层  红方 3 步杀  将5平6  马五进三  将6进1  车一平四
+皮卡鱼 · 44 层  红方 3 步杀  马五进三  将6进1  车一平四  车1平6
+皮卡鱼 · 245 层  红方 2 步杀  将6进1  车一平四  车1平6  车四进二
+皮卡鱼 · 52 层  红方 2 步杀  车一平四  车1平6  车四进二
+皮卡鱼 · 245 层  红方 1 步杀  车1平6  车四进二
+皮卡鱼 · 34 层  红方 1 步杀  车四进二  
+PikaTest first three choices in 162ms; cancelled in 1ms
+PikaTest NNUE, 7 plies, checkmate, stop, reuse and black side OK
+Root 炮二平五 红优 18 分
+First 1 replies ready at 642ms
+First 3 replies ready at 1403ms
+All 3x3 replies in 4203ms. Calls 12
+炮二平五 马8进7 -> 马二进三 红优 20 分 in 1us
+炮二平五 马2进3 -> 马二进三 红优 20 分 in 2us
+炮二平五 象3进5 -> 马二进三 红优 29 分 in 0us
+炮八平五 马2进3 -> 马八进七 红优 18 分 in 0us
+炮八平五 马8进7 -> 马八进七 红优 21 分 in 0us
+炮八平五 炮8平5 -> 马八进七 红优 30 分 in 0us
+炮八平六 炮8平5 -> 马二进三 红优 7 分 in 0us
+炮八平六 卒3进1 -> 马八进九 红优 13 分 in 1us
+炮八平六 马2进3 -> 兵七进一 红优 17 分 in 1us
+Root 炮8平5 均势
+First 1 replies ready at 640ms
+First 3 replies ready at 1403ms
+All 3x3 replies in 4236ms. Calls 12
+炮8平5 炮二平五 -> 马8进7 均势 in 1us
+炮8平5 马八进七 -> 卒3进1 黑优 6 分 in 1us
+炮8平5 马二进三 -> 马8进7 黑优 7 分 in 1us
+炮2平5 马二进三 -> 马2进3 黑优 5 分 in 0us
+炮2平5 相三进五 -> 马2进3 黑优 7 分 in 0us
+炮2平5 炮二平五 -> 马2进3 黑优 4 分 in 0us
+卒7进1 炮二平三 -> 炮2平5 红优 1 分 in 0us
+卒7进1 兵七进一 -> 马8进7 黑优 7 分 in 0us
+卒7进1 炮二平六 -> 马8进7 黑优 14 分 in 0us

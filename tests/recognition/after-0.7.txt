@@ -1,0 +1,67 @@
+frames=904 onSequence=678 doubtful=207 offSequence=19 exactPlies=55 sampled=350 published=55
+exact=all certain 90/90 frames, sampled=exact frames requested, decoded=service scan 90/90, mark=validated marker on exact frames, anchorDiff=screenIndex ?uncertain/!wrong actual>expected
+trace=videoFrame:probe/ply or ?doubts or off/path+mark+turn (R red, B black, - unknown, ! invalid)/action; trace windows are approximate.
+p00 ok anchor=28 exact=0-58 sampled=3-4,6,10,14,18,22,26,30,34,38,42,46,50,54,58 decoded=4,6,58 mark=- anchorDiff=ok
+p01 ok anchor=66 exact=59-68 sampled=62-63,68 decoded=63,68 mark=- anchorDiff=ok
+p02 ok anchor=79 exact=71-82 sampled=73-75,77,81 decoded=75,77,81 mark=74-75,80-81 anchorDiff=ok
+p03 ok anchor=92 exact=84-95 sampled=85-86,90,94 decoded=85-86,90,94 mark=- anchorDiff=ok
+p04 ok anchor=106 exact=98-110 sampled=98-100,104-105,109 decoded=99-100,105 mark=99-101 anchorDiff=ok
+p05 ok anchor=120 exact=113-123 sampled=113-115,119,123 decoded=114-115,119,123 mark=- anchorDiff=ok
+p06 ok anchor=135 exact=126-140 sampled=127-129,133,137 decoded=128-129,133,137 mark=128-129 anchorDiff=ok
+p07 ok anchor=145 exact=143-146 sampled=143-144 decoded=143-144 mark=- anchorDiff=ok
+p08 ok anchor=153 exact=148-155 sampled=148-150,154-155 decoded=149-150,155 mark=149-152 anchorDiff=ok
+p09 ok anchor=159 exact=158-160 sampled=159-160 decoded=159-160 mark=- anchorDiff=ok
+p10 ok anchor=167 exact=163-169 sampled=164-165,169 decoded=164-165,169 mark=163-164 anchorDiff=ok
+p11 ok anchor=180 exact=172-185 sampled=173-174,178,182 decoded=173-174,178,182 mark=- anchorDiff=ok
+p12 ok anchor=196 exact=188-200 sampled=188-189,193,197 decoded=188-189,193,197 mark=189-191 anchorDiff=ok
+p13 ok anchor=212 exact=203-213 sampled=203-204,208,212 decoded=203-204,208,212 mark=- anchorDiff=ok
+p14 ok anchor=224 exact=216-228 sampled=216-217,221,225 decoded=216-217,221,225 mark=219 anchorDiff=ok
+p15 ok anchor=239 exact=231-243 sampled=232-233,237,241 decoded=232-233,237,241 mark=- anchorDiff=ok
+p16 ok anchor=254 exact=245-259 sampled=245-246,250-251,255,259 decoded=246,251 mark=248 anchorDiff=ok
+p17 ok anchor=270 exact=262-273 sampled=262-263,267-268,272 decoded=262-263,268 mark=- anchorDiff=ok
+p18 ok anchor=284 exact=276-289 sampled=276-278,282-283,287 decoded=277-278,283 mark=279 anchorDiff=ok
+p19 ok anchor=299 exact=292-303 sampled=292-293,297,301 decoded=292-293,297,301 mark=- anchorDiff=ok
+p20 ok anchor=314 exact=306-319 sampled=306-307,311,315,319 decoded=306-307,311,315 mark=308 anchorDiff=ok
+p21 ok anchor=330 exact=322-333 sampled=323-325,329,333 decoded=324-325,329,333 mark=- anchorDiff=ok
+p22 ok anchor=337 exact=335-338 sampled=337-338 decoded=337-338 mark=337-338 anchorDiff=ok
+p23 MISS anchor=359 exact=- sampled=- decoded=- mark=- anchorDiff=21?.>.,22?.>C,23?P>.,30?.>.,31!.>P,32?.>.,39?.>.,40?.>.,41?.>N
+  337:recheck/p22/RRR/wait 338:new/p22/RRR/ok22 342:moving 343:new/?8/lost 345:recheck/?8 347:new/?8/lost 349:moving 350:recheck/?8 352:recheck/?8 354:recheck/?8 356:new/?8/lost 358:new/?8/lost 360:new/?8/lost 362:new/?8/lost 364:recheck/?10 366:recheck/?9 368:recheck/?6 370:recheck/?1@22 372:recheck/p24/R-R/wait 373:recheck/p24/RRR/ok24
+p24 ok anchor=376 exact=371-378 sampled=372-373,377 decoded=372-373,377 mark=373-378 anchorDiff=ok
+p25 ok anchor=389 exact=380-392 sampled=381-383,387,391 decoded=382-383,387,391 mark=- anchorDiff=ok
+p26 ok anchor=403 exact=394-408 sampled=395-396,400,404,408 decoded=395-396,400,404 mark=396-398 anchorDiff=ok
+p27 ok anchor=420 exact=411-423 sampled=412-414,418,422 decoded=413-414,418,422 mark=- anchorDiff=ok
+p28 ok anchor=434 exact=425-438 sampled=426-427,431-432,436 decoded=427,432 mark=428 anchorDiff=ok
+p29 ok anchor=450 exact=441-453 sampled=441-442,446,450 decoded=441-442,446,450 mark=- anchorDiff=ok
+p30 ok anchor=464 exact=456-468 sampled=456-457,461,465 decoded=456-457,461,465 mark=458 anchorDiff=ok
+p31 ok anchor=479 exact=471-482 sampled=471-472,476,480 decoded=471-472,476,480 mark=- anchorDiff=ok
+p32 ok anchor=493 exact=484-498 sampled=484-486,490-491,495 decoded=485-486,491 mark=487-488 anchorDiff=ok
+p33 ok anchor=509 exact=499-511 sampled=499-500,504-505,509 decoded=500,505,509 mark=- anchorDiff=ok
+p34 ok anchor=529 exact=513-539 sampled=513-514,518,522,526,530,534,538 decoded=513-514,518,522,526 mark=515-518 anchorDiff=ok
+p35 ok anchor=550 exact=542-554 sampled=542-543,547-548,552 decoded=543,548 mark=- anchorDiff=ok
+p36 ok anchor=565 exact=557-568 sampled=557-558,562-563,567 decoded=557-558,563 mark=559-560 anchorDiff=ok
+p37 ok anchor=578 exact=571-581 sampled=571-573,577,581 decoded=572-573,577,581 mark=- anchorDiff=ok
+p38 ok anchor=587 exact=584-587 sampled=585-586 decoded=585-586 mark=585-587 anchorDiff=ok
+p39 ok anchor=594 exact=589-595 sampled=590-591,595 decoded=590-591,595 mark=- anchorDiff=ok
+p40 ok anchor=603 exact=598-603 sampled=599-600 decoded=599-600 mark=599-602 anchorDiff=ok
+p41 ok anchor=610 exact=606-611 sampled=606-607,611 decoded=606-607 mark=- anchorDiff=ok
+p42 ok anchor=616 exact=614-618 sampled=614-615 decoded=614-615 mark=615-618 anchorDiff=ok
+p43 ok anchor=623 exact=621-625 sampled=621-622 decoded=621-622 mark=- anchorDiff=ok
+p44 ok anchor=636 exact=628-640 sampled=628-629,633,637 decoded=628-629,633,637 mark=629-631 anchorDiff=ok
+p45 ok anchor=651 exact=643-656 sampled=643-644,648,652,656 decoded=643-644,648,652 mark=- anchorDiff=ok
+p46 ok anchor=666 exact=659-669 sampled=659-660,664,668 decoded=659-660,664,668 mark=660-662,666-669 anchorDiff=ok
+p47 ok anchor=681 exact=671-684 sampled=672-674,678,682 decoded=673-674,678,682 mark=- anchorDiff=ok
+p48 ok anchor=691 exact=687-691 sampled=687-688 decoded=687-688 mark=689-691 anchorDiff=ok
+p49 MISS anchor=712 exact=- sampled=- decoded=- mark=- anchorDiff=21?.>.,22?.>B,23?.>C,30?.>.,31!.>P,32?.>.,39?.>.,40?.>.,41?.>.
+  692:moving 693:moving 694:moving 695:new/?8/lost 697:recheck/?8 699:moving 700:recheck/?8 702:recheck/?8 704:recheck/?8 706:recheck/?8 708:recheck/?8 710:recheck/?8 712:new/?8/lost 714:new/?8/lost 716:recheck/?10 718:recheck/?7 720:moving 721:new/?2/lost 723:moving 724:moving 725:moving 726:new/?8/lost
+p50 MISS anchor=729 exact=- sampled=- decoded=- mark=- anchorDiff=21?.>.,22?.>B,23?.>C,30?.>.,31!.>P,32?.>.,39?.>.,40?.>.,41?.>.
+  712:new/?8/lost 714:new/?8/lost 716:recheck/?10 718:recheck/?7 720:moving 721:new/?2/lost 723:moving 724:moving 725:moving 726:new/?8/lost 730:recheck/?8 734:moving 735:recheck/?8 739:recheck/?8
+p51 MISS anchor=741 exact=- sampled=- decoded=- mark=- anchorDiff=21?.>.,22?.>B,23?.>C,30?.>.,31!.>P,32?.>.,39?.>.,40?.>.,41?.>.
+  730:recheck/?8 734:moving 735:recheck/?8 739:recheck/?8 743:new/?8/lost 747:recheck/?8 751:moving 752:new/?3/lost
+p52 ok anchor=755 exact=754-758 sampled=756-758 decoded=757-758 mark=755-758 anchorDiff=ok
+p53 ok anchor=770 exact=761-773 sampled=762-763,767-768,772 decoded=763,768 mark=- anchorDiff=ok
+p54 ok anchor=786 exact=781-789 sampled=781,785-786 decoded=781,786 mark=781-782,784-789 anchorDiff=ok
+p55 ok anchor=800 exact=792-805 sampled=792-793,797,801,805 decoded=792-793,797,801 mark=- anchorDiff=ok
+p56 ok anchor=817 exact=808-818 sampled=808-809,813,817 decoded=808-809,813,817 mark=810-814 anchorDiff=ok
+p57 ok anchor=829 exact=821-833 sampled=821-822,826-827,831 decoded=821-822,827 mark=- anchorDiff=ok
+p58 ok anchor=844 exact=835-848,888-903 sampled=835-837,841,845,888-889,893,897,901 decoded=836-837,841,845,889 mark=837-838,844-848,888-903 anchorDiff=ok
+rookie 25fps start+0 requests=350 confirmed=159 distinct=55/59 after overlay=889 unknown=0 wrong=0 missing=[23, 49, 50, 51] plies=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 53, 54, 55, 56, 57, 58]

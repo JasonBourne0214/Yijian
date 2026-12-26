@@ -1,0 +1,29 @@
+perft 1  44
+perft 2  1920
+perft 3  79666
+perft 4  3290240
+500 ms search: 炮8平7 depth 7 score 16 took 500 ms
+EngineTest passed: 426 checks.
+Vision OK: auto grid, standard opening, moves, marker, scale, both orientations, persistence and invalid inputs
+PikaTest FEN, coordinates, notation and invalid moves OK
+PikaTest MultiPV, scores, bounds, mate orientation and legal continuations OK
+PikaTest Java fallback MultiPV, mate and terminal board OK
+ForecastTest two sides, 3×3 replies, exact hits, missed lines, focus, cancellation and stale callbacks OK (340 checks)
+PracticeTurnsTest passed: 5416 transitions
+PracticeProbeTest passed: 5025 checks for RGBA, padding, orientation, settling, JJ lift, captures and retry.
+BoardTurnTest 105 checks: opening, check, transitions, late join, stale or absent marks
+BoardReaderTest: 4649 checks for padded RGBA, cold start, recovery, skins and last moves
+AutoBoardTest: 5537 checks, both sides, 44 first moves, skins, relocalization and rejected frames, JJ opening and three midgames
+middle1.gif auto grid, 90 squares, orientation, marker pair and side matched 36 settled frames
+middle2.gif auto grid, 90 squares, orientation, marker pair and side matched 36 settled frames
+middle3.gif auto grid, 90 squares, orientation, marker pair and side matched 31 settled frames
+LastMoveTest 10257 checks
+Image 0 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 1 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 2 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 3 OK  Vision 90/90  PracticeProbe 90/90  uncertain 0
+Image 1 markers OK  36 frames
+Image 3 markers OK  31 frames
+Animation OK  23 raised and 17 landed frames, 21 sampling paths, red reply and two-ply transition
+3000 simulated drags: button cancellation, normal taps, clamping, resize and position persistence OK
+StudyPanelTest PASS (17 requests, lifecycle, stale results, manual verification, hidden analysis and instant reveal)

@@ -1,0 +1,767 @@
+opening	pikaColor	ply	side	engine	move	elapsedMs	before	analysis
+1	red	1	red	Pikafish	h0h9	123.115	r1bakabr1/9/1cn3n1c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1	info depth 14 seldepth 19 multipv 1 score cp 46 nodes 26874 nps 222099 hashfull 11 tbhits 0 time 121 pv h0h9 g7h9 e3e4 d9e8 g2e3 c9e7 g3g4 a9d9 g4g5 e7g5 b2a2 b7b3 a0b0 d9d3 e2g2
+1	red	2	black	Java	g7h9	134.318	r1bakabR1/9/1cn3n1c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKAB2 b - - 0 1	depth 7 score -88
+1	red	3	red	Pikafish	e3e4	126.493	r1bakabn1/9/1cn5c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKAB2 w - - 0 1	info depth 14 seldepth 16 multipv 1 score cp 42 nodes 20332 nps 165300 hashfull 5 tbhits 0 time 123 pv e3e4 c9e7 c2e3 d9e8 g3g4 a9d9 g4g5 e7g5 b2c2 d9d3 c4c5 i7g7 c5c6
+1	red	4	black	Java	i7e7	120.837	r1bakabn1/9/1cn5c/p1p1p3p/6p2/2P1P4/P5P1P/1CN1C1N2/9/R1BAKAB2 b - - 0 1	depth 6 score -44
+1	red	5	red	Pikafish	c2e3	123.987	r1bakabn1/9/1cn1c4/p1p1p3p/6p2/2P1P4/P5P1P/1CN1C1N2/9/R1BAKAB2 w - - 0 1	info depth 10 seldepth 18 multipv 1 score cp 67 upperbound nodes 10872 nps 90600 hashfull 2 tbhits 0 time 120 pv c2e3 b7a7
+1	red	6	black	Java	h9g7	120.556	r1bakabn1/9/1cn1c4/p1p1p3p/6p2/2P1P4/P3N1P1P/1C2C1N2/9/R1BAKAB2 b - - 0 1	depth 6 score -17
+1	red	7	red	Pikafish	b2c2	122.451	r1bakab2/9/1cn1c1n2/p1p1p3p/6p2/2P1P4/P3N1P1P/1C2C1N2/9/R1BAKAB2 w - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 81 nodes 33695 nps 278471 hashfull 11 tbhits 0 time 121 pv b2c2 a9b9 c4c5 b7a7 c5c6 c7e8 e3c4 b9b3 e4e5
+1	red	8	black	Java	b7b3	121.716	r1bakab2/9/1cn1c1n2/p1p1p3p/6p2/2P1P4/P3N1P1P/2C1C1N2/9/R1BAKAB2 b - - 0 1	depth 5 score -45
+1	red	9	red	Pikafish	c4c5	122.915	r1bakab2/9/2n1c1n2/p1p1p3p/6p2/2P1P4/Pc2N1P1P/2C1C1N2/9/R1BAKAB2 w - - 0 1	info depth 15 seldepth 24 multipv 1 score cp 122 upperbound nodes 33599 nps 275401 hashfull 12 tbhits 0 time 122 pv c4c5 c6c5
+1	red	10	black	Java	b3g3	120.412	r1bakab2/9/2n1c1n2/p1p1p3p/2P3p2/4P4/Pc2N1P1P/2C1C1N2/9/R1BAKAB2 b - - 0 1	depth 6 score -87
+1	red	11	red	Pikafish	c5c6	121.571	r1bakab2/9/2n1c1n2/p1p1p3p/2P3p2/4P4/P3N1c1P/2C1C1N2/9/R1BAKAB2 w - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 259 nodes 27974 nps 231190 hashfull 7 tbhits 0 time 121 pv c5c6 g7f5 e4e5 f5e3 g2e3 e6e5 e3c4 e7e2 c0e2 c7e6 a0b0 e5e4 c4d6 g3e3 f0e1 a9a8 d6c8
+1	red	12	black	Java	g3g0	121.974	r1bakab2/9/2n1c1n2/p1P1p3p/6p2/4P4/P3N1c1P/2C1C1N2/9/R1BAKAB2 b - - 0 1	depth 7 score 97
+1	red	13	red	Pikafish	f0e1	128.033	r1bakab2/9/2n1c1n2/p1P1p3p/6p2/4P4/P3N3P/2C1C1N2/9/R1BAKAc2 w - - 0 1	info depth 12 seldepth 13 multipv 1 score cp 270 nodes 3683 nps 29464 hashfull 1 tbhits 0 time 125 pv f0e1 a9b9 c6c7 g7f5 e3c4 f5d4 c4d6 e7h7 a0a2 g0i0 e0f0
+1	red	14	black	Java	c7e8	121.051	r1bakab2/9/2n1c1n2/p1P1p3p/6p2/4P4/P3N3P/2C1C1N2/4A4/R1BAK1c2 b - - 0 1	depth 7 score 109
+1	red	15	red	Pikafish	e3c4	122.522	r1bakab2/4n4/4c1n2/p1P1p3p/6p2/4P4/P3N3P/2C1C1N2/4A4/R1BAK1c2 w - - 0 1	info depth 13 seldepth 22 multipv 1 score cp 413 lowerbound nodes 24827 nps 203500 hashfull 11 tbhits 0 time 122 pv e3c4 a9b9
+1	red	16	black	Java	g5g4	121.077	r1bakab2/4n4/4c1n2/p1P1p3p/6p2/2N1P4/P7P/2C1C1N2/4A4/R1BAK1c2 b - - 0 1	depth 5 score 140
+1	red	17	red	Pikafish	c4b6	124.466	r1bakab2/4n4/4c1n2/p1P1p3p/9/2N1P1p2/P7P/2C1C1N2/4A4/R1BAK1c2 w - - 0 1	info depth 15 seldepth 19 multipv 1 score cp 519 nodes 14972 nps 123735 hashfull 6 tbhits 0 time 121 pv c4b6 e7b7 e4e5 g4g3 g2i1 g0h0 e5e6 g7e6 c6d6 a9a8 d6e6
+1	red	18	black	Java	e7b7	121.106	r1bakab2/4n4/4c1n2/pNP1p3p/9/4P1p2/P7P/2C1C1N2/4A4/R1BAK1c2 b - - 0 1	depth 6 score 142
+1	red	19	red	Pikafish	e4e5	129.948	r1bakab2/4n4/1c4n2/pNP1p3p/9/4P1p2/P7P/2C1C1N2/4A4/R1BAK1c2 w - - 0 1	info depth 14 seldepth 17 multipv 1 score cp 540 nodes 12932 nps 106000 hashfull 4 tbhits 0 time 122 pv e4e5 g4g3 g2e3 g3f3 e3c4 e8f6 e5f5 f9e8 f5f6 e9f9
+1	red	20	black	Java	g4g3	120.999	r1bakab2/4n4/1c4n2/pNP1p3p/4P4/6p2/P7P/2C1C1N2/4A4/R1BAK1c2 b - - 0 1	depth 7 score 84
+1	red	21	red	Pikafish	e5e6	130.971	r1bakab2/4n4/1c4n2/pNP1p3p/4P4/9/P5p1P/2C1C1N2/4A4/R1BAK1c2 w - - 0 1	info depth 15 seldepth 20 multipv 1 score cp 527 upperbound nodes 22028 nps 176224 hashfull 6 tbhits 0 time 125 pv e5e6 g7f5
+1	red	22	black	Java	g3g2	120.451	r1bakab2/4n4/1c4n2/pNP1P3p/9/9/P5p1P/2C1C1N2/4A4/R1BAK1c2 b - - 0 1	depth 6 score 193
+1	red	23	red	Pikafish	c6d6	122.944	r1bakab2/4n4/1c4n2/pNP1P3p/9/9/P7P/2C1C1p2/4A4/R1BAK1c2 w - - 0 1	info depth 19 seldepth 22 multipv 1 score cp 648 nodes 35002 nps 289272 hashfull 11 tbhits 0 time 121 pv c6d6 a9a8 b6d7 a8d8 a0b0 g2f2 c2f2 b7c7 b0b8 d8d7 d6d7 c7c3 d7d8 g7e6 b8b6 c3h3
+1	red	24	black	Java	a9a8	121.418	r1bakab2/4n4/1c4n2/pN1PP3p/9/9/P7P/2C1C1p2/4A4/R1BAK1c2 b - - 0 1	depth 6 score 255
+1	red	25	red	Pikafish	b6d7	123.509	2bakab2/r3n4/1c4n2/pN1PP3p/9/9/P7P/2C1C1p2/4A4/R1BAK1c2 w - - 0 1	info depth 17 seldepth 20 multipv 1 score cp 613 nodes 12822 nps 105098 hashfull 5 tbhits 0 time 122 pv b6d7 a8d8 a0b0 g2f2 c2f2 b7c7 b0b8 d8d7 d6d7 g9e7 d7c7 g7e6 c7d7 e8g7 d7e7 c9e7
+1	red	26	black	Java	a8d8	11.859	2bakab2/r3n4/1c1N2n2/p2PP3p/9/9/P7P/2C1C1p2/4A4/R1BAK1c2 b - - 0 1	depth 0 score 445
+1	red	27	red	Pikafish	a0b0	124.150	2bakab2/3rn4/1c1N2n2/p2PP3p/9/9/P7P/2C1C1p2/4A4/R1BAK1c2 w - - 0 1	info depth 16 seldepth 19 multipv 1 score cp 648 nodes 24157 nps 199644 hashfull 7 tbhits 0 time 121 pv a0b0 g2f2 c2f2 b7a7 b0b8 d8d7 d6d7 a7a3 e6d6 e8d6 d7d8 a3h3
+1	red	28	black	Java	g2f2	129.394	2bakab2/3rn4/1c1N2n2/p2PP3p/9/9/P7P/2C1C1p2/4A4/1RBAK1c2 b - - 0 1	depth 4 score 228
+1	red	29	red	Pikafish	c2f2	124.282	2bakab2/3rn4/1c1N2n2/p2PP3p/9/9/P7P/2C1Cp3/4A4/1RBAK1c2 w - - 0 1	info depth 16 seldepth 18 multipv 1 score cp 693 nodes 15349 nps 124788 hashfull 4 tbhits 0 time 123 pv c2f2 b7c7 b0b8 d8d7 d6d7 g0g2 e2g2 g7e6 f2e2 g9e7 d7c7 e8c7
+1	red	30	black	Java	b7b2	125.113	2bakab2/3rn4/1c1N2n2/p2PP3p/9/9/P7P/4CC3/4A4/1RBAK1c2 b - - 0 1	depth 4 score -48
+1	red	31	red	Pikafish	b0b2	124.331	2bakab2/3rn4/3N2n2/p2PP3p/9/9/P7P/1c2CC3/4A4/1RBAK1c2 w - - 0 1	info depth 16 seldepth 16 multipv 1 score cp 760 nodes 15976 nps 132033 hashfull 6 tbhits 0 time 121 pv b0b2 g0g2 e2g2 g7e6 f2e2 g9e7 b2b8 d8d7 d6d7 e8g7 d7e7 f9e8
+1	red	32	black	Java	g7f5	123.201	2bakab2/3rn4/3N2n2/p2PP3p/9/9/P7P/1R2CC3/4A4/2BAK1c2 b - - 0 1	depth 6 score -490
+1	red	33	red	Pikafish	b2b3	124.778	2bakab2/3rn4/3N5/p2PP3p/5n3/9/P7P/1R2CC3/4A4/2BAK1c2 w - - 0 1	info depth 13 seldepth 16 multipv 1 score cp 785 nodes 18445 nps 152438 hashfull 10 tbhits 0 time 121 pv b2b3 g0g2 f2f4 d8d7 d6d7 f5d4 b3d3 d4e6 d7d8
+1	red	34	black	Java	a6a5	134.518	2bakab2/3rn4/3N5/p2PP3p/5n3/9/PR6P/4CC3/4A4/2BAK1c2 b - - 0 1	depth 4 score -223
+1	red	35	red	Pikafish	d7f6	122.765	2bakab2/3rn4/3N5/3PP3p/p4n3/9/PR6P/4CC3/4A4/2BAK1c2 w - - 0 1	info depth 14 seldepth 15 multipv 1 score cp 899 nodes 14475 nps 118647 hashfull 4 tbhits 0 time 122 pv d7f6 f5h6 b3h3 h6g4 f6g4 d8d6 e6d6 e8d6 g4f6 g0g5 e2e3
+1	red	36	black	Java	f5h6	125.618	2bakab2/3rn4/9/3PPN2p/p4n3/9/PR6P/4CC3/4A4/2BAK1c2 b - - 0 1	depth 7 score -845
+1	red	37	red	Pikafish	b3h3	131.463	2bakab2/3rn4/9/3PPN1np/p8/9/PR6P/4CC3/4A4/2BAK1c2 w - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 1069 nodes 9843 nps 77503 hashfull 2 tbhits 0 time 127 pv b3h3 h6f7 f2f7 d8d7 d6d7 g0g5 h3d3 g5g7
+1	red	38	black	Java	g0g2	144.826	2bakab2/3rn4/9/3PPN1np/p8/9/P6RP/4CC3/4A4/2BAK1c2 b - - 0 1	depth 5 score -701
+1	red	39	red	Pikafish	e2e3	136.648	2bakab2/3rn4/9/3PPN1np/p8/9/P6RP/4CCc2/4A4/2BAK4 w - - 0 1	info depth 11 seldepth 14 multipv 1 score cp 998 nodes 6020 nps 44592 hashfull 1 tbhits 0 time 135 pv e2e3 g2g7 h3h6 g7f7 f2f7 d8d6 e6d6 e8f6 h6f6 g9i7 f6i6
+1	red	40	black	Java	h6f7	129.150	2bakab2/3rn4/9/3PPN1np/p8/9/P3C2RP/5Cc2/4A4/2BAK4 b - - 0 1	depth 4 score -752
+1	red	41	red	Pikafish	f2f7	126.089	2bakab2/3rn4/5n3/3PPN2p/p8/9/P3C2RP/5Cc2/4A4/2BAK4 w - - 0 1	info depth 9 seldepth 12 multipv 1 score cp 1074 nodes 3282 nps 26682 hashfull 1 tbhits 0 time 123 pv f2f7 g2g4 f6g4 d8b8 f7h7
+1	red	42	black	Java	g2g5	121.356	2bakab2/3rn4/5C3/3PPN2p/p8/9/P3C2RP/6c2/4A4/2BAK4 b - - 0 1	depth 5 score -953
+1	red	43	red	Pikafish	f7b7	121.688	2bakab2/3rn4/5C3/3PPN2p/p5c2/9/P3C2RP/9/4A4/2BAK4 w - - 0 1	info depth 25 seldepth 6 multipv 1 score mate 3 nodes 14168 nps 118066 hashfull 1 tbhits 0 time 120 pv f7b7 g5f5 f6g8 f5f8 b7e7
+1	red	44	black	Java	g5f5	10.402	2bakab2/3rn4/1C7/3PPN2p/p5c2/9/P3C2RP/9/4A4/2BAK4 b - - 0 1	depth 4 score -28996
+1	red	45	red	Pikafish	f6g8	89.249	2bakab2/3rn4/1C7/3PPN2p/p4c3/9/P3C2RP/9/4A4/2BAK4 w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 23491 nps 266943 hashfull 0 tbhits 0 time 88 pv f6g8 f5f8 b7e7
+1	red	46	black	Java	f5f8	2.237	2bakab2/3rn1N2/1C7/3PP3p/p4c3/9/P3C2RP/9/4A4/2BAK4 b - - 0 1	depth 0 score -672
+1	red	47	red	Pikafish	b7e7	24.643	2bakab2/3rncN2/1C7/3PP3p/p8/9/P3C2RP/9/4A4/2BAK4 w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 12994 nps 764352 hashfull 0 tbhits 0 time 17 pv b7e7
+1	black	1	red	Java	h0h9	122.146	r1bakabr1/9/1cn3n1c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1	depth 7 score 100
+1	black	2	black	Pikafish	g7h9	171.112	r1bakabR1/9/1cn3n1c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKAB2 b - - 0 1	info depth 8 seldepth 9 multipv 1 score cp -52 lowerbound nodes 1890 nps 12857 hashfull 0 tbhits 0 time 147 pv g7h9 c2d4
+1	black	3	red	Java	c2d4	138.189	r1bakabn1/9/1cn5c/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKAB2 w - - 0 1	depth 6 score 88
+1	black	4	black	Pikafish	c9e7	134.850	r1bakabn1/9/1cn5c/p1p1p3p/6p2/2PN5/P3P1P1P/1C2C1N2/9/R1BAKAB2 b - - 0 1	info depth 10 seldepth 16 multipv 1 score cp -51 upperbound nodes 7832 nps 60246 hashfull 2 tbhits 0 time 130 pv c9e7 b2c2
+1	black	5	red	Java	d4e6	126.571	r2akabn1/9/1cn1b3c/p1p1p3p/6p2/2PN5/P3P1P1P/1C2C1N2/9/R1BAKAB2 w - - 0 1	depth 5 score 161
+1	black	6	black	Pikafish	c7e6	150.628	r2akabn1/9/1cn1b3c/p1p1N3p/6p2/2P6/P3P1P1P/1C2C1N2/9/R1BAKAB2 b - - 0 1	info depth 14 seldepth 22 multipv 1 score cp -33 upperbound nodes 24119 nps 200991 hashfull 6 tbhits 0 time 120 pv c7e6 e2e6
+1	black	7	red	Java	e2e6	127.983	r2akabn1/9/1c2b3c/p1p1n3p/6p2/2P6/P3P1P1P/1C2C1N2/9/R1BAKAB2 w - - 0 1	depth 6 score 135
+1	black	8	black	Pikafish	d9e8	124.020	r2akabn1/9/1c2b3c/p1p1C3p/6p2/2P6/P3P1P1P/1C4N2/9/R1BAKAB2 b - - 0 1	info depth 14 seldepth 21 multipv 1 score cp -27 upperbound nodes 16837 nps 136886 hashfull 5 tbhits 0 time 123 pv d9e8 b2e2
+1	black	9	red	Java	e3e4	126.884	r3kabn1/4a4/1c2b3c/p1p1C3p/6p2/2P6/P3P1P1P/1C4N2/9/R1BAKAB2 w - - 0 1	depth 5 score 128
+1	black	10	black	Pikafish	h9g7	122.239	r3kabn1/4a4/1c2b3c/p1p1C3p/6p2/2P1P4/P5P1P/1C4N2/9/R1BAKAB2 b - - 0 1	info depth 12 seldepth 20 multipv 1 score cp -17 upperbound nodes 16538 nps 136677 hashfull 5 tbhits 0 time 121 pv h9g7 b2e2
+1	black	11	red	Java	e4e5	125.078	r3kab2/4a4/1c2b1n1c/p1p1C3p/6p2/2P1P4/P5P1P/1C4N2/9/R1BAKAB2 w - - 0 1	depth 6 score 115
+1	black	12	black	Pikafish	g7e6	127.017	r3kab2/4a4/1c2b1n1c/p1p1C3p/4P1p2/2P6/P5P1P/1C4N2/9/R1BAKAB2 b - - 0 1	info depth 14 seldepth 19 multipv 1 score cp 6 nodes 16192 nps 132721 hashfull 5 tbhits 0 time 122 pv g7e6 e5e6 a9d9 b2a2 d9d3 a0b0 d3a3 b0b6 a3g3 g0e2 g5g4 e6d6 g4f4 d6c6 f4f3
+1	black	13	red	Java	e5e6	123.807	r3kab2/4a4/1c2b3c/p1p1n3p/4P1p2/2P6/P5P1P/1C4N2/9/R1BAKAB2 w - - 0 1	depth 6 score 129
+1	black	14	black	Pikafish	a9d9	121.637	r3kab2/4a4/1c2b3c/p1p1P3p/6p2/2P6/P5P1P/1C4N2/9/R1BAKAB2 b - - 0 1	info depth 14 seldepth 20 multipv 1 score cp 1 nodes 22452 nps 187100 hashfull 9 tbhits 0 time 120 pv a9d9 b2a2 d9d3 a0b0 d3g3 g0e2 g5g4 b0b5 g4f4 a3a4 f4f3 g2h0 b7d7 e6d6
+1	black	15	red	Java	b2e2	121.211	3rkab2/4a4/1c2b3c/p1p1P3p/6p2/2P6/P5P1P/1C4N2/9/R1BAKAB2 w - - 0 1	depth 5 score 154
+1	black	16	black	Pikafish	d9d3	122.983	3rkab2/4a4/1c2b3c/p1p1P3p/6p2/2P6/P5P1P/4C1N2/9/R1BAKAB2 b - - 0 1	info depth 12 seldepth 13 multipv 1 score cp 7 nodes 9796 nps 80958 hashfull 2 tbhits 0 time 121 pv d9d3 a0b0 b7b3 b0b2 i7h7 f0e1 h7h4 g3g4 h4c4 g4g5 c4e4 g5f5
+1	black	17	red	Java	e2e3	125.862	4kab2/4a4/1c2b3c/p1p1P3p/6p2/2P6/P2r2P1P/4C1N2/9/R1BAKAB2 w - - 0 1	depth 5 score 127
+1	black	18	black	Pikafish	g5g4	163.105	4kab2/4a4/1c2b3c/p1p1P3p/6p2/2P6/P2rC1P1P/6N2/9/R1BAKAB2 b - - 0 1	info depth 10 seldepth 17 multipv 1 score cp 140 upperbound nodes 8644 nps 57245 hashfull 2 tbhits 0 time 151 pv g5g4 g3g4
+1	black	19	red	Java	e3e7	126.819	4kab2/4a4/1c2b3c/p1p1P3p/9/2P3p2/P2rC1P1P/6N2/9/R1BAKAB2 w - - 0 1	depth 6 score 124
+1	black	20	black	Pikafish	g9e7	122.575	4kab2/4a4/1c2C3c/p1p1P3p/9/2P3p2/P2r2P1P/6N2/9/R1BAKAB2 b - - 0 1	info depth 13 seldepth 22 multipv 1 score cp 328 lowerbound nodes 13089 nps 108173 hashfull 5 tbhits 0 time 121 pv g9e7 g3g4
+1	black	21	red	Java	g3g4	125.952	4ka3/4a4/1c2b3c/p1p1P3p/9/2P3p2/P2r2P1P/6N2/9/R1BAKAB2 w - - 0 1	depth 6 score 55
+1	black	22	black	Pikafish	e7g9	121.023	4ka3/4a4/1c2b3c/p1p1P3p/9/2P3P2/P2r4P/6N2/9/R1BAKAB2 b - - 0 1	info depth 14 seldepth 22 multipv 1 score cp 306 upperbound nodes 15737 nps 131141 hashfull 7 tbhits 0 time 120 pv e7g9 g2f4
+1	black	23	red	Java	a0b0	122.060	4kab2/4a4/1c6c/p1p1P3p/9/2P3P2/P2r4P/6N2/9/R1BAKAB2 w - - 0 1	depth 6 score 94
+1	black	24	black	Pikafish	b7g7	124.239	4kab2/4a4/1c6c/p1p1P3p/9/2P3P2/P2r4P/6N2/9/1RBAKAB2 b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp 357 nodes 13051 nps 106975 hashfull 6 tbhits 0 time 122 pv b7g7 b0b2 d3g3 g2e1 i7i3 b2b7 g3g4 b7b9 e8d9 b9b3 i3i1 c0e2 g4e4 e1c2
+1	black	25	red	Java	b0b9	123.719	4kab2/4a4/6c1c/p1p1P3p/9/2P3P2/P2r4P/6N2/9/1RBAKAB2 w - - 0 1	depth 6 score 30
+1	black	26	black	Pikafish	e8d9	153.699	1R2kab2/4a4/6c1c/p1p1P3p/9/2P3P2/P2r4P/6N2/9/2BAKAB2 b - - 0 1	info depth 12 seldepth 14 multipv 1 score cp 364 upperbound nodes 17163 nps 140680 hashfull 7 tbhits 0 time 122 pv e8d9 b9b2
+1	black	27	red	Java	g2e1	130.843	1R1akab2/9/6c1c/p1p1P3p/9/2P3P2/P2r4P/6N2/9/2BAKAB2 w - - 0 1	depth 6 score -44
+1	black	28	black	Pikafish	d3e3	122.064	1R1akab2/9/6c1c/p1p1P3p/9/2P3P2/P2r4P/9/4N4/2BAKAB2 b - - 0 1	info depth 15 seldepth 19 multipv 1 score cp 470 lowerbound nodes 17735 nps 146570 hashfull 7 tbhits 0 time 121 pv d3e3 g0e2
+1	black	29	red	Java	c0e2	130.788	1R1akab2/9/6c1c/p1p1P3p/9/2P3P2/P3r3P/9/4N4/2BAKAB2 w - - 0 1	depth 7 score -51
+1	black	30	black	Pikafish	e3e6	124.432	1R1akab2/9/6c1c/p1p1P3p/9/2P3P2/P3r3P/4B4/4N4/3AKAB2 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 473 nodes 14624 nps 120859 hashfull 6 tbhits 0 time 121 pv e3e6 b9b3 g7e7 b3h3 e7e2 g0e2 e6e2 h3h6 i7i3 h6h3 i3i0 h3h0 i0i3
+1	black	31	red	Java	b9b3	123.464	1R1akab2/9/6c1c/p1p1r3p/9/2P3P2/P7P/4B4/4N4/3AKAB2 w - - 0 1	depth 6 score -49
+1	black	32	black	Pikafish	g7e7	121.791	3akab2/9/6c1c/p1p1r3p/9/2P3P2/PR6P/4B4/4N4/3AKAB2 b - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 484 nodes 14700 nps 121487 hashfull 6 tbhits 0 time 121 pv g7e7 g4g5 e7e8 b3f3 i7e7 f3f8 e6d6 g5f5
+1	black	33	red	Java	g4g5	123.604	3akab2/9/4c3c/p1p1r3p/9/2P3P2/PR6P/4B4/4N4/3AKAB2 w - - 0 1	depth 6 score -93
+1	black	34	black	Pikafish	e7e8	271.587	3akab2/9/4c3c/p1p1r3p/6P2/2P6/PR6P/4B4/4N4/3AKAB2 b - - 0 1	info depth 12 seldepth 14 multipv 1 score cp 508 nodes 13008 nps 60222 hashfull 4 tbhits 0 time 216 pv e7e8 b3b6 i7i3 e1c2
+1	black	35	red	Java	b3f3	163.320	3akab2/4c4/8c/p1p1r3p/6P2/2P6/PR6P/4B4/4N4/3AKAB2 w - - 0 1	depth 5 score -28
+1	black	36	black	Pikafish	i7e7	121.814	3akab2/4c4/8c/p1p1r3p/6P2/2P6/P4R2P/4B4/4N4/3AKAB2 b - - 0 1	info depth 13 seldepth 14 multipv 1 score cp 543 nodes 15249 nps 126024 hashfull 6 tbhits 0 time 121 pv i7e7 f3f8 e6e3 g5h5 e3g3 f8f6 g3g0 f6f2
+1	black	37	red	Java	f3f2	145.424	3akab2/4c4/4c4/p1p1r3p/6P2/2P6/P4R2P/4B4/4N4/3AKAB2 w - - 0 1	depth 6 score -138
+1	black	38	black	Pikafish	e6e3	127.453	3akab2/4c4/4c4/p1p1r3p/6P2/2P6/P7P/4BR3/4N4/3AKAB2 b - - 0 1	info depth 12 seldepth 14 multipv 1 score cp 532 nodes 13420 nps 110000 hashfull 4 tbhits 0 time 122 pv e6e3 g5g6 e3a3 g6f6 a3g3 f6f7 e7b7 f7e7 g9e7
+1	black	39	red	Java	f2g2	121.914	3akab2/4c4/4c4/p1p5p/6P2/2P6/P3r3P/4BR3/4N4/3AKAB2 w - - 0 1	depth 5 score -97
+1	black	40	black	Pikafish	e3f3	120.289	3akab2/4c4/4c4/p1p5p/6P2/2P6/P3r3P/4B1R2/4N4/3AKAB2 b - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 621 nodes 15167 nps 126391 hashfull 3 tbhits 0 time 120 pv e3f3 g5f5 f3f5 g2g7 f5f1 g7e7 g9e7 e1c0
+1	black	41	red	Java	g5f5	120.621	3akab2/4c4/4c4/p1p5p/6P2/2P6/P4r2P/4B1R2/4N4/3AKAB2 w - - 0 1	depth 6 score -193
+1	black	42	black	Pikafish	f3f5	120.570	3akab2/4c4/4c4/p1p5p/5P3/2P6/P4r2P/4B1R2/4N4/3AKAB2 b - - 0 1	info depth 15 seldepth 17 multipv 1 score cp 648 nodes 36451 nps 303758 hashfull 9 tbhits 0 time 120 pv f3f5 g2g7 f5f3 g7e7 g9e7 e1c0 f3a3 c0d2 e7c5 f0e1 e8b8
+1	black	43	red	Java	c4c5	120.570	3akab2/4c4/4c4/p1p5p/5r3/2P6/P7P/4B1R2/4N4/3AKAB2 w - - 0 1	depth 7 score -438
+1	black	44	black	Pikafish	c6c5	121.188	3akab2/4c4/4c4/p1p5p/2P2r3/9/P7P/4B1R2/4N4/3AKAB2 b - - 0 1	info depth 15 seldepth 17 multipv 1 score cp 724 nodes 33747 nps 281225 hashfull 14 tbhits 0 time 120 pv c6c5 g2g7 f5f1 g7e7 g9e7 e1c0 f1c1 f0e1 c5c4 i3i4 c4b4
+1	black	45	red	Java	g2g6	120.569	3akab2/4c4/4c4/p7p/2p2r3/9/P7P/4B1R2/4N4/3AKAB2 w - - 0 1	depth 7 score -458
+1	black	46	black	Pikafish	f5f1	119.985	3akab2/4c4/4c4/p5R1p/2p2r3/9/P7P/4B4/4N4/3AKAB2 b - - 0 1	info depth 75 seldepth 6 multipv 1 score mate 3 nodes 124793 nps 1039941 hashfull 1 tbhits 0 time 120 pv f5f1 g6g2 e7b7 g2g9 b7b0
+1	black	47	red	Java	g6g2	8.023	3akab2/4c4/4c4/p5R1p/2p6/9/P7P/4B4/4Nr3/3AKAB2 w - - 0 1	depth 5 score -28996
+1	black	48	black	Pikafish	e7b7	28.385	3akab2/4c4/4c4/p7p/2p6/9/P7P/4B1R2/4Nr3/3AKAB2 b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 20913 nps 746892 hashfull 0 tbhits 0 time 28 pv e7b7 g2g9 b7b0
+1	black	49	red	Java	g2g9	1.909	3akab2/4c4/1c7/p7p/2p6/9/P7P/4B1R2/4Nr3/3AKAB2 w - - 0 1	depth 2 score -28998
+1	black	50	black	Pikafish	b7b0	18.427	3akaR2/4c4/1c7/p7p/2p6/9/P7P/4B4/4Nr3/3AKAB2 b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 11278 nps 663411 hashfull 0 tbhits 0 time 17 pv b7b0
+2	black	1	red	Java	i0h0	120.723	rnbakab1r/9/2c3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2C1N2/9/RNBAKAB1R w - - 0 1	depth 6 score 32
+2	black	2	black	Pikafish	i9h9	122.102	rnbakab1r/9/2c3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2C1N2/9/RNBAKABR1 b - - 0 1	info depth 11 seldepth 21 multipv 1 score cp -36 nodes 21132 nps 174644 hashfull 6 tbhits 0 time 121 pv i9h9 b0c2 c9e7 c2d4
+2	black	3	red	Java	h0h4	150.389	rnbakabr1/9/2c3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2C1N2/9/RNBAKABR1 w - - 0 1	depth 5 score 47
+2	black	4	black	Pikafish	c9e7	132.286	rnbakabr1/9/2c3nc1/p1p1p3p/6p2/2P4R1/P3P1P1P/1C2C1N2/9/RNBAKAB2 b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp -28 lowerbound nodes 16656 nps 138800 hashfull 3 tbhits 0 time 120 pv c9e7 b0c2
+2	black	5	red	Java	g3g4	120.684	rn1akabr1/9/2c1b1nc1/p1p1p3p/6p2/2P4R1/P3P1P1P/1C2C1N2/9/RNBAKAB2 w - - 0 1	depth 5 score 49
+2	black	6	black	Pikafish	g5g4	120.441	rn1akabr1/9/2c1b1nc1/p1p1p3p/6p2/2P3PR1/P3P3P/1C2C1N2/9/RNBAKAB2 b - - 0 1	info depth 12 seldepth 21 multipv 1 score cp -4 upperbound nodes 23447 nps 195391 hashfull 6 tbhits 0 time 120 pv g5g4 h4g4
+2	black	7	red	Java	h4g4	121.330	rn1akabr1/9/2c1b1nc1/p1p1p3p/9/2P3pR1/P3P3P/1C2C1N2/9/RNBAKAB2 w - - 0 1	depth 6 score 37
+2	black	8	black	Pikafish	h7h8	123.168	rn1akabr1/9/2c1b1nc1/p1p1p3p/9/2P3R2/P3P3P/1C2C1N2/9/RNBAKAB2 b - - 0 1	info depth 14 seldepth 20 multipv 1 score cp -4 nodes 26214 nps 214868 hashfull 10 tbhits 0 time 122 pv h7h8 g4h4 b9d8 b0a2 h8i8 h4h9 g7h9 g2f4 a9b9 a0b0 b9b5 b2d2 b5f5 f4d3 h9g7 d2d8 f5d5 d8a8 d5d3
+2	black	9	red	Java	a0a1	121.297	rn1akabr1/7c1/2c1b1n2/p1p1p3p/9/2P3R2/P3P3P/1C2C1N2/9/RNBAKAB2 w - - 0 1	depth 5 score 65
+2	black	10	black	Pikafish	b9d8	120.792	rn1akabr1/7c1/2c1b1n2/p1p1p3p/9/2P3R2/P3P3P/1C2C1N2/R8/1NBAKAB2 b - - 0 1	info depth 9 seldepth 18 multipv 1 score cp 13 upperbound nodes 22409 nps 186741 hashfull 6 tbhits 0 time 120 pv b9d8 g4h4
+2	black	11	red	Java	g4d4	123.449	r2akabr1/3n3c1/2c1b1n2/p1p1p3p/9/2P3R2/P3P3P/1C2C1N2/R8/1NBAKAB2 w - - 0 1	depth 4 score 57
+2	black	12	black	Pikafish	a9b9	127.368	r2akabr1/3n3c1/2c1b1n2/p1p1p3p/9/2PR5/P3P3P/1C2C1N2/R8/1NBAKAB2 b - - 0 1	info depth 9 seldepth 15 multipv 1 score cp 67 lowerbound nodes 12580 nps 103966 hashfull 5 tbhits 0 time 121 pv a9b9 a1b1
+2	black	13	red	Java	b0c2	120.464	1r1akabr1/3n3c1/2c1b1n2/p1p1p3p/9/2PR5/P3P3P/1C2C1N2/R8/1NBAKAB2 w - - 0 1	depth 4 score 72
+2	black	14	black	Pikafish	h8g8	128.752	1r1akabr1/3n3c1/2c1b1n2/p1p1p3p/9/2PR5/P3P3P/1CN1C1N2/R8/2BAKAB2 b - - 0 1	info depth 10 seldepth 17 multipv 1 score cp 141 lowerbound nodes 12979 nps 102196 hashfull 2 tbhits 0 time 127 pv h8g8 g2i1
+2	black	15	red	Java	d4d8	121.413	1r1akabr1/3n2c2/2c1b1n2/p1p1p3p/9/2PR5/P3P3P/1CN1C1N2/R8/2BAKAB2 w - - 0 1	depth 5 score 21
+2	black	16	black	Pikafish	f9e8	124.485	1r1akabr1/3R2c2/2c1b1n2/p1p1p3p/9/2P6/P3P3P/1CN1C1N2/R8/2BAKAB2 b - - 0 1	info depth 7 seldepth 14 multipv 1 score cp 156 upperbound nodes 3552 nps 29114 hashfull 1 tbhits 0 time 122 pv f9e8 d8d4
+2	black	17	red	Java	d8d4	121.686	1r1ak1br1/3Ra1c2/2c1b1n2/p1p1p3p/9/2P6/P3P3P/1CN1C1N2/R8/2BAKAB2 w - - 0 1	depth 5 score -92
+2	black	18	black	Pikafish	g8g2	124.470	1r1ak1br1/4a1c2/2c1b1n2/p1p1p3p/9/2PR5/P3P3P/1CN1C1N2/R8/2BAKAB2 b - - 0 1	info depth 11 seldepth 15 multipv 1 score cp 135 upperbound nodes 13338 nps 109327 hashfull 4 tbhits 0 time 122 pv g8g2 a1c1
+2	black	19	red	Java	a1c1	120.379	1r1ak1br1/4a4/2c1b1n2/p1p1p3p/9/2PR5/P3P3P/1CN1C1c2/R8/2BAKAB2 w - - 0 1	depth 5 score -115
+2	black	20	black	Pikafish	c6c5	123.635	1r1ak1br1/4a4/2c1b1n2/p1p1p3p/9/2PR5/P3P3P/1CN1C1c2/2R6/2BAKAB2 b - - 0 1	info depth 11 seldepth 16 multipv 1 score cp 124 lowerbound nodes 11247 nps 92950 hashfull 1 tbhits 0 time 121 pv c6c5 d4g4
+2	black	21	red	Java	d4g4	121.801	1r1ak1br1/4a4/2c1b1n2/p3p3p/2p6/2PR5/P3P3P/1CN1C1c2/2R6/2BAKAB2 w - - 0 1	depth 5 score -115
+2	black	22	black	Pikafish	c7c4	122.695	1r1ak1br1/4a4/2c1b1n2/p3p3p/2p6/2P3R2/P3P3P/1CN1C1c2/2R6/2BAKAB2 b - - 0 1	info depth 11 seldepth 20 multipv 1 score cp 126 lowerbound nodes 20695 nps 172458 hashfull 7 tbhits 0 time 120 pv c7c4 c1b1
+2	black	23	red	Java	c2e1	120.357	1r1ak1br1/4a4/4b1n2/p3p3p/2p6/2c3R2/P3P3P/1CN1C1c2/2R6/2BAKAB2 w - - 0 1	depth 6 score -121
+2	black	24	black	Pikafish	g2b2	122.300	1r1ak1br1/4a4/4b1n2/p3p3p/2p6/2c3R2/P3P3P/1C2C1c2/2R1N4/2BAKAB2 b - - 0 1	info depth 11 seldepth 19 multipv 1 score cp 108 upperbound nodes 35601 nps 294223 hashfull 12 tbhits 0 time 121 pv g2b2 g4g7
+2	black	25	red	Java	g4g7	120.710	1r1ak1br1/4a4/4b1n2/p3p3p/2p6/2c3R2/P3P3P/1c2C4/2R1N4/2BAKAB2 w - - 0 1	depth 6 score -127
+2	black	26	black	Pikafish	h9h6	121.265	1r1ak1br1/4a4/4b1R2/p3p3p/2p6/2c6/P3P3P/1c2C4/2R1N4/2BAKAB2 b - - 0 1	info depth 11 seldepth 14 multipv 1 score cp 120 upperbound nodes 28429 nps 234950 hashfull 9 tbhits 0 time 121 pv h9h6 e1g2
+2	black	27	red	Java	e1g2	120.669	1r1ak1b2/4a4/4b1R2/p3p2rp/2p6/2c6/P3P3P/1c2C4/2R1N4/2BAKAB2 w - - 0 1	depth 5 score -125
+2	black	28	black	Pikafish	b2b7	123.168	1r1ak1b2/4a4/4b1R2/p3p2rp/2p6/2c6/P3P3P/1c2C1N2/2R6/2BAKAB2 b - - 0 1	info depth 11 seldepth 22 multipv 1 score cp 135 lowerbound nodes 31606 nps 259065 hashfull 8 tbhits 0 time 122 pv b2b7 g7g4
+2	black	29	red	Java	g7g8	120.495	1r1ak1b2/4a4/1c2b1R2/p3p2rp/2p6/2c6/P3P3P/4C1N2/2R6/2BAKAB2 w - - 0 1	depth 6 score -112
+2	black	30	black	Pikafish	b7c7	122.998	1r1ak1b2/4a1R2/1c2b4/p3p2rp/2p6/2c6/P3P3P/4C1N2/2R6/2BAKAB2 b - - 0 1	info depth 12 seldepth 19 multipv 1 score cp 247 nodes 31147 nps 253227 hashfull 12 tbhits 0 time 123 pv b7c7 c1f1 c4b4 g2e1 b4b0
+2	black	31	red	Java	c1d1	121.199	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2p6/2c6/P3P3P/4C1N2/2R6/2BAKAB2 w - - 0 1	depth 5 score -124
+2	black	32	black	Pikafish	c4b4	121.965	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2p6/2c6/P3P3P/4C1N2/3R5/2BAKAB2 b - - 0 1	info depth 13 seldepth 23 multipv 1 score cp 453 nodes 32265 nps 266652 hashfull 10 tbhits 0 time 121 pv c4b4 c0a2 b4b0 d0e1 b0a0 g2f4 b9b0 d1d0 a0d0 e1d0 c7c8 g8g4 b0b4 f0e1 g9i7 e2e6 b4b6 e1f0 b6e6 f4e6 h6e6
+2	black	33	red	Java	c0a2	120.383	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2p6/1c7/P3P3P/4C1N2/3R5/2BAKAB2 w - - 0 1	depth 6 score -127
+2	black	34	black	Pikafish	b4b0	121.690	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2p6/1c7/P3P3P/B3C1N2/3R5/3AKAB2 b - - 0 1	info depth 18 seldepth 18 multipv 1 score cp 475 nodes 29893 nps 247049 hashfull 14 tbhits 0 time 121 pv b4b0 d0e1 b0a0 g2f4 b9b0 d1d0 h6h4 g8f8 a0d0 e1d0 h4h6 f8g8 b0b4 g8g4 c7c8 e2e6 e9f9
+2	black	35	red	Java	d0e1	120.876	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2p6/9/P3P3P/B3C1N2/3R5/1c1AKAB2 w - - 0 1	depth 5 score -133
+2	black	36	black	Pikafish	b0a0	126.184	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2p6/9/P3P3P/B3C1N2/3RA4/1c2KAB2 b - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 483 nodes 21161 nps 172040 hashfull 5 tbhits 0 time 123 pv b0a0 g8g4 b9b0 d1d0 c7b7 g2f4 a0d0 e1d0 b0b4 g0i2 b4b6 d0e1 g9i7 f4g6
+2	black	37	red	Java	d1d5	121.394	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2p6/9/P3P3P/B3C1N2/3RA4/c3KAB2 w - - 0 1	depth 5 score -306
+2	black	38	black	Pikafish	b9b0	126.549	1r1ak1b2/4a1R2/2c1b4/p3p2rp/2pR5/9/P3P3P/B3C1N2/4A4/c3KAB2 b - - 0 1	info depth 14 seldepth 17 multipv 1 score cp 496 nodes 13739 nps 109039 hashfull 5 tbhits 0 time 126 pv b9b0 e1d0 c7d7 a2c0 a0c0 d0e1 d7b7 e0d0 b0a0
+2	black	39	red	Java	e1d0	122.591	3ak1b2/4a1R2/2c1b4/p3p2rp/2pR5/9/P3P3P/B3C1N2/4A4/cr2KAB2 w - - 0 1	depth 5 score -376
+2	black	40	black	Pikafish	a6a5	127.627	3ak1b2/4a1R2/2c1b4/p3p2rp/2pR5/9/P3P3P/B3C1N2/9/cr1AKAB2 b - - 0 1	info depth 12 seldepth 17 multipv 1 score cp 536 nodes 15149 nps 124172 hashfull 6 tbhits 0 time 122 pv a6a5 d5d2
+2	black	41	red	Java	e3e4	126.140	3ak1b2/4a1R2/2c1b4/4p2rp/p1pR5/9/P3P3P/B3C1N2/9/cr1AKAB2 w - - 0 1	depth 4 score -300
+2	black	42	black	Pikafish	c5c4	131.804	3ak1b2/4a1R2/2c1b4/4p2rp/p1pR5/4P4/P7P/B3C1N2/9/cr1AKAB2 b - - 0 1	info depth 13 seldepth 14 multipv 1 score cp 586 nodes 18617 nps 150137 hashfull 7 tbhits 0 time 124 pv c5c4 g2f4 b0b5 d0e1 b5d5 e2e6 d5f5 e4e5 f5f4 g8g9 f4f9
+2	black	43	red	Java	e4e5	122.823	3ak1b2/4a1R2/2c1b4/4p2rp/p2R5/2p1P4/P7P/B3C1N2/9/cr1AKAB2 w - - 0 1	depth 4 score -332
+2	black	44	black	Pikafish	e6e5	128.975	3ak1b2/4a1R2/2c1b4/4p2rp/p2RP4/2p6/P7P/B3C1N2/9/cr1AKAB2 b - - 0 1	info depth 13 seldepth 13 multipv 1 score cp 571 upperbound nodes 12114 nps 97693 hashfull 4 tbhits 0 time 124 pv e6e5 g8f8
+2	black	45	red	Java	g2f4	122.689	3ak1b2/4a1R2/2c1b4/7rp/p2Rp4/2p6/P7P/B3C1N2/9/cr1AKAB2 w - - 0 1	depth 4 score -495
+2	black	46	black	Pikafish	b0b8	122.259	3ak1b2/4a1R2/2c1b4/7rp/p2Rp4/2p2N3/P7P/B3C4/9/cr1AKAB2 b - - 0 1	info depth 14 seldepth 17 multipv 1 score cp 596 nodes 28228 nps 235233 hashfull 9 tbhits 0 time 120 pv b0b8 d0e1 b8b0 e1d0 c4d4 a2c4 d4c4 f4g6 b0b5 d0e1 b5d5 e2e7 g9e7 g6e7
+2	black	47	red	Java	d0e1	121.166	3ak1b2/1r2a1R2/2c1b4/7rp/p2Rp4/2p2N3/P7P/B3C4/9/c2AKAB2 w - - 0 1	depth 6 score -495
+2	black	48	black	Pikafish	b8b0	123.383	3ak1b2/1r2a1R2/2c1b4/7rp/p2Rp4/2p2N3/P7P/B3C4/4A4/c3KAB2 b - - 0 1	info depth 15 seldepth 19 multipv 1 score cp 575 nodes 28140 nps 230655 hashfull 7 tbhits 0 time 122 pv b8b0 e1d0 b0b7 d0e1 h6f6 f4g6 b7b0 e1d0 b0b5 d0e1 b5d5 g6f8 c4d4 a2c4
+2	black	49	red	Java	e1d0	121.271	3ak1b2/4a1R2/2c1b4/7rp/p2Rp4/2p2N3/P7P/B3C4/4A4/cr2KAB2 w - - 0 1	depth 6 score -553
+2	black	50	black	Pikafish	c4d4	124.951	3ak1b2/4a1R2/2c1b4/7rp/p2Rp4/2p2N3/P7P/B3C4/9/cr1AKAB2 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 652 nodes 19587 nps 159243 hashfull 3 tbhits 0 time 123 pv c4d4 d5c5 c7d7 f4d5 d7d8 g8g7 h6d6 e2e7 g9e7 g7e7 d8d5 e7e5 b0d0 e0e1
+2	black	51	red	Java	d5c5	120.420	3ak1b2/4a1R2/2c1b4/7rp/p2Rp4/3p1N3/P7P/B3C4/9/cr1AKAB2 w - - 0 1	depth 4 score -506
+2	black	52	black	Pikafish	c7d7	124.401	3ak1b2/4a1R2/2c1b4/7rp/p1R1p4/3p1N3/P7P/B3C4/9/cr1AKAB2 b - - 0 1	info depth 16 seldepth 16 multipv 1 score cp 673 nodes 21206 nps 172406 hashfull 8 tbhits 0 time 123 pv c7d7 a2c0 a0c0 c5c0 b0c0 f0e1 h6f6 f4h5 f6f1 e2h2 c0c3 h5g3 f1g1 h2h9 e8f9
+2	black	53	red	Java	c5d5	121.088	3ak1b2/4a1R2/3cb4/7rp/p1R1p4/3p1N3/P7P/B3C4/9/cr1AKAB2 w - - 0 1	depth 5 score -630
+2	black	54	black	Pikafish	a0d0	123.358	3ak1b2/4a1R2/3cb4/7rp/p2Rp4/3p1N3/P7P/B3C4/9/cr1AKAB2 b - - 0 1	info depth 15 seldepth 16 multipv 1 score cp 792 nodes 8400 nps 69421 hashfull 1 tbhits 0 time 121 pv a0d0 e2c2 d0d5 c2c0 h6c6 f4d5 c6c3 g8g6 c3e3 g0e2
+2	black	55	red	Java	e2e7	121.216	3ak1b2/4a1R2/3cb4/7rp/p2Rp4/3p1N3/P7P/B3C4/9/1r1cKAB2 w - - 0 1	depth 6 score -872
+2	black	56	black	Pikafish	g9e7	123.242	3ak1b2/4a1R2/3cC4/7rp/p2Rp4/3p1N3/P7P/B8/9/1r1cKAB2 b - - 0 1	info depth 16 seldepth 18 multipv 1 score cp 1059 nodes 16652 nps 136491 hashfull 5 tbhits 0 time 122 pv g9e7 d5b5 b0b5 g8g6 h6h1 a2c0 h1c1 g0e2
+2	black	57	red	Java	d5d4	124.575	3ak4/4a1R2/3cb4/7rp/p2Rp4/3p1N3/P7P/B8/9/1r1cKAB2 w - - 0 1	depth 7 score -920
+2	black	58	black	Pikafish	d0d3	121.285	3ak4/4a1R2/3cb4/7rp/p3p4/3R1N3/P7P/B8/9/1r1cKAB2 b - - 0 1	info depth 22 seldepth 10 multipv 1 score mate 5 nodes 21231 nps 176925 hashfull 2 tbhits 0 time 120 pv d0d3 a2c0 b0c0 e0e1 h6h1 g8g1 h1g1 e1e2 c0c2
+2	black	59	red	Java	a2c0	122.320	3ak4/4a1R2/3cb4/7rp/p3p4/3R1N3/P2c4P/B8/9/1r2KAB2 w - - 0 1	depth 7 score -1897
+2	black	60	black	Pikafish	b0c0	125.688	3ak4/4a1R2/3cb4/7rp/p3p4/3R1N3/P2c4P/9/9/1rB1KAB2 b - - 0 1	info depth 29 seldepth 8 multipv 1 score mate 4 nodes 27028 nps 225233 hashfull 3 tbhits 0 time 120 pv b0c0 e0e1 h6h1 g8g1 h1g1 e1e2 c0c2
+2	black	61	red	Java	e0e1	0.396	3ak4/4a1R2/3cb4/7rp/p3p4/3R1N3/P2c4P/9/9/2r1KAB2 w - - 0 1	depth 0 score -842
+2	black	62	black	Pikafish	h6h1	119.886	3ak4/4a1R2/3cb4/7rp/p3p4/3R1N3/P2c4P/9/4K4/2r2AB2 b - - 0 1	info depth 61 seldepth 6 multipv 1 score mate 3 nodes 109588 nps 913233 hashfull 3 tbhits 0 time 120 pv h6h1 g8g1 h1g1 e1e2 c0c2
+2	black	63	red	Java	g8g1	1.697	3ak4/4a1R2/3cb4/8p/p3p4/3R1N3/P2c4P/9/4K2r1/2r2AB2 w - - 0 1	depth 4 score -28996
+2	black	64	black	Pikafish	h1g1	16.377	3ak4/4a4/3cb4/8p/p3p4/3R1N3/P2c4P/9/4K1Rr1/2r2AB2 b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 21679 nps 1445266 hashfull 0 tbhits 0 time 15 pv h1g1 e1e2 c0c2
+2	black	65	red	Java	e1e2	0.339	3ak4/4a4/3cb4/8p/p3p4/3R1N3/P2c4P/9/4K1r2/2r2AB2 w - - 0 1	depth 0 score -1897
+2	black	66	black	Pikafish	c0c2	11.489	3ak4/4a4/3cb4/8p/p3p4/3R1N3/P2c4P/4K4/6r2/2r2AB2 b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 13739 nps 1249000 hashfull 6 tbhits 0 time 11 pv c0c2
+2	red	1	red	Pikafish	b0c2	125.898	rnbakab1r/9/2c3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2C1N2/9/RNBAKAB1R w - - 0 1	info depth 11 seldepth 15 multipv 1 score cp 50 nodes 17921 nps 142230 hashfull 5 tbhits 0 time 126 pv b0c2 b9a7
+2	red	2	black	Java	c6c5	120.481	rnbakab1r/9/2c3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKAB1R b - - 0 1	depth 5 score 24
+2	red	3	red	Pikafish	c2d4	134.168	rnbakab1r/9/2c3nc1/p3p3p/2p3p2/2P6/P3P1P1P/1CN1C1N2/9/R1BAKAB1R w - - 0 1	info depth 13 seldepth 19 multipv 1 score cp 68 upperbound nodes 20234 nps 159322 hashfull 6 tbhits 0 time 127 pv c2d4 c5c4
+2	red	4	black	Java	c5c4	140.135	rnbakab1r/9/2c3nc1/p3p3p/2p3p2/2PN5/P3P1P1P/1C2C1N2/9/R1BAKAB1R b - - 0 1	depth 7 score 39
+2	red	5	red	Pikafish	d4e6	121.069	rnbakab1r/9/2c3nc1/p3p3p/6p2/2pN5/P3P1P1P/1C2C1N2/9/R1BAKAB1R w - - 0 1	info depth 15 seldepth 28 multipv 1 score cp 63 nodes 20991 nps 174925 hashfull 6 tbhits 0 time 120 pv d4e6 c9e7 e6g7 c7g7 i0h0 i9i7 e3e4 b9c7 h0h6 g7g8 e4e5 a9b9 b2b6 g8h8 h6f6 h8e8 g2e3 c4d4
+2	red	6	black	Java	g7e6	120.748	rnbakab1r/9/2c3nc1/p3N3p/6p2/2p6/P3P1P1P/1C2C1N2/9/R1BAKAB1R b - - 0 1	depth 7 score 36
+2	red	7	red	Pikafish	e2e6	122.963	rnbakab1r/9/2c4c1/p3n3p/6p2/2p6/P3P1P1P/1C2C1N2/9/R1BAKAB1R w - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 211 lowerbound nodes 27619 nps 228256 hashfull 10 tbhits 0 time 121 pv e2e6 c7c5
+2	red	8	black	Java	b9a7	120.826	rnbakab1r/9/2c4c1/p3C3p/6p2/2p6/P3P1P1P/1C4N2/9/R1BAKAB1R b - - 0 1	depth 6 score 27
+2	red	9	red	Pikafish	i0h0	159.291	r1bakab1r/9/n1c4c1/p3C3p/6p2/2p6/P3P1P1P/1C4N2/9/R1BAKAB1R w - - 0 1	info depth 11 seldepth 14 multipv 1 score cp 202 upperbound nodes 11023 nps 76548 hashfull 4 tbhits 0 time 144 pv i0h0 i9i7
+2	red	10	black	Java	h7g7	132.939	r1bakab1r/9/n1c4c1/p3C3p/6p2/2p6/P3P1P1P/1C4N2/9/R1BAKABR1 b - - 0 1	depth 6 score 28
+2	red	11	red	Pikafish	b2b5	123.313	r1bakab1r/9/n1c3c2/p3C3p/6p2/2p6/P3P1P1P/1C4N2/9/R1BAKABR1 w - - 0 1	info depth 9 seldepth 14 multipv 1 score cp 213 upperbound nodes 13235 nps 108483 hashfull 5 tbhits 0 time 122 pv b2b5 a7c6
+2	red	12	black	Java	a7c6	120.918	r1bakab1r/9/n1c3c2/p3C3p/1C4p2/2p6/P3P1P1P/6N2/9/R1BAKABR1 b - - 0 1	depth 8 score -18
+2	red	13	red	Pikafish	a0b0	123.835	r1bakab1r/9/2c3c2/p1n1C3p/1C4p2/2p6/P3P1P1P/6N2/9/R1BAKABR1 w - - 0 1	info depth 10 seldepth 20 multipv 1 score cp 205 upperbound nodes 25391 nps 206430 hashfull 6 tbhits 0 time 123 pv a0b0 i9i8
+2	red	14	black	Java	g5g4	120.379	r1bakab1r/9/2c3c2/p1n1C3p/1C4p2/2p6/P3P1P1P/6N2/9/1RBAKABR1 b - - 0 1	depth 6 score 180
+2	red	15	red	Pikafish	b5g5	121.697	r1bakab1r/9/2c3c2/p1n1C3p/1C7/2p3p2/P3P1P1P/6N2/9/1RBAKABR1 w - - 0 1	info depth 13 seldepth 13 multipv 1 score cp 289 nodes 22012 nps 181917 hashfull 12 tbhits 0 time 121 pv b5g5 g9i7 b0b6 c6e5 g5f5 e5f3 g3g4 c7c0 d0e1 a9a7 b6d6 a7f7
+2	red	16	black	Java	g4g3	120.376	r1bakab1r/9/2c3c2/p1n1C3p/6C2/2p3p2/P3P1P1P/6N2/9/1RBAKABR1 b - - 0 1	depth 6 score 183
+2	red	17	red	Pikafish	b0b8	122.414	r1bakab1r/9/2c3c2/p1n1C3p/6C2/2p6/P3P1p1P/6N2/9/1RBAKABR1 w - - 0 1	info depth 11 seldepth 17 multipv 1 score cp 433 lowerbound nodes 30024 nps 246098 hashfull 9 tbhits 0 time 122 pv b0b8 c4d4
+2	red	18	black	Java	c4d4	120.317	r1bakab1r/1R7/2c3c2/p1n1C3p/6C2/2p6/P3P1p1P/6N2/9/2BAKABR1 b - - 0 1	depth 6 score 201
+2	red	19	red	Pikafish	c0e2	124.038	r1bakab1r/1R7/2c3c2/p1n1C3p/6C2/3p5/P3P1p1P/6N2/9/2BAKABR1 w - - 0 1	info depth 11 seldepth 17 multipv 1 score cp 513 nodes 28506 nps 235586 hashfull 9 tbhits 0 time 121 pv c0e2 g3h3 h0h3 c7a7 b8c8 g9i7 g5d5 a7a3 h3h8 a3a0 e0e1
+2	red	20	black	Java	c7d7	120.461	r1bakab1r/1R7/2c3c2/p1n1C3p/6C2/3p5/P3P1p1P/4B1N2/9/3AKABR1 b - - 0 1	depth 5 score 153
+2	red	21	red	Pikafish	h0h8	123.236	r1bakab1r/1R7/3c2c2/p1n1C3p/6C2/3p5/P3P1p1P/4B1N2/9/3AKABR1 w - - 0 1	info depth 22 seldepth 8 multipv 1 score mate 4 nodes 32394 nps 269950 hashfull 3 tbhits 0 time 120 pv h0h8 d7d8 b8d8 g7g8 d8g8 a9a8 g8e8
+2	red	22	black	Java	d7d8	11.488	r1bakab1r/1R5R1/3c2c2/p1n1C3p/6C2/3p5/P3P1p1P/4B1N2/9/3AKAB2 b - - 0 1	depth 4 score -28996
+2	red	23	red	Pikafish	h8d8	62.364	r1bakab1r/1R1c3R1/6c2/p1n1C3p/6C2/3p5/P3P1p1P/4B1N2/9/3AKAB2 w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 41799 nps 685229 hashfull 0 tbhits 0 time 61 pv h8d8 g7g8 d8e8
+2	red	24	black	Java	c6b8	1.355	r1bakab1r/1R1R5/6c2/p1n1C3p/6C2/3p5/P3P1p1P/4B1N2/9/3AKAB2 b - - 0 1	depth 2 score -28998
+2	red	25	red	Pikafish	g5e5	12.495	r1bakab1r/1n1R5/6c2/p3C3p/6C2/3p5/P3P1p1P/4B1N2/9/3AKAB2 w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 11282 nps 1025636 hashfull 0 tbhits 0 time 11 pv g5e5
+3	red	1	red	Pikafish	b0c2	121.957	r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2B1NC1/9/RN1AKAB1R w - - 0 1	info depth 14 seldepth 20 multipv 1 score cp 7 nodes 23003 nps 190107 hashfull 8 tbhits 0 time 121 pv b0c2 c9e7 a0a1 i9i8 i0i1 c6c5 c4c5 e7c5 i1d1 a9a8 h2h6 c5e7
+3	red	2	black	Java	g7f5	120.977	r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1CN1B1NC1/9/R2AKAB1R b - - 0 1	depth 6 score 26
+3	red	3	red	Pikafish	a0a1	122.901	r1bakab1r/9/1cn4c1/p1p1p3p/5np2/2P6/P3P1P1P/1CN1B1NC1/9/R2AKAB1R w - - 0 1	info depth 11 seldepth 16 multipv 1 score cp 18 upperbound nodes 21179 nps 175033 hashfull 7 tbhits 0 time 121 pv a0a1 h7f7
+3	red	4	black	Java	i9i8	151.628	r1bakab1r/9/1cn4c1/p1p1p3p/5np2/2P6/P3P1P1P/1CN1B1NC1/R8/3AKAB1R b - - 0 1	depth 5 score 29
+3	red	5	red	Pikafish	a1f1	130.330	r1bakab2/8r/1cn4c1/p1p1p3p/5np2/2P6/P3P1P1P/1CN1B1NC1/R8/3AKAB1R w - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 23 upperbound nodes 13424 nps 110032 hashfull 5 tbhits 0 time 122 pv a1f1 f5g3
+3	red	6	black	Java	f5g3	121.154	r1bakab2/8r/1cn4c1/p1p1p3p/5np2/2P6/P3P1P1P/1CN1B1NC1/5R3/3AKAB1R b - - 0 1	depth 6 score 52
+3	red	7	red	Pikafish	b2b3	122.415	r1bakab2/8r/1cn4c1/p1p1p3p/6p2/2P6/P3P1n1P/1CN1B1NC1/5R3/3AKAB1R w - - 0 1	info depth 11 seldepth 20 multipv 1 score cp 20 upperbound nodes 18688 nps 153180 hashfull 9 tbhits 0 time 122 pv b2b3 h7g7
+3	red	8	black	Java	h7g7	120.938	r1bakab2/8r/1cn4c1/p1p1p3p/6p2/2P6/PC2P1n1P/2N1B1NC1/5R3/3AKAB1R b - - 0 1	depth 6 score 49
+3	red	9	red	Pikafish	f1f6	120.752	r1bakab2/8r/1cn3c2/p1p1p3p/6p2/2P6/PC2P1n1P/2N1B1NC1/5R3/3AKAB1R w - - 0 1	info depth 12 seldepth 15 multipv 1 score cp 22 nodes 26937 nps 224475 hashfull 8 tbhits 0 time 120 pv f1f6 c9e7 f6g6 i8h8 i0h0 g3f5 g2f4 a9a8
+3	red	10	black	Java	g3e2	121.436	r1bakab2/8r/1cn3c2/p1p1pR2p/6p2/2P6/PC2P1n1P/2N1B1NC1/9/3AKAB1R b - - 0 1	depth 6 score 218
+3	red	11	red	Pikafish	h2e2	122.181	r1bakab2/8r/1cn3c2/p1p1pR2p/6p2/2P6/PC2P3P/2N1n1NC1/9/3AKAB1R w - - 0 1	info depth 10 seldepth 20 multipv 1 score cp 46 upperbound nodes 30531 nps 252322 hashfull 10 tbhits 0 time 121 pv h2e2 g7g2
+3	red	12	black	Java	g7g2	121.467	r1bakab2/8r/1cn3c2/p1p1pR2p/6p2/2P6/PC2P3P/2N1C1N2/9/3AKAB1R b - - 0 1	depth 6 score 194
+3	red	13	red	Pikafish	c2d4	120.713	r1bakab2/8r/1cn6/p1p1pR2p/6p2/2P6/PC2P3P/2N1C1c2/9/3AKAB1R w - - 0 1	info depth 10 seldepth 24 multipv 1 score cp 35 upperbound nodes 32369 nps 269741 hashfull 10 tbhits 0 time 120 pv c2d4 b7b6
+3	red	14	black	Java	g5g4	120.673	r1bakab2/8r/1cn6/p1p1pR2p/6p2/2PN5/PC2P3P/4C1c2/9/3AKAB1R b - - 0 1	depth 5 score 177
+3	red	15	red	Pikafish	d4e6	121.704	r1bakab2/8r/1cn6/p1p1pR2p/9/2PN2p2/PC2P3P/4C1c2/9/3AKAB1R w - - 0 1	info depth 11 seldepth 19 multipv 1 score cp 211 upperbound nodes 35167 nps 293058 hashfull 9 tbhits 0 time 120 pv d4e6 c7e6
+3	red	16	black	Java	c7e6	120.986	r1bakab2/8r/1cn6/p1p1NR2p/9/2P3p2/PC2P3P/4C1c2/9/3AKAB1R b - - 0 1	depth 6 score 169
+3	red	17	red	Pikafish	e2e6	123.911	r1bakab2/8r/1c7/p1p1nR2p/9/2P3p2/PC2P3P/4C1c2/9/3AKAB1R w - - 0 1	info depth 12 seldepth 20 multipv 1 score cp 203 upperbound nodes 16970 nps 137967 hashfull 8 tbhits 0 time 123 pv e2e6 i8d8
+3	red	18	black	Java	g2a2	120.267	r1bakab2/8r/1c7/p1p1CR2p/9/2P3p2/PC2P3P/6c2/9/3AKAB1R b - - 0 1	depth 5 score 218
+3	red	19	red	Pikafish	b3b5	122.975	r1bakab2/8r/1c7/p1p1CR2p/9/2P3p2/PC2P3P/c8/9/3AKAB1R w - - 0 1	info depth 11 seldepth 17 multipv 1 score cp 317 lowerbound nodes 20897 nps 171286 hashfull 7 tbhits 0 time 122 pv b3b5 c6c5
+3	red	20	black	Java	c6c5	120.206	r1bakab2/8r/1c7/p1p1CR2p/1C7/2P3p2/P3P3P/c8/9/3AKAB1R b - - 0 1	depth 7 score 83
+3	red	21	red	Pikafish	i0h0	120.690	r1bakab2/8r/1c7/p3CR2p/1Cp6/2P3p2/P3P3P/c8/9/3AKAB1R w - - 0 1	info depth 12 seldepth 15 multipv 1 score cp 323 nodes 12942 nps 106958 hashfull 3 tbhits 0 time 121 pv i0h0 b7g7 h0h5 i8d8 g0e2 a2a0 e0e1 a9a7 e6e4 a7d7
+3	red	22	black	Java	a2a0	121.293	r1bakab2/8r/1c7/p3CR2p/1Cp6/2P3p2/P3P3P/c8/9/3AKABR1 b - - 0 1	depth 5 score 211
+3	red	23	red	Pikafish	d0e1	132.371	r1bakab2/8r/1c7/p3CR2p/1Cp6/2P3p2/P3P3P/9/9/c2AKABR1 w - - 0 1	info depth 9 seldepth 25 multipv 1 score cp 298 nodes 16786 nps 138727 hashfull 5 tbhits 0 time 121 pv d0e1 b7g7 g0e2 i8d8 h0h5 a9b9 e6e5
+3	red	24	black	Java	i8c8	122.096	r1bakab2/8r/1c7/p3CR2p/1Cp6/2P3p2/P3P3P/9/4A4/c3KABR1 b - - 0 1	depth 5 score 160
+3	red	25	red	Pikafish	h0h7	122.244	r1bakab2/2r6/1c7/p3CR2p/1Cp6/2P3p2/P3P3P/9/4A4/c3KABR1 w - - 0 1	info depth 10 seldepth 14 multipv 1 score cp 489 lowerbound nodes 19388 nps 161566 hashfull 5 tbhits 0 time 120 pv h0h7 a9a7
+3	red	26	black	Java	b7b6	120.427	r1bakab2/2r6/1c5R1/p3CR2p/1Cp6/2P3p2/P3P3P/9/4A4/c3KAB2 b - - 0 1	depth 6 score -27
+3	red	27	red	Pikafish	e6e4	124.097	r1bakab2/2r6/7R1/pc2CR2p/1Cp6/2P3p2/P3P3P/9/4A4/c3KAB2 w - - 0 1	info depth 13 seldepth 19 multipv 1 score cp 585 nodes 33789 nps 279247 hashfull 11 tbhits 0 time 121 pv e6e4 b6b9 h7f7 c8h8 f7f9 e9e8 f6b6 b9b5 b6b5 a9a8 c4c5
+3	red	28	black	Java	a9a8	120.312	r1bakab2/2r6/7R1/pc3R2p/1Cp6/2P1C1p2/P3P3P/9/4A4/c3KAB2 b - - 0 1	depth 6 score -228
+3	red	29	red	Pikafish	h7f7	119.960	2bakab2/r1r6/7R1/pc3R2p/1Cp6/2P1C1p2/P3P3P/9/4A4/c3KAB2 w - - 0 1	info depth 15 seldepth 17 multipv 1 score cp 579 nodes 33539 nps 279491 hashfull 13 tbhits 0 time 120 pv h7f7 b6b7 f7b7 g4f4 f6f4 c8f8 f4g4 f8d8 g4g5 a8c8 g5e5 d9e8 e5d5 e9d9
+3	red	30	black	Java	b6b7	120.455	2bakab2/r1r6/5R3/pc3R2p/1Cp6/2P1C1p2/P3P3P/9/4A4/c3KAB2 b - - 0 1	depth 6 score -406
+3	red	31	red	Pikafish	f7b7	123.206	2bakab2/r1r6/1c3R3/p4R2p/1Cp6/2P1C1p2/P3P3P/9/4A4/c3KAB2 w - - 0 1	info depth 15 seldepth 16 multipv 1 score cp 579 nodes 19801 nps 162303 hashfull 7 tbhits 0 time 122 pv f7b7 g4f4 f6f4 c8f8 f4f5 f8f5 b5f5 e9e8 f5e5 e8d8 b7b1 f9e8 e5d5
+3	red	32	black	Java	c8f8	122.055	2bakab2/r1r6/1R7/p4R2p/1Cp6/2P1C1p2/P3P3P/9/4A4/c3KAB2 b - - 0 1	depth 6 score -462
+3	red	33	red	Pikafish	b5b6	123.688	2bakab2/r4r3/1R7/p4R2p/1Cp6/2P1C1p2/P3P3P/9/4A4/c3KAB2 w - - 0 1	info depth 17 seldepth 19 multipv 1 score cp 980 nodes 26387 nps 219891 hashfull 11 tbhits 0 time 120 pv b5b6 e9e8 b6e6 e8d8 f6f8 d9e8 c4c5 a8a7 b7b8 d8d7 e4d4 a7c7 c5d5 d7e7 d4e4 e7d7
+3	red	34	black	Java	e9e8	121.893	2bakab2/r4r3/1R7/pC3R2p/2p6/2P1C1p2/P3P3P/9/4A4/c3KAB2 b - - 0 1	depth 7 score -1458
+3	red	35	red	Pikafish	b6e6	122.353	2ba1ab2/r3kr3/1R7/pC3R2p/2p6/2P1C1p2/P3P3P/9/4A4/c3KAB2 w - - 0 1	info depth 22 seldepth 12 multipv 1 score mate 6 nodes 33580 nps 277520 hashfull 5 tbhits 0 time 121 pv b6e6 e8d8 b7b1 a8a7 f6f8 f9e8 b1d1 a7d7 e4d4 d7a7 e6d6
+3	red	36	black	Java	e8d8	0.458	2ba1ab2/r3kr3/1R7/p3CR2p/2p6/2P1C1p2/P3P3P/9/4A4/c3KAB2 b - - 0 1	depth 0 score -320
+3	red	37	red	Pikafish	b7b1	123.806	2ba1ab2/r2k1r3/1R7/p3CR2p/2p6/2P1C1p2/P3P3P/9/4A4/c3KAB2 w - - 0 1	info depth 28 seldepth 10 multipv 1 score mate 5 nodes 35291 nps 286918 hashfull 8 tbhits 0 time 123 pv b7b1 a8a7 f6f8 f9e8 b1d1 a7d7 e4d4 d7a7 e6d6
+3	red	38	black	Java	a8a7	100.941	2ba1ab2/r2k1r3/9/p3CR2p/2p6/2P1C1p2/P3P3P/9/1R2A4/c3KAB2 b - - 0 1	depth 8 score -28992
+3	red	39	red	Pikafish	f6f8	120.381	2ba1ab2/3k1r3/r8/p3CR2p/2p6/2P1C1p2/P3P3P/9/1R2A4/c3KAB2 w - - 0 1	info depth 39 seldepth 8 multipv 1 score mate 4 nodes 101644 nps 847033 hashfull 8 tbhits 0 time 120 pv f6f8 f9e8 b1d1 a7d7 e4d4 d7a7 e6d6
+3	red	40	black	Java	d9e8	15.474	2ba1ab2/3k1R3/r8/p3C3p/2p6/2P1C1p2/P3P3P/9/1R2A4/c3KAB2 b - - 0 1	depth 6 score -28994
+3	red	41	red	Pikafish	b1d1	121.353	2b2ab2/3kaR3/r8/p3C3p/2p6/2P1C1p2/P3P3P/9/1R2A4/c3KAB2 w - - 0 1	info depth 113 seldepth 6 multipv 1 score mate 3 nodes 234451 nps 1953758 hashfull 1 tbhits 0 time 120 pv b1d1 a7d7 e6d6 d7e7 e4d4
+3	red	42	black	Java	a7d7	0.642	2b2ab2/3kaR3/r8/p3C3p/2p6/2P1C1p2/P3P3P/9/3RA4/c3KAB2 b - - 0 1	depth 0 score -1259
+3	red	43	red	Pikafish	e6d6	12.396	2b2ab2/3kaR3/3r5/p3C3p/2p6/2P1C1p2/P3P3P/9/3RA4/c3KAB2 w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 19371 nps 1614250 hashfull 0 tbhits 0 time 12 pv e6d6 d7e7 e4d4
+3	red	44	black	Java	d7c7	0.929	2b2ab2/3kaR3/3r5/p2C4p/2p6/2P1C1p2/P3P3P/9/3RA4/c3KAB2 b - - 0 1	depth 2 score -28998
+3	red	45	red	Pikafish	e4d4	8.968	2b2ab2/3kaR3/2r6/p2C4p/2p6/2P1C1p2/P3P3P/9/3RA4/c3KAB2 w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 10557 nps 1508142 hashfull 0 tbhits 0 time 7 pv e4d4
+3	black	1	red	Java	b2c2	120.488	r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/1C2B1NC1/9/RN1AKAB1R w - - 0 1	depth 6 score -16
+3	black	2	black	Pikafish	i9i8	123.628	r1bakab1r/9/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/2C1B1NC1/9/RN1AKAB1R b - - 0 1	info depth 11 seldepth 15 multipv 1 score cp 20 lowerbound nodes 28434 nps 234991 hashfull 10 tbhits 0 time 121 pv i9i8 c2c6
+3	black	3	red	Java	c2c6	120.555	r1bakab2/8r/1cn3nc1/p1p1p3p/6p2/2P6/P3P1P1P/2C1B1NC1/9/RN1AKAB1R w - - 0 1	depth 6 score 4
+3	black	4	black	Pikafish	b7b3	121.118	r1bakab2/8r/1cn3nc1/p1C1p3p/6p2/2P6/P3P1P1P/4B1NC1/9/RN1AKAB1R b - - 0 1	info depth 13 seldepth 21 multipv 1 score cp 20 lowerbound nodes 36658 nps 305483 hashfull 11 tbhits 0 time 120 pv b7b3 b0c2
+3	black	5	red	Java	b0c2	120.519	r1bakab2/8r/2n3nc1/p1C1p3p/6p2/2P6/Pc2P1P1P/4B1NC1/9/RN1AKAB1R w - - 0 1	depth 5 score 15
+3	black	6	black	Pikafish	b3g3	121.382	r1bakab2/8r/2n3nc1/p1C1p3p/6p2/2P6/Pc2P1P1P/2N1B1NC1/9/R2AKAB1R b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp 24 lowerbound nodes 10621 nps 87776 hashfull 4 tbhits 0 time 121 pv b3g3 a0a1
+3	black	7	red	Java	a0b0	121.668	r1bakab2/8r/2n3nc1/p1C1p3p/6p2/2P6/P3P1c1P/2N1B1NC1/9/R2AKAB1R w - - 0 1	depth 5 score 13
+3	black	8	black	Pikafish	i8f8	120.634	r1bakab2/8r/2n3nc1/p1C1p3p/6p2/2P6/P3P1c1P/2N1B1NC1/9/1R1AKAB1R b - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 29 nodes 30326 nps 252716 hashfull 14 tbhits 0 time 120 pv i8f8 f0e1 c9e7 g0i2 d9e8 b0b7 f8f1 i0f0 f1h1
+3	black	9	red	Java	b0b5	120.579	r1bakab2/5r3/2n3nc1/p1C1p3p/6p2/2P6/P3P1c1P/2N1B1NC1/9/1R1AKAB1R w - - 0 1	depth 5 score 48
+3	black	10	black	Pikafish	c9e7	120.788	r1bakab2/5r3/2n3nc1/p1C1p3p/1R4p2/2P6/P3P1c1P/2N1B1NC1/9/3AKAB1R b - - 0 1	info depth 12 seldepth 20 multipv 1 score cp 58 lowerbound nodes 28569 nps 238075 hashfull 13 tbhits 0 time 120 pv c9e7 h2i2
+3	black	11	red	Java	b5b7	121.407	r2akab2/5r3/2n1b1nc1/p1C1p3p/1R4p2/2P6/P3P1c1P/2N1B1NC1/9/3AKAB1R w - - 0 1	depth 5 score 45
+3	black	12	black	Pikafish	f8f1	123.871	r2akab2/5r3/1Rn1b1nc1/p1C1p3p/6p2/2P6/P3P1c1P/2N1B1NC1/9/3AKAB1R b - - 0 1	info depth 11 seldepth 14 multipv 1 score cp 139 nodes 16257 nps 134355 hashfull 9 tbhits 0 time 121 pv f8f1 f0e1
+3	black	13	red	Java	h2i2	120.849	r2akab2/9/1Rn1b1nc1/p1C1p3p/6p2/2P6/P3P1c1P/2N1B1NC1/5r3/3AKAB1R w - - 0 1	depth 5 score 41
+3	black	14	black	Pikafish	g7h5	122.507	r2akab2/9/1Rn1b1nc1/p1C1p3p/6p2/2P6/P3P1c1P/2N1B1N1C/5r3/3AKAB1R b - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 132 upperbound nodes 15764 nps 130280 hashfull 4 tbhits 0 time 121 pv g7h5 i0i1
+3	black	15	red	Java	i2i6	120.505	r2akab2/9/1Rn1b2c1/p1C1p3p/6pn1/2P6/P3P1c1P/2N1B1N1C/5r3/3AKAB1R w - - 0 1	depth 6 score 65
+3	black	16	black	Pikafish	e6e5	122.689	r2akab2/9/1Rn1b2c1/p1C1p3C/6pn1/2P6/P3P1c1P/2N1B1N2/5r3/3AKAB1R b - - 0 1	info depth 11 seldepth 19 multipv 1 score cp 186 upperbound nodes 25917 nps 212434 hashfull 5 tbhits 0 time 122 pv e6e5 i6i4
+3	black	17	red	Java	i3i4	140.250	r2akab2/9/1Rn1b2c1/p1C5C/4p1pn1/2P6/P3P1c1P/2N1B1N2/5r3/3AKAB1R w - - 0 1	depth 4 score 81
+3	black	18	black	Pikafish	g5g4	122.717	r2akab2/9/1Rn1b2c1/p1C5C/4p1pn1/2P5P/P3P1c2/2N1B1N2/5r3/3AKAB1R b - - 0 1	info depth 14 seldepth 33 multipv 1 score cp 217 upperbound nodes 30404 nps 251272 hashfull 12 tbhits 0 time 121 pv g5g4 i0i1
+3	black	19	red	Java	e2g4	122.085	r2akab2/9/1Rn1b2c1/p1C5C/4p2n1/2P3p1P/P3P1c2/2N1B1N2/5r3/3AKAB1R w - - 0 1	depth 4 score 107
+3	black	20	black	Pikafish	h5f4	121.297	r2akab2/9/1Rn1b2c1/p1C5C/4p2n1/2P3B1P/P3P1c2/2N3N2/5r3/3AKAB1R b - - 0 1	info depth 12 seldepth 18 multipv 1 score cp 310 nodes 14685 nps 121363 hashfull 5 tbhits 0 time 121 pv h5f4 g2i3 f4d3 c2e1 e7c5 b7b1 a9a8 g0i2 a8f8 i0g0 f8f6 i4i5 h7e7 e1d3 f1b1 g0g3
+3	black	21	red	Java	g2i3	121.977	r2akab2/9/1Rn1b2c1/p1C5C/4p4/2P2nB1P/P3P1c2/2N3N2/5r3/3AKAB1R w - - 0 1	depth 5 score 102
+3	black	22	black	Pikafish	f4d3	154.414	r2akab2/9/1Rn1b2c1/p1C5C/4p4/2P2nB1P/P3P1c1N/2N6/5r3/3AKAB1R b - - 0 1	info depth 13 seldepth 22 multipv 1 score cp 352 lowerbound nodes 13648 nps 107464 hashfull 3 tbhits 0 time 127 pv f4d3 c2e1
+3	black	23	red	Java	c2d4	146.466	r2akab2/9/1Rn1b2c1/p1C5C/4p4/2P3B1P/P2nP1c1N/2N6/5r3/3AKAB1R w - - 0 1	depth 4 score 115
+3	black	24	black	Pikafish	e7c5	137.155	r2akab2/9/1Rn1b2c1/p1C5C/4p4/2PN2B1P/P2nP1c1N/9/5r3/3AKAB1R b - - 0 1	info depth 12 seldepth 14 multipv 1 score cp 575 nodes 6684 nps 55239 hashfull 2 tbhits 0 time 121 pv e7c5 d0e1 h7b7 c4c5 b7b0 i0h0 a9a8
+3	black	25	red	Java	c4c5	126.346	r2akab2/9/1Rn4c1/p1C5C/2b1p4/2PN2B1P/P2nP1c1N/9/5r3/3AKAB1R w - - 0 1	depth 6 score -587
+3	black	26	black	Pikafish	h7b7	186.283	r2akab2/9/1Rn4c1/p1C5C/2P1p4/3N2B1P/P2nP1c1N/9/5r3/3AKAB1R b - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 571 nodes 7621 nps 58175 hashfull 3 tbhits 0 time 131 pv h7b7 i0h0 b7b0 d0e1 a9b9 h0h7 e5e4 h7c7 e4d4 i6a6
+3	black	27	red	Java	i6h6	126.096	r2akab2/9/1cn6/p1C5C/2P1p4/3N2B1P/P2nP1c1N/9/5r3/3AKAB1R w - - 0 1	depth 5 score -585
+3	black	28	black	Pikafish	e5e4	132.460	r2akab2/9/1cn6/p1C4C1/2P1p4/3N2B1P/P2nP1c1N/9/5r3/3AKAB1R b - - 0 1	info depth 13 seldepth 14 multipv 1 score cp 636 nodes 11786 nps 95048 hashfull 3 tbhits 0 time 124 pv e5e4 d4b5 c7e6 h6h4 d3c5 h4e4 c5e4 e3e4 a9c9 c6c3
+3	black	29	red	Java	d4b5	121.214	r2akab2/9/1cn6/p1C4C1/2P6/3Np1B1P/P2nP1c1N/9/5r3/3AKAB1R w - - 0 1	depth 5 score -693
+3	black	30	black	Pikafish	c7e6	120.550	r2akab2/9/1cn6/p1C4C1/1NP6/4p1B1P/P2nP1c1N/9/5r3/3AKAB1R b - - 0 1	info depth 14 seldepth 20 multipv 1 score cp 683 nodes 21199 nps 176658 hashfull 8 tbhits 0 time 120 pv c7e6 i0h0 e6c5 h0h1 f1h1 i3h1 a9c9 h1g3 c9c6 g3e4 c6h6
+3	black	31	red	Java	i4i5	120.859	r2akab2/9/1c7/p1C1n2C1/1NP6/4p1B1P/P2nP1c1N/9/5r3/3AKAB1R w - - 0 1	depth 5 score -748
+3	black	32	black	Pikafish	a9c9	123.292	r2akab2/9/1c7/p1C1n2C1/1NP5P/4p1B2/P2nP1c1N/9/5r3/3AKAB1R b - - 0 1	info depth 12 seldepth 15 multipv 1 score cp 779 lowerbound nodes 9613 nps 79446 hashfull 3 tbhits 0 time 121 pv a9c9 d0e1
+3	black	33	red	Java	i3h5	120.592	2rakab2/9/1c7/p1C1n2C1/1NP5P/4p1B2/P2nP1c1N/9/5r3/3AKAB1R w - - 0 1	depth 6 score -718
+3	black	34	black	Pikafish	e6c5	120.916	2rakab2/9/1c7/p1C1n2C1/1NP4NP/4p1B2/P2nP1c2/9/5r3/3AKAB1R b - - 0 1	info depth 14 seldepth 17 multipv 1 score cp 840 nodes 20348 nps 169566 hashfull 9 tbhits 0 time 120 pv e6c5 h5g3 c5b3 b5c3 c9c6 g3e4 d3c1 c3d1 f1d1 f0e1 c6h6
+3	black	35	red	Java	h5g3	120.401	2rakab2/9/1c7/p1C4C1/1Nn4NP/4p1B2/P2nP1c2/9/5r3/3AKAB1R w - - 0 1	depth 6 score -549
+3	black	36	black	Pikafish	c5b3	120.848	2rakab2/9/1c7/p1C4C1/1Nn5P/4p1B2/P2nP1N2/9/5r3/3AKAB1R b - - 0 1	info depth 15 seldepth 19 multipv 1 score cp 922 nodes 24896 nps 207466 hashfull 9 tbhits 0 time 120 pv c5b3 d0e1 c9c6 g4e2 b3c1 e0d0 b7d7 h6d6 d3e1 d6i6 e1c2
+3	black	37	red	Java	b5c3	120.780	2rakab2/9/1c7/p1C4C1/1N6P/4p1B2/Pn1nP1N2/9/5r3/3AKAB1R w - - 0 1	depth 6 score -863
+3	black	38	black	Pikafish	b3c1	125.415	2rakab2/9/1c7/p1C4C1/8P/4p1B2/PnNnP1N2/9/5r3/3AKAB1R b - - 0 1	info depth 23 seldepth 10 multipv 1 score mate 5 nodes 37940 nps 313553 hashfull 6 tbhits 0 time 121 pv b3c1 c6c1 d3c1 c3d1 f1d1 g3e2 d1d2 e0e1 b7b1
+3	black	39	red	Java	c6c1	106.125	2rakab2/9/1c7/p1C4C1/8P/4p1B2/P1NnP1N2/9/2n2r3/3AKAB1R w - - 0 1	depth 8 score -28992
+3	black	40	black	Pikafish	d3c1	121.247	2rakab2/9/1c7/p6C1/8P/4p1B2/P1NnP1N2/9/2C2r3/3AKAB1R b - - 0 1	info depth 34 seldepth 8 multipv 1 score mate 4 nodes 67170 nps 559750 hashfull 6 tbhits 0 time 120 pv d3c1 c3d1 f1d1 g3e2 d1d2 e0e1 b7b1
+3	black	41	red	Java	c3d1	0.429	2rakab2/9/1c7/p6C1/8P/4p1B2/P1N1P1N2/9/2n2r3/3AKAB1R w - - 0 1	depth 0 score -304
+3	black	42	black	Pikafish	f1d1	120.793	2rakab2/9/1c7/p6C1/8P/4p1B2/P3P1N2/9/2nN1r3/3AKAB1R b - - 0 1	info depth 86 seldepth 6 multipv 1 score mate 3 nodes 181333 nps 1511108 hashfull 2 tbhits 0 time 120 pv f1d1 g3e2 d1d2 e0e1 b7b1
+3	black	43	red	Java	g3e2	2.593	2rakab2/9/1c7/p6C1/8P/4p1B2/P3P1N2/9/2nr5/3AKAB1R w - - 0 1	depth 4 score -28996
+3	black	44	black	Pikafish	d1d2	19.502	2rakab2/9/1c7/p6C1/8P/4p1B2/P3P4/4N4/2nr5/3AKAB1R b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 21042 nps 1107473 hashfull 0 tbhits 0 time 19 pv d1d2 e0e1 b7b1
+3	black	45	red	Java	e0e1	0.389	2rakab2/9/1c7/p6C1/8P/4p1B2/P3P4/3rN4/2n6/3AKAB1R w - - 0 1	depth 0 score -781
+3	black	46	black	Pikafish	b7b1	9.853	2rakab2/9/1c7/p6C1/8P/4p1B2/P3P4/3rN4/2n1K4/3A1AB1R b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 13012 nps 1301200 hashfull 0 tbhits 0 time 10 pv b7b1
+4	black	1	red	Java	h0h6	144.853	1rbakab1r/9/2n1c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1	depth 5 score 26
+4	black	2	black	Pikafish	b9b3	126.192	1rbakab1r/9/2n1c1nc1/p1p1p1pRp/9/9/P1P1P1P1P/1CN1C1N2/9/R1BAKAB2 b - - 0 1	info depth 10 seldepth 14 multipv 1 score cp -33 upperbound nodes 7098 nps 59150 hashfull 2 tbhits 0 time 120 pv b9b3 a0b0
+4	black	3	red	Java	h6g6	122.959	2bakab1r/9/2n1c1nc1/p1p1p1pRp/9/9/PrP1P1P1P/1CN1C1N2/9/R1BAKAB2 w - - 0 1	depth 6 score 46
+4	black	4	black	Pikafish	c7e8	132.489	2bakab1r/9/2n1c1nc1/p1p1p1R1p/9/9/PrP1P1P1P/1CN1C1N2/9/R1BAKAB2 b - - 0 1	info depth 11 seldepth 18 multipv 1 score cp -41 lowerbound nodes 19631 nps 155801 hashfull 7 tbhits 0 time 126 pv c7e8 a0a1
+4	black	5	red	Java	a0a2	125.306	2bakab1r/4n4/4c1nc1/p1p1p1R1p/9/9/PrP1P1P1P/1CN1C1N2/9/R1BAKAB2 w - - 0 1	depth 5 score 68
+4	black	6	black	Pikafish	i9h9	121.310	2bakab1r/4n4/4c1nc1/p1p1p1R1p/9/9/PrP1P1P1P/RCN1C1N2/9/2BAKAB2 b - - 0 1	info depth 11 seldepth 12 multipv 1 score cp 17 upperbound nodes 18664 nps 155533 hashfull 8 tbhits 0 time 120 pv i9h9 c2e1
+4	black	7	red	Java	c3c4	120.735	2bakabr1/4n4/4c1nc1/p1p1p1R1p/9/9/PrP1P1P1P/RCN1C1N2/9/2BAKAB2 w - - 0 1	depth 6 score 119
+4	black	8	black	Pikafish	h7h8	120.728	2bakabr1/4n4/4c1nc1/p1p1p1R1p/9/2P6/Pr2P1P1P/RCN1C1N2/9/2BAKAB2 b - - 0 1	info depth 11 seldepth 25 multipv 1 score cp 56 nodes 24637 nps 205308 hashfull 6 tbhits 0 time 120 pv h7h8 g6h6 g7f5 h6h3 e8g7 g3g4 b3c3 g4g5
+4	black	9	red	Java	g6h6	120.664	2bakabr1/4n2c1/4c1n2/p1p1p1R1p/9/2P6/Pr2P1P1P/RCN1C1N2/9/2BAKAB2 w - - 0 1	depth 5 score 87
+4	black	10	black	Pikafish	g7f5	158.943	2bakabr1/4n2c1/4c1n2/p1p1p2Rp/9/2P6/Pr2P1P1P/RCN1C1N2/9/2BAKAB2 b - - 0 1	info depth 12 seldepth 20 multipv 1 score cp 65 upperbound nodes 9024 nps 74578 hashfull 2 tbhits 0 time 121 pv g7f5 h6h1
+4	black	11	red	Java	h6e6	122.418	2bakabr1/4n2c1/4c4/p1p1p2Rp/5n3/2P6/Pr2P1P1P/RCN1C1N2/9/2BAKAB2 w - - 0 1	depth 4 score 81
+4	black	12	black	Pikafish	h8g8	120.170	2bakabr1/4n2c1/4c4/p1p1R3p/5n3/2P6/Pr2P1P1P/RCN1C1N2/9/2BAKAB2 b - - 0 1	info depth 13 seldepth 19 multipv 1 score cp 78 upperbound nodes 21197 nps 176641 hashfull 5 tbhits 0 time 120 pv h8g8 e6f6
+4	black	13	red	Java	c2e1	121.192	2bakabr1/4n1c2/4c4/p1p1R3p/5n3/2P6/Pr2P1P1P/RCN1C1N2/9/2BAKAB2 w - - 0 1	depth 4 score 135
+4	black	14	black	Pikafish	f5d4	138.444	2bakabr1/4n1c2/4c4/p1p1R3p/5n3/2P6/Pr2P1P1P/RC2C1N2/4N4/2BAKAB2 b - - 0 1	info depth 11 seldepth 14 multipv 1 score cp 186 nodes 8399 nps 63628 hashfull 3 tbhits 0 time 132 pv f5d4 e6e4 d4e2 g0e2 e8g7 g3g4 h9h6 e4f4 h6d6 f4f8
+4	black	15	red	Java	e6g6	121.155	2bakabr1/4n1c2/4c4/p1p1R3p/9/2Pn5/Pr2P1P1P/RC2C1N2/4N4/2BAKAB2 w - - 0 1	depth 5 score 224
+4	black	16	black	Pikafish	e7e2	137.655	2bakabr1/4n1c2/4c4/p1p3R1p/9/2Pn5/Pr2P1P1P/RC2C1N2/4N4/2BAKAB2 b - - 0 1	info depth 11 seldepth 19 multipv 1 score cp 211 upperbound nodes 7541 nps 58457 hashfull 4 tbhits 0 time 129 pv e7e2 c0e2
+4	black	17	red	Java	c0e2	120.269	2bakabr1/4n1c2/9/p1p3R1p/9/2Pn5/Pr2P1P1P/RC2c1N2/4N4/2BAKAB2 w - - 0 1	depth 6 score 155
+4	black	18	black	Pikafish	d4f3	130.477	2bakabr1/4n1c2/9/p1p3R1p/9/2Pn5/Pr2P1P1P/RC2B1N2/4N4/3AKAB2 b - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 203 lowerbound nodes 8610 nps 66744 hashfull 2 tbhits 0 time 129 pv d4f3 e1c0
+4	black	19	red	Java	e1c2	120.444	2bakabr1/4n1c2/9/p1p3R1p/9/2P6/Pr2PnP1P/RC2B1N2/4N4/3AKAB2 w - - 0 1	depth 7 score 168
+4	black	20	black	Pikafish	f3g1	133.218	2bakabr1/4n1c2/9/p1p3R1p/9/2P6/Pr2PnP1P/RCN1B1N2/9/3AKAB2 b - - 0 1	info depth 11 seldepth 14 multipv 1 score cp 297 lowerbound nodes 11207 nps 91113 hashfull 4 tbhits 0 time 123 pv f3g1 e0e1
+4	black	21	red	Java	e0e1	0.545	2bakabr1/4n1c2/9/p1p3R1p/9/2P6/Pr2P1P1P/RCN1B1N2/6n2/3AKAB2 w - - 0 1	depth 0 score 153
+4	black	22	black	Pikafish	g8f8	122.137	2bakabr1/4n1c2/9/p1p3R1p/9/2P6/Pr2P1P1P/RCN1B1N2/4K1n2/3A1AB2 b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp 352 nodes 15397 nps 128308 hashfull 4 tbhits 0 time 120 pv g8f8 c2d4 f8f2 c4c5 b3b2 a2b2 f2b2 d4c6 b2g2 c6e5 h9h7 g6h6 h7e7 c5d5
+4	black	23	red	Java	c2b0	120.941	2bakabr1/4nc3/9/p1p3R1p/9/2P6/Pr2P1P1P/RCN1B1N2/4K1n2/3A1AB2 w - - 0 1	depth 5 score 149
+4	black	24	black	Pikafish	f8f5	120.877	2bakabr1/4nc3/9/p1p3R1p/9/2P6/Pr2P1P1P/RC2B1N2/4K1n2/1N1A1AB2 b - - 0 1	info depth 13 seldepth 19 multipv 1 score cp 499 nodes 19317 nps 160975 hashfull 6 tbhits 0 time 120 pv f8f5 g6g5 f5a5 g5a5 a6a5 g3g4 g1i0 e1e0 h9h6 d0e1 h6h1 g4g5
+4	black	25	red	Java	a3a4	121.327	2bakabr1/4n4/9/p1p3R1p/5c3/2P6/Pr2P1P1P/RC2B1N2/4K1n2/1N1A1AB2 w - - 0 1	depth 5 score 103
+4	black	26	black	Pikafish	f5h5	121.219	2bakabr1/4n4/9/p1p3R1p/5c3/P1P6/1r2P1P1P/RC2B1N2/4K1n2/1N1A1AB2 b - - 0 1	info depth 11 seldepth 18 multipv 1 score cp 608 upperbound nodes 14192 nps 117289 hashfull 4 tbhits 0 time 121 pv f5h5 e1d1
+4	black	27	red	Java	e1d1	122.079	2bakabr1/4n4/9/p1p3R1p/7c1/P1P6/1r2P1P1P/RC2B1N2/4K1n2/1N1A1AB2 w - - 0 1	depth 7 score -181
+4	black	28	black	Pikafish	h9h7	129.825	2bakabr1/4n4/9/p1p3R1p/7c1/P1P6/1r2P1P1P/RC2B1N2/3K2n2/1N1A1AB2 b - - 0 1	info depth 16 seldepth 17 multipv 1 score cp 612 nodes 13037 nps 101851 hashfull 6 tbhits 0 time 128 pv h9h7 d0e1 h7d7 b2d2 b3b1 d1d0 b1b0 d0d1 d7b7 d2d5 b7b1 d1d2 b1b5 d5e5 b5e5
+4	black	29	red	Java	d0e1	121.821	2bakab2/4n4/7r1/p1p3R1p/7c1/P1P6/1r2P1P1P/RC2B1N2/3K2n2/1N1A1AB2 w - - 0 1	depth 6 score -315
+4	black	30	black	Pikafish	h7d7	158.017	2bakab2/4n4/7r1/p1p3R1p/7c1/P1P6/1r2P1P1P/RC2B1N2/3KA1n2/1N3AB2 b - - 0 1	info depth 15 seldepth 19 multipv 1 score cp 576 nodes 18230 nps 151916 hashfull 6 tbhits 0 time 120 pv h7d7 b2d2 b3b1 d1d0 b1b0 d0d1 d7d3 g6c6 h5g5 a2a1 g5g2
+4	black	31	red	Java	b2d2	122.977	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/1r2P1P1P/RC2B1N2/3KA1n2/1N3AB2 w - - 0 1	depth 6 score -306
+4	black	32	black	Pikafish	b3b1	119.601	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/1r2P1P1P/R2CB1N2/3KA1n2/1N3AB2 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 594 nodes 12637 nps 105308 hashfull 4 tbhits 0 time 120 pv b3b1 d1d0 b1b0 d0d1 g1e0 g6h6 h5g5 g2h0 g5f5 h6h1 d7b7
+4	black	33	red	Java	d1d0	1.261	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/4P1P1P/R2CB1N2/1r1KA1n2/1N3AB2 w - - 0 1	depth 0 score 98
+4	black	34	black	Pikafish	b1b0	120.587	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/4P1P1P/R2CB1N2/1r2A1n2/1N1K1AB2 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 584 nodes 18284 nps 152366 hashfull 5 tbhits 0 time 120 pv b1b0 d0d1 h5f5 g6g5 f5f1 e1f2 e8f6 a2c2 d7b7 d2d4 b7b1 d1d2
+4	black	35	red	Java	d0d1	124.319	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/4P1P1P/R2CB1N2/4A1n2/1r1K1AB2 w - - 0 1	depth 6 score -304
+4	black	36	black	Pikafish	b0b1	122.480	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/4P1P1P/R2CB1N2/3KA1n2/1r3AB2 b - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 586 nodes 20054 nps 167116 hashfull 8 tbhits 0 time 120 pv b0b1 d1d0 b1b0 d0d1 h5f5 g6g5 f5f1 e1f2 d7b7 d2b2 e8f6 g5e5 d9e8
+4	black	37	red	Java	d1d0	0.891	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/4P1P1P/R2CB1N2/1r1KA1n2/5AB2 w - - 0 1	depth 0 score -306
+4	black	38	black	Pikafish	d7d3	121.121	2bakab2/4n4/3r5/p1p3R1p/7c1/P1P6/4P1P1P/R2CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 14 seldepth 9 multipv 1 score cp 761 lowerbound nodes 40104 nps 331438 hashfull 13 tbhits 0 time 121 pv d7d3 a2a1
+4	black	39	red	Java	g6g5	120.393	2bakab2/4n4/9/p1p3R1p/7c1/P1P6/3rP1P1P/R2CB1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 6 score -283
+4	black	40	black	Pikafish	h5h7	120.981	2bakab2/4n4/9/p1p5p/6Rc1/P1P6/3rP1P1P/R2CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 905 nodes 42120 nps 351000 hashfull 15 tbhits 0 time 120 pv h5h7 g5g7 e8g7 g3g4 b1b0 d0d1 g7e6 g4g5 h7d7 g5f5 d3c3 d2c2
+4	black	41	red	Java	c4c5	120.640	2bakab2/4n4/7c1/p1p5p/6R2/P1P6/3rP1P1P/R2CB1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 6 score -938
+4	black	42	black	Pikafish	c6c5	121.691	2bakab2/4n4/7c1/p1p5p/2P3R2/P8/3rP1P1P/R2CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 1091 lowerbound nodes 40028 nps 330809 hashfull 10 tbhits 0 time 121 pv c6c5 g5g7
+4	black	43	red	Java	g5g7	120.677	2bakab2/4n4/7c1/p7p/2p3R2/P8/3rP1P1P/R2CB1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 6 score -1408
+4	black	44	black	Pikafish	e8g7	120.986	2bakab2/4n4/6Rc1/p7p/2p6/P8/3rP1P1P/R2CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 15 seldepth 15 multipv 1 score cp 1449 nodes 40651 nps 338758 hashfull 12 tbhits 0 time 120 pv e8g7 a2a3 d3a3 e2c0 g7e6 d2e2 g1e2 g0e2 h7d7
+4	black	45	red	Java	e3e4	120.568	2bakab2/9/6nc1/p7p/2p6/P8/3rP1P1P/R2CB1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 5 score -1606
+4	black	46	black	Pikafish	g7f5	120.607	2bakab2/9/6nc1/p7p/2p6/P3P4/3r2P1P/R2CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 16 seldepth 12 multipv 1 score mate 5 nodes 22681 nps 189008 hashfull 7 tbhits 0 time 120 pv g7f5 a2a3 d3a3 e2c0 a3a0 d2e2 c9e7 e1d2 a0c0
+4	black	47	red	Java	a2a3	121.384	2bakab2/9/7c1/p7p/2p2n3/P3P4/3r2P1P/R2CB1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 6 score -2502
+4	black	48	black	Pikafish	d3a3	124.273	2bakab2/9/7c1/p7p/2p2n3/P3P4/R2r2P1P/3CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 28 seldepth 8 multipv 1 score mate 4 nodes 35758 nps 293098 hashfull 2 tbhits 0 time 122 pv d3a3 e2c0 a3a0 d2e2 c9e7 e1d2 a0c0
+4	black	49	red	Java	d2c2	34.544	2bakab2/9/7c1/p7p/2p2n3/P3P4/r5P1P/3CB1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 5 score -28994
+4	black	50	black	Pikafish	a3d3	123.231	2bakab2/9/7c1/p7p/2p2n3/P3P4/r5P1P/2C1B1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 71 seldepth 6 multipv 1 score mate 3 nodes 76460 nps 637166 hashfull 1 tbhits 0 time 120 pv a3d3 c2d2 h7d7 g2e3 d3d2
+4	black	51	red	Java	c2d2	1.573	2bakab2/9/7c1/p7p/2p2n3/P3P4/3r2P1P/2C1B1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 3 score -28996
+4	black	52	black	Pikafish	h7d7	47.169	2bakab2/9/7c1/p7p/2p2n3/P3P4/3r2P1P/3CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 30060 nps 653478 hashfull 0 tbhits 0 time 46 pv h7d7 g2e3 d3d2
+4	black	53	red	Java	e4e5	33.564	2bakab2/9/3c5/p7p/2p2n3/P3P4/3r2P1P/3CB1N2/1r2A1n2/3K1AB2 w - - 0 1	depth 1 score -28998
+4	black	54	black	Pikafish	d3d2	14.794	2bakab2/9/3c5/p7p/2p1Pn3/P8/3r2P1P/3CB1N2/1r2A1n2/3K1AB2 b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 13794 nps 1149500 hashfull 0 tbhits 0 time 12 pv d3d2
+4	red	1	red	Pikafish	a0b0	129.053	1rbakab1r/9/2n1c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1CN1C1N2/9/R1BAKABR1 w - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 32 lowerbound nodes 23781 nps 191782 hashfull 6 tbhits 0 time 124 pv a0b0 i9h9
+4	red	2	black	Java	b9b5	120.465	1rbakab1r/9/2n1c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1CN1C1N2/9/1RBAKABR1 b - - 0 1	depth 5 score 17
+4	red	3	red	Pikafish	b2b4	128.146	2bakab1r/9/2n1c1nc1/p1p1p1p1p/1r7/9/P1P1P1P1P/1CN1C1N2/9/1RBAKABR1 w - - 0 1	info depth 10 seldepth 15 multipv 1 score cp 56 upperbound nodes 14011 nps 111198 hashfull 5 tbhits 0 time 126 pv b2b4 c7e8
+4	red	4	black	Java	i9i7	121.419	2bakab1r/9/2n1c1nc1/p1p1p1p1p/1r7/1C7/P1P1P1P1P/2N1C1N2/9/1RBAKABR1 b - - 0 1	depth 5 score 13
+4	red	5	red	Pikafish	b4i4	122.947	2bakab2/9/2n1c1ncr/p1p1p1p1p/1r7/1C7/P1P1P1P1P/2N1C1N2/9/1RBAKABR1 w - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 136 upperbound nodes 18910 nps 155000 hashfull 6 tbhits 0 time 122 pv b4i4 b5i5
+4	red	6	black	Java	b5i5	120.363	2bakab2/9/2n1c1ncr/p1p1p1p1p/1r7/8C/P1P1P1P1P/2N1C1N2/9/1RBAKABR1 b - - 0 1	depth 5 score -53
+4	red	7	red	Pikafish	h0h6	120.111	2bakab2/9/2n1c1ncr/p1p1p1p1p/8r/8C/P1P1P1P1P/2N1C1N2/9/1RBAKABR1 w - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 122 nodes 25041 nps 208675 hashfull 11 tbhits 0 time 120 pv h0h6 c6c5 g3g4 h7h9 b0b8 i7h7 h6h7 e7h7
+4	red	8	black	Java	g6g5	120.417	2bakab2/9/2n1c1ncr/p1p1p1pRp/8r/8C/P1P1P1P1P/2N1C1N2/9/1RBAKAB2 b - - 0 1	depth 5 score -56
+4	red	9	red	Pikafish	b0b5	120.973	2bakab2/9/2n1c1ncr/p1p1p2Rp/6p1r/8C/P1P1P1P1P/2N1C1N2/9/1RBAKAB2 w - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 162 lowerbound nodes 27453 nps 228775 hashfull 11 tbhits 0 time 120 pv b0b5 e7e8
+4	red	10	black	Java	c9a7	120.363	2bakab2/9/2n1c1ncr/p1p1p2Rp/1R4p1r/8C/P1P1P1P1P/2N1C1N2/9/2BAKAB2 b - - 0 1	depth 5 score -71
+4	red	11	red	Pikafish	i4c4	121.566	3akab2/9/b1n1c1ncr/p1p1p2Rp/1R4p1r/8C/P1P1P1P1P/2N1C1N2/9/2BAKAB2 w - - 0 1	info depth 10 seldepth 24 multipv 1 score cp 202 lowerbound nodes 23966 nps 198066 hashfull 6 tbhits 0 time 121 pv i4c4 c7e8
+4	red	12	black	Java	c7e8	120.259	3akab2/9/b1n1c1ncr/p1p1p2Rp/1R4p1r/2C6/P1P1P1P1P/2N1C1N2/9/2BAKAB2 b - - 0 1	depth 5 score -113
+4	red	13	red	Pikafish	c4a4	121.716	3akab2/4n4/b3c1ncr/p1p1p2Rp/1R4p1r/2C6/P1P1P1P1P/2N1C1N2/9/2BAKAB2 w - - 0 1	info depth 12 seldepth 26 multipv 1 score cp 216 nodes 25618 nps 213483 hashfull 6 tbhits 0 time 120 pv c4a4 g5g4 b5i5 i6i5 g3g4 g7f5 g4g5 f5d4 g2f4 e8c7 e2g2 h7g7 h6g6 d4c2 f4h5 i7i8 h5g7
+4	red	14	black	Java	e8c7	120.311	3akab2/4n4/b3c1ncr/p1p1p2Rp/1R4p1r/C8/P1P1P1P1P/2N1C1N2/9/2BAKAB2 b - - 0 1	depth 6 score -83
+4	red	15	red	Pikafish	i3i4	124.165	3akab2/9/b1n1c1ncr/p1p1p2Rp/1R4p1r/C8/P1P1P1P1P/2N1C1N2/9/2BAKAB2 w - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 295 upperbound nodes 28196 nps 229235 hashfull 9 tbhits 0 time 123 pv i3i4 c6c5
+4	red	16	black	Java	i5i4	121.499	3akab2/9/b1n1c1ncr/p1p1p2Rp/1R4p1r/C7P/P1P1P1P2/2N1C1N2/9/2BAKAB2 b - - 0 1	depth 6 score -103
+4	red	17	red	Pikafish	b5g5	122.595	3akab2/9/b1n1c1ncr/p1p1p2Rp/1R4p2/C7r/P1P1P1P2/2N1C1N2/9/2BAKAB2 w - - 0 1	info depth 11 seldepth 13 multipv 1 score cp 395 lowerbound nodes 18717 nps 153418 hashfull 7 tbhits 0 time 122 pv b5g5 h7h9
+4	red	18	black	Java	g7e8	122.334	3akab2/9/b1n1c1ncr/p1p1p2Rp/6R2/C7r/P1P1P1P2/2N1C1N2/9/2BAKAB2 b - - 0 1	depth 5 score -103
+4	red	19	red	Pikafish	g3g4	123.003	3akab2/4n4/b1n1c2cr/p1p1p2Rp/6R2/C7r/P1P1P1P2/2N1C1N2/9/2BAKAB2 w - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 410 nodes 12228 nps 101900 hashfull 5 tbhits 0 time 120 pv g3g4 i4i5 g2f4 i5g5 g4g5 h7g7 f4e6 g7g0 f0e1 a7c9 a4e4 c7e6 h6e6 i7h7
+4	red	20	black	Java	i4i0	120.625	3akab2/4n4/b1n1c2cr/p1p1p2Rp/6R2/C5P1r/P1P1P4/2N1C1N2/9/2BAKAB2 b - - 0 1	depth 6 score -130
+4	red	21	red	Pikafish	g2f4	282.655	3akab2/4n4/b1n1c2cr/p1p1p2Rp/6R2/C5P2/P1P1P4/2N1C1N2/9/2BAKAB1r w - - 0 1	info depth 11 seldepth 18 multipv 1 score cp 394 nodes 4157 nps 15511 hashfull 1 tbhits 0 time 268 pv g2f4 a6a5 a4b4 h7f7 f4e6 i0g0 d0e1 g0g2 e0d0 c6c5 b4b6
+4	red	22	black	Java	h7f7	128.276	3akab2/4n4/b1n1c2cr/p1p1p2Rp/6R2/C4NP2/P1P1P4/2N1C4/9/2BAKAB1r b - - 0 1	depth 5 score -85
+4	red	23	red	Pikafish	f4e6	124.758	3akab2/4n4/b1n1cc2r/p1p1p2Rp/6R2/C4NP2/P1P1P4/2N1C4/9/2BAKAB1r w - - 0 1	info depth 10 seldepth 15 multipv 1 score cp 468 lowerbound nodes 11760 nps 96393 hashfull 5 tbhits 0 time 122 pv f4e6 i0g0
+4	red	24	black	Java	c7e6	121.049	3akab2/4n4/b1n1cc2r/p1p1N2Rp/6R2/C5P2/P1P1P4/2N1C4/9/2BAKAB1r b - - 0 1	depth 5 score -90
+4	red	25	red	Pikafish	e2e6	129.955	3akab2/4n4/b3cc2r/p1p1n2Rp/6R2/C5P2/P1P1P4/2N1C4/9/2BAKAB1r w - - 0 1	info depth 13 seldepth 14 multipv 1 score cp 618 nodes 10212 nps 79781 hashfull 2 tbhits 0 time 128 pv e2e6 i0g0 c0e2 g0g2 a4e4 g2g1 d0e1 c6c5 e0d0
+4	red	26	black	Java	a6a5	121.927	3akab2/4n4/b3cc2r/p1p1C2Rp/6R2/C5P2/P1P1P4/2N6/9/2BAKAB1r b - - 0 1	depth 4 score -113
+4	red	27	red	Pikafish	a4e4	131.699	3akab2/4n4/b3cc2r/2p1C2Rp/p5R2/C5P2/P1P1P4/2N6/9/2BAKAB1r w - - 0 1	info depth 12 seldepth 13 multipv 1 score cp 675 nodes 11956 nps 93406 hashfull 5 tbhits 0 time 128 pv a4e4 i0i3 h6f6
+4	red	28	black	Java	f7f3	120.444	3akab2/4n4/b3cc2r/2p1C2Rp/p5R2/4C1P2/P1P1P4/2N6/9/2BAKAB1r b - - 0 1	depth 5 score -257
+4	red	29	red	Pikafish	h6f6	127.507	3akab2/4n4/b3c3r/2p1C2Rp/p5R2/4C1P2/P1P1Pc3/2N6/9/2BAKAB1r w - - 0 1	info depth 10 seldepth 14 multipv 1 score cp 745 lowerbound nodes 7009 nps 56983 hashfull 2 tbhits 0 time 123 pv h6f6 i0i3
+4	red	30	black	Java	f3c3	123.818	3akab2/4n4/b3c3r/2p1CR2p/p5R2/4C1P2/P1P1Pc3/2N6/9/2BAKAB1r b - - 0 1	depth 4 score -209
+4	red	31	red	Pikafish	g5g9	127.762	3akab2/4n4/b3c3r/2p1CR2p/p5R2/4C1P2/P1c1P4/2N6/9/2BAKAB1r w - - 0 1	info depth 22 seldepth 8 multipv 1 score mate 4 nodes 12838 nps 106983 hashfull 1 tbhits 0 time 120 pv g5g9 c3c0 d0e1 i7f7 e4e7 f7e7 f6f9
+4	red	32	black	Java	c3c0	3.020	3akaR2/4n4/b3c3r/2p1CR2p/p8/4C1P2/P1c1P4/2N6/9/2BAKAB1r b - - 0 1	depth 3 score -28994
+4	red	33	red	Pikafish	d0e1	43.830	3akaR2/4n4/b3c3r/2p1CR2p/p8/4C1P2/P3P4/2N6/9/2cAKAB1r w - - 0 1	info depth 245 seldepth 6 multipv 1 score mate 3 nodes 44818 nps 1018590 hashfull 0 tbhits 0 time 44 pv d0e1 i7f7 e4e7 f7e7 f6f9
+4	red	34	black	Java	i7f7	1.401	3akaR2/4n4/b3c3r/2p1CR2p/p8/4C1P2/P3P4/2N6/4A4/2c1KAB1r b - - 0 1	depth 1 score -28996
+4	red	35	red	Pikafish	e4e7	17.338	3akaR2/4n4/b3cr3/2p1CR2p/p8/4C1P2/P3P4/2N6/4A4/2c1KAB1r w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 9865 nps 580294 hashfull 0 tbhits 0 time 17 pv e4e7 f7e7 f6f9
+4	red	36	black	Java	f7e7	0.716	3akaR2/4n4/b3Cr3/2p1CR2p/p8/6P2/P3P4/2N6/4A4/2c1KAB1r b - - 0 1	depth 0 score -48
+4	red	37	red	Pikafish	f6f9	8.464	3akaR2/4n4/b3r4/2p1CR2p/p8/6P2/P3P4/2N6/4A4/2c1KAB1r w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 8580 nps 953333 hashfull 0 tbhits 0 time 9 pv f6f9
+5	red	1	red	Pikafish	a5a9	132.050	rnbakab1r/9/1c4nc1/2p1p3p/R5p2/9/2P1P1P1P/1C5C1/9/1NBAKABNR w - - 0 1	info depth 14 seldepth 18 multipv 1 score cp 462 nodes 15206 nps 122629 hashfull 6 tbhits 0 time 124 pv a5a9 b7b0 a9a0 b0b1 h0g2 g7f5 a0a8 f5d4 i0i1 h7b7
+5	red	2	black	Java	b7b0	121.219	Rnbakab1r/9/1c4nc1/2p1p3p/6p2/9/2P1P1P1P/1C5C1/9/1NBAKABNR b - - 0 1	depth 6 score -693
+5	red	3	red	Pikafish	a9a0	122.857	Rnbakab1r/9/6nc1/2p1p3p/6p2/9/2P1P1P1P/1C5C1/9/1cBAKABNR w - - 0 1	info depth 14 seldepth 15 multipv 1 score cp 455 nodes 12126 nps 100214 hashfull 5 tbhits 0 time 121 pv a9a0 b0b1 i0i1 h7h0 i1b1 i9i8 d0e1 h0i0 c0e2 i8f8 a0d0
+5	red	4	black	Java	b0b1	121.649	1nbakab1r/9/6nc1/2p1p3p/6p2/9/2P1P1P1P/1C5C1/9/RcBAKABNR b - - 0 1	depth 6 score -590
+5	red	5	red	Pikafish	h2e2	323.890	1nbakab1r/9/6nc1/2p1p3p/6p2/9/2P1P1P1P/1C5C1/1c7/R1BAKABNR w - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 463 nodes 13388 nps 45383 hashfull 3 tbhits 0 time 295 pv h2e2 i9h9 a0a1 b1b0 h0g2 h7h1 a1a8 b9c7 a8a1 d9e8
+5	red	6	black	Java	h7h1	132.422	1nbakab1r/9/6nc1/2p1p3p/6p2/9/2P1P1P1P/1C2C4/1c7/R1BAKABNR b - - 0 1	depth 6 score -555
+5	red	7	red	Pikafish	i0i2	125.156	1nbakab1r/9/6n2/2p1p3p/6p2/9/2P1P1P1P/1C2C4/1c5c1/R1BAKABNR w - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 491 nodes 19031 nps 155991 hashfull 8 tbhits 0 time 122 pv i0i2 g9e7 a0b0 b1a1 i2h2 h1i1 b2b8 f9e8
+5	red	8	black	Java	g7f5	123.066	1nbakab1r/9/6n2/2p1p3p/6p2/9/2P1P1P1P/1C2C3R/1c5c1/R1BAKABN1 b - - 0 1	depth 5 score -490
+5	red	9	red	Pikafish	e2e6	125.777	1nbakab1r/9/9/2p1p3p/5np2/9/2P1P1P1P/1C2C3R/1c5c1/R1BAKABN1 w - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 508 nodes 18503 nps 148024 hashfull 6 tbhits 0 time 125 pv e2e6 f5d4 a0b0 h1h8 b2e2 b9c7 b0b1 d4e6 e2e6 c7e6
+5	red	10	black	Java	b9c7	123.787	1nbakab1r/9/9/2p1C3p/5np2/9/2P1P1P1P/1C6R/1c5c1/R1BAKABN1 b - - 0 1	depth 6 score -486
+5	red	11	red	Pikafish	i2h2	126.714	2bakab1r/9/2n6/2p1C3p/5np2/9/2P1P1P1P/1C6R/1c5c1/R1BAKABN1 w - - 0 1	info depth 15 seldepth 17 multipv 1 score cp 515 nodes 16610 nps 133951 hashfull 6 tbhits 0 time 124 pv i2h2 f5g3 e6g6 g3f1 h2f2 f1d0 f0e1 i9i7 e1d0 i7d7 b2e2 f9e8
+5	red	12	black	Java	f5g3	185.962	2bakab1r/9/2n6/2p1C3p/5np2/9/2P1P1P1P/1C5R1/1c5c1/R1BAKABN1 b - - 0 1	depth 6 score -511
+5	red	13	red	Pikafish	e6g6	127.035	2bakab1r/9/2n6/2p1C3p/6p2/9/2P1P1n1P/1C5R1/1c5c1/R1BAKABN1 w - - 0 1	info depth 15 seldepth 16 multipv 1 score cp 517 nodes 16245 nps 132073 hashfull 5 tbhits 0 time 123 pv e6g6 g3f1 h2f2 f1h0 a0b0 b1d1 b2e2 g9e7 b0b7 i9h9 b7c7 f9e8 e2e7 c9e7 c7e7
+5	red	14	black	Java	g3f1	124.489	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P1n1P/1C5R1/1c5c1/R1BAKABN1 b - - 0 1	depth 5 score -448
+5	red	15	red	Pikafish	h2f2	123.643	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C5R1/1c3n1c1/R1BAKABN1 w - - 0 1	info depth 16 seldepth 19 multipv 1 score cp 527 nodes 10285 nps 85000 hashfull 2 tbhits 0 time 121 pv h2f2 f1d0 a0b0 b1d1 b2e2 g9e7 e0d0 d1d7 d0e0 f9e8
+5	red	16	black	Java	f1h0	123.839	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C3R3/1c3n1c1/R1BAKABN1 b - - 0 1	depth 6 score -541
+5	red	17	red	Pikafish	a0b0	130.902	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C3R3/1c5c1/R1BAKABn1 w - - 0 1	info depth 16 seldepth 17 multipv 1 score cp 532 nodes 28577 nps 236173 hashfull 12 tbhits 0 time 121 pv a0b0 b1c1 f2f1 h1h7 f1c1 h7i7 c1h1 i7e7 b2e2
+5	red	18	black	Java	b1d1	121.235	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C3R3/1c5c1/1RBAKABn1 b - - 0 1	depth 7 score -523
+5	red	19	red	Pikafish	f2h2	121.513	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C3R3/3c3c1/1RBAKABn1 w - - 0 1	info depth 14 seldepth 16 multipv 1 score cp 511 nodes 25071 nps 208925 hashfull 8 tbhits 0 time 120 pv f2h2 h1f1 e0e1 g9e7 e1f1 i9g9 f1e1 g9g6 e1d1
+5	red	20	black	Java	h1f1	120.413	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C5R1/3c3c1/1RBAKABn1 b - - 0 1	depth 7 score -523
+5	red	21	red	Pikafish	h2f2	121.423	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C5R1/3c1c3/1RBAKABn1 w - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 503 nodes 20145 nps 167875 hashfull 8 tbhits 0 time 120 pv h2f2 f1i1 f2f1 d1d5 f1i1 i9h9 b2e2 g9e7 i1f1 h9g9 g6h6 h0g2
+5	red	22	black	Java	f1h1	120.606	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C3R3/3c1c3/1RBAKABn1 b - - 0 1	depth 7 score -523
+5	red	23	red	Pikafish	f2h2	121.619	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C3R3/3c3c1/1RBAKABn1 w - - 0 1	info depth 16 seldepth 18 multipv 1 score cp 512 nodes 27376 nps 226247 hashfull 7 tbhits 0 time 121 pv f2h2 h1f1 h2f2 f1h1 f2d2 h1h7 d2d1 h7e7 b2e2 e7e2 g0e2 c7e6 b0b4 i9h9
+5	red	24	black	Java	h1f1	123.652	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C5R1/3c3c1/1RBAKABn1 b - - 0 1	depth 6 score -513
+5	red	25	red	Pikafish	b2e2	149.055	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/1C5R1/3c1c3/1RBAKABn1 w - - 0 1	info depth 14 seldepth 16 multipv 1 score cp 520 nodes 12272 nps 82918 hashfull 3 tbhits 0 time 148 pv b2e2 g9e7 b0b8 i9g9 g6h6 h0g2 b8d8 d1d7 h2g2
+5	red	26	black	Java	g9e7	123.636	2bakab1r/9/2n6/2p3C1p/6p2/9/2P1P3P/4C2R1/3c1c3/1RBAKABn1 b - - 0 1	depth 6 score -523
+5	red	27	red	Pikafish	b0b8	120.329	2baka2r/9/2n1b4/2p3C1p/6p2/9/2P1P3P/4C2R1/3c1c3/1RBAKABn1 w - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 516 nodes 18655 nps 155458 hashfull 5 tbhits 0 time 120 pv b0b8 i9g9 g6h6 h0g2 h2g2 f1f7 b8d8 g9g6 h6h9 f9e8 d8d1
+5	red	28	black	Java	f1f3	121.309	2baka2r/1R7/2n1b4/2p3C1p/6p2/9/2P1P3P/4C2R1/3c1c3/2BAKABn1 b - - 0 1	depth 6 score -499
+5	red	29	red	Pikafish	h2h0	130.711	2baka2r/1R7/2n1b4/2p3C1p/6p2/9/2P1Pc2P/4C2R1/3c5/2BAKABn1 w - - 0 1	info depth 12 seldepth 14 multipv 1 score cp 518 nodes 9064 nps 72512 hashfull 2 tbhits 0 time 125 pv h2h0 f3c3 b8b3 c3c5 h0h6 g5g4
+5	red	30	black	Java	f3c3	120.245	2baka2r/1R7/2n1b4/2p3C1p/6p2/9/2P1Pc2P/4C4/3c5/2BAKABR1 b - - 0 1	depth 5 score -499
+5	red	31	red	Pikafish	b8b3	122.289	2baka2r/1R7/2n1b4/2p3C1p/6p2/9/2c1P3P/4C4/3c5/2BAKABR1 w - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 505 nodes 16491 nps 136289 hashfull 3 tbhits 0 time 121 pv b8b3 c3c5 g6d6 g5g4 e3e4 i9g9 e4e5 d9e8 h0h6
+5	red	32	black	Java	c3i3	120.473	2baka2r/9/2n1b4/2p3C1p/6p2/9/1Rc1P3P/4C4/3c5/2BAKABR1 b - - 0 1	depth 6 score -431
+5	red	33	red	Pikafish	e3e4	121.995	2baka2r/9/2n1b4/2p3C1p/6p2/9/1R2P3c/4C4/3c5/2BAKABR1 w - - 0 1	info depth 13 seldepth 16 multipv 1 score cp 521 nodes 16472 nps 137266 hashfull 6 tbhits 0 time 120 pv e3e4 i3i5 g6d6 g5g4 e4e5 d9e8 e5f5
+5	red	34	black	Java	i3i5	121.205	2baka2r/9/2n1b4/2p3C1p/6p2/4P4/1R6c/4C4/3c5/2BAKABR1 b - - 0 1	depth 5 score -432
+5	red	35	red	Pikafish	b3d3	138.913	2baka2r/9/2n1b4/2p3C1p/6p1c/4P4/1R7/4C4/3c5/2BAKABR1 w - - 0 1	info depth 11 seldepth 15 multipv 1 score cp 529 nodes 9688 nps 73954 hashfull 2 tbhits 0 time 131 pv b3d3 d1a1 d3d7 a1c1 d7d8 c1c5 e0e1 c5a5 h0h6 a5c5 e1d1
+5	red	36	black	Java	d1f1	121.454	2baka2r/9/2n1b4/2p3C1p/6p1c/4P4/3R5/4C4/3c5/2BAKABR1 b - - 0 1	depth 5 score -432
+5	red	37	red	Pikafish	d3d8	132.242	2baka2r/9/2n1b4/2p3C1p/6p1c/4P4/3R5/4C4/5c3/2BAKABR1 w - - 0 1	info depth 12 seldepth 21 multipv 1 score cp 556 nodes 8698 nps 69584 hashfull 5 tbhits 0 time 125 pv d3d8 i9g9 h0h6 g5g4 g6i6 i5i4 e2e7 i4e4 i6c6 c7e6 h6e6 e4e7 e6e7 d9e8
+5	red	38	black	Java	i9i7	120.405	2baka2r/3R5/2n1b4/2p3C1p/6p1c/4P4/9/4C4/5c3/2BAKABR1 b - - 0 1	depth 5 score -460
+5	red	39	red	Pikafish	d8f8	127.332	2baka3/3R5/2n1b3r/2p3C1p/6p1c/4P4/9/4C4/5c3/2BAKABR1 w - - 0 1	info depth 11 seldepth 15 multipv 1 score cp 537 nodes 10219 nps 82411 hashfull 4 tbhits 0 time 124 pv d8f8 i7g7 e2g2 f1f7 h0h6
+5	red	40	black	Java	f1f7	121.742	2baka3/5R3/2n1b3r/2p3C1p/6p1c/4P4/9/4C4/5c3/2BAKABR1 b - - 0 1	depth 5 score -736
+5	red	41	red	Pikafish	h0h9	131.966	2baka3/5R3/2n1bc2r/2p3C1p/6p1c/4P4/9/4C4/9/2BAKABR1 w - - 0 1	info depth 15 seldepth 21 multipv 1 score cp 794 nodes 12140 nps 98699 hashfull 1 tbhits 0 time 123 pv h0h9 i7i8 g6e6 c7e6 f8f9 e9e8 e2e6 e7g9 f9g9 e8e7 g9d9
+5	red	42	black	Java	i7i8	120.417	2baka1R1/5R3/2n1bc2r/2p3C1p/6p1c/4P4/9/4C4/9/2BAKAB2 b - - 0 1	depth 7 score -1282
+5	red	43	red	Pikafish	g6e6	123.167	2baka1R1/5R2r/2n1bc3/2p3C1p/6p1c/4P4/9/4C4/9/2BAKAB2 w - - 0 1	info depth 18 seldepth 22 multipv 1 score cp 1001 lowerbound nodes 25732 nps 212661 hashfull 7 tbhits 0 time 121 pv g6e6 c7e6
+5	red	44	black	Java	c7e6	121.518	2baka1R1/5R2r/2n1bc3/2p1C3p/6p1c/4P4/9/4C4/9/2BAKAB2 b - - 0 1	depth 8 score -1253
+5	red	45	red	Pikafish	f8f9	120.921	2baka1R1/5R2r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 w - - 0 1	info depth 26 seldepth 10 multipv 1 score mate 5 nodes 32290 nps 269083 hashfull 3 tbhits 0 time 120 pv f8f9 e9e8 f9e9 e8d8 e9d9 d8e8 h9e9 e8f8 d9d8
+5	red	46	black	Java	e9e8	7.108	2bakR1R1/8r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 b - - 0 1	depth 0 score -88
+5	red	47	red	Pikafish	f9e9	120.493	2ba1R1R1/4k3r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 w - - 0 1	info depth 34 seldepth 8 multipv 1 score mate 4 nodes 84071 nps 700591 hashfull 4 tbhits 0 time 120 pv f9e9 e8d8 e9d9 d8e8 h9e9 e8f8 d9d8
+5	red	48	black	Java	e8d8	41.479	2baR2R1/4k3r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 b - - 0 1	depth 6 score -28994
+5	red	49	red	Pikafish	e9d9	120.528	2baR2R1/3k4r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 w - - 0 1	info depth 89 seldepth 6 multipv 1 score mate 3 nodes 126935 nps 1057791 hashfull 1 tbhits 0 time 120 pv e9d9 d8e8 h9e9 e8f8 d9d8
+5	red	50	black	Java	d8e8	2.061	2bR3R1/3k4r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 b - - 0 1	depth 0 score -328
+5	red	51	red	Pikafish	h9e9	50.520	2bR3R1/4k3r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 17484 nps 349680 hashfull 0 tbhits 0 time 50 pv h9e9 e8f8 d9d8
+5	red	52	black	Java	e8f8	0.263	2bRR4/4k3r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 b - - 0 1	depth 0 score -322
+5	red	53	red	Pikafish	d9d8	5.478	2bRR4/5k2r/4bc3/2p1n3p/6p1c/4P4/9/4C4/9/2BAKAB2 w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 7855 nps 1963750 hashfull 0 tbhits 0 time 4 pv d9d8
+5	black	1	red	Java	a5a9	123.010	rnbakab1r/9/1c4nc1/2p1p3p/R5p2/9/2P1P1P1P/1C5C1/9/1NBAKABNR w - - 0 1	depth 6 score 665
+5	black	2	black	Pikafish	b9a7	122.273	Rnbakab1r/9/1c4nc1/2p1p3p/6p2/9/2P1P1P1P/1C5C1/9/1NBAKABNR b - - 0 1	info depth 13 seldepth 20 multipv 1 score cp -475 nodes 17965 nps 148471 hashfull 4 tbhits 0 time 121 pv b9a7 a9c9 b7b0 b2b9 g9e7 c9c8 a7b9 c8b8 g7f5 b8b0 b9a7 b0b8 f5d4 b8h8
+5	black	3	red	Java	b0c2	122.202	R1bakab1r/9/nc4nc1/2p1p3p/6p2/9/2P1P1P1P/1C5C1/9/1NBAKABNR w - - 0 1	depth 5 score 933
+5	black	4	black	Pikafish	g9e7	125.547	R1bakab1r/9/nc4nc1/2p1p3p/6p2/9/2P1P1P1P/1CN4C1/9/2BAKABNR b - - 0 1	info depth 12 seldepth 12 multipv 1 score cp -466 nodes 10440 nps 85573 hashfull 3 tbhits 0 time 122 pv g9e7 a9a8 g7f5 a8h8 f5d4 g0e2 f9e8 h8h9 i9h9 h2h9 d4c2
+5	black	5	red	Java	h0g2	120.255	R1baka2r/9/nc2b1nc1/2p1p3p/6p2/9/2P1P1P1P/1CN4C1/9/2BAKABNR w - - 0 1	depth 4 score 932
+5	black	6	black	Pikafish	f9e8	129.816	R1baka2r/9/nc2b1nc1/2p1p3p/6p2/9/2P1P1P1P/1CN3NC1/9/2BAKAB1R b - - 0 1	info depth 13 seldepth 15 multipv 1 score cp -425 nodes 11866 nps 94928 hashfull 2 tbhits 0 time 125 pv f9e8 b2b6 i9f9 h2i2 g7h5 c3c4 h5g3 i0h0 g3i2 g0i2 f9f2 c2d4 f2g2
+5	black	7	red	Java	c3c4	120.465	R1bak3r/4a4/nc2b1nc1/2p1p3p/6p2/9/2P1P1P1P/1CN3NC1/9/2BAKAB1R w - - 0 1	depth 5 score 946
+5	black	8	black	Pikafish	i9f9	120.358	R1bak3r/4a4/nc2b1nc1/2p1p3p/6p2/2P6/4P1P1P/1CN3NC1/9/2BAKAB1R b - - 0 1	info depth 13 seldepth 17 multipv 1 score cp -416 nodes 25161 nps 209675 hashfull 8 tbhits 0 time 120 pv i9f9 b2a2 b7b5 g0e2 f9f1 f0e1 f1h1
+5	black	9	red	Java	i0i1	121.936	R1bakr3/4a4/nc2b1nc1/2p1p3p/6p2/2P6/4P1P1P/1CN3NC1/9/2BAKAB1R w - - 0 1	depth 5 score 955
+5	black	10	black	Pikafish	b7b5	128.491	R1bakr3/4a4/nc2b1nc1/2p1p3p/6p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 b - - 0 1	info depth 10 seldepth 11 multipv 1 score cp -441 upperbound nodes 6926 nps 55854 hashfull 3 tbhits 0 time 124 pv b7b5 c2b4
+5	black	11	red	Java	a9a8	120.538	R1bakr3/4a4/n3b1nc1/2p1p3p/1c4p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 w - - 0 1	depth 4 score 976
+5	black	12	black	Pikafish	h7h8	127.152	2bakr3/R3a4/n3b1nc1/2p1p3p/1c4p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 b - - 0 1	info depth 14 seldepth 16 multipv 1 score cp -364 nodes 22249 nps 177992 hashfull 6 tbhits 0 time 125 pv h7h8 a8a7 c9a7 g0e2 a7c9 h2h0 f9f6 h0g0 g7h5 c2d4 b5d5 g3g4 g5g4 g0g4
+5	black	13	red	Java	a8a9	125.184	2bakr3/R3a2c1/n3b1n2/2p1p3p/1c4p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 w - - 0 1	depth 5 score 485
+5	black	14	black	Pikafish	b5a5	128.936	R1bakr3/4a2c1/n3b1n2/2p1p3p/1c4p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 b - - 0 1	info depth 13 seldepth 16 multipv 1 score cp -336 nodes 6216 nps 50950 hashfull 1 tbhits 0 time 122 pv b5a5 a9a7 c9a7 g0e2 a7c9 c2b4 h8h6 i1a1 a5e5 a1e1 h6g6 h2h0 f9f4 h0g0 f4d4
+5	black	15	red	Java	a9a7	120.782	R1bakr3/4a2c1/n3b1n2/2p1p3p/c5p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 w - - 0 1	depth 5 score 462
+5	black	16	black	Pikafish	c9a7	129.734	2bakr3/4a2c1/R3b1n2/2p1p3p/c5p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 b - - 0 1	info depth 12 seldepth 20 multipv 1 score cp -364 upperbound nodes 11453 nps 92362 hashfull 4 tbhits 0 time 124 pv c9a7 g0e2
+5	black	17	red	Java	i1a1	120.543	3akr3/4a2c1/b3b1n2/2p1p3p/c5p2/2P6/4P1P1P/1CN3NC1/8R/2BAKAB2 w - - 0 1	depth 5 score 474
+5	black	18	black	Pikafish	a5e5	125.332	3akr3/4a2c1/b3b1n2/2p1p3p/c5p2/2P6/4P1P1P/1CN3NC1/R8/2BAKAB2 b - - 0 1	info depth 14 seldepth 17 multipv 1 score cp -344 nodes 12491 nps 99928 hashfull 7 tbhits 0 time 125 pv a5e5 g0e2 a7c9 h2h0 e5f5 c2d4 f5d5 b2b7 e8d7
+5	black	19	red	Java	c0e2	120.725	3akr3/4a2c1/b3b1n2/2p1p3p/4c1p2/2P6/4P1P1P/1CN3NC1/R8/2BAKAB2 w - - 0 1	depth 6 score 494
+5	black	20	black	Pikafish	a7c9	129.016	3akr3/4a2c1/b3b1n2/2p1p3p/4c1p2/2P6/4P1P1P/1CN1B1NC1/R8/3AKAB2 b - - 0 1	info depth 13 seldepth 18 multipv 1 score cp -330 nodes 25008 nps 200064 hashfull 8 tbhits 0 time 125 pv a7c9 b2b7 g7f5 a1f1 e5d5 b7b2 e6e5 c2b4 d5d2 h2i2 d2g2 b2g2 f5e3 f1f9 e9f9
+5	black	21	red	Java	e3e4	121.333	2bakr3/4a2c1/4b1n2/2p1p3p/4c1p2/2P6/4P1P1P/1CN1B1NC1/R8/3AKAB2 w - - 0 1	depth 5 score 497
+5	black	22	black	Pikafish	e5b5	121.766	2bakr3/4a2c1/4b1n2/2p1p3p/4c1p2/2P1P4/6P1P/1CN1B1NC1/R8/3AKAB2 b - - 0 1	info depth 11 seldepth 11 multipv 1 score cp -299 nodes 14688 nps 121388 hashfull 6 tbhits 0 time 121 pv e5b5 b2b3 f9f3 g2e3 f3f2 h2h6 f2f6 h6h3 e9f9 d0e1
+5	black	23	red	Java	c2d4	120.885	2bakr3/4a2c1/4b1n2/2p1p3p/1c4p2/2P1P4/6P1P/1CN1B1NC1/R8/3AKAB2 w - - 0 1	depth 5 score 483
+5	black	24	black	Pikafish	b5b4	123.468	2bakr3/4a2c1/4b1n2/2p1p3p/1c4p2/2PNP4/6P1P/1C2B1NC1/R8/3AKAB2 b - - 0 1	info depth 11 seldepth 17 multipv 1 score cp -174 upperbound nodes 12227 nps 99406 hashfull 3 tbhits 0 time 123 pv b5b4 a1d1
+5	black	25	red	Java	d4c6	122.907	2bakr3/4a2c1/4b1n2/2p1p3p/6p2/1cPNP4/6P1P/1C2B1NC1/R8/3AKAB2 w - - 0 1	depth 6 score 456
+5	black	26	black	Pikafish	b4e4	127.369	2bakr3/4a2c1/4b1n2/2N1p3p/6p2/1cP1P4/6P1P/1C2B1NC1/R8/3AKAB2 b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp -120 upperbound nodes 20640 nps 163809 hashfull 6 tbhits 0 time 126 pv b4e4 f0e1
+5	black	27	red	Java	f0e1	120.396	2bakr3/4a2c1/4b1n2/2N1p3p/6p2/2P1c4/6P1P/1C2B1NC1/R8/3AKAB2 w - - 0 1	depth 5 score 456
+5	black	28	black	Pikafish	f9f3	126.931	2bakr3/4a2c1/4b1n2/2N1p3p/6p2/2P1c4/6P1P/1C2B1NC1/R3A4/3AK1B2 b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp -119 nodes 13876 nps 112813 hashfull 3 tbhits 0 time 123 pv f9f3 c4c5 h8h4 c5d5 f3b3 g3g4 h4h6 c6e7 e4e7 g4g5 b3b2 g5g6 b2b3 g6g7 e7b7
+5	black	29	red	Java	h2h6	120.488	2bak4/4a2c1/4b1n2/2N1p3p/6p2/2P1c4/5rP1P/1C2B1NC1/R3A4/3AK1B2 w - - 0 1	depth 5 score 392
+5	black	30	black	Pikafish	g7f5	124.497	2bak4/4a2c1/4b1n2/2N1p2Cp/6p2/2P1c4/5rP1P/1C2B1N2/R3A4/3AK1B2 b - - 0 1	info depth 10 seldepth 13 multipv 1 score cp -90 nodes 14056 nps 115213 hashfull 5 tbhits 0 time 122 pv g7f5 a1a5 f5g3 c6d4 f3f1 a5a3 g3f5 b2b1
+5	black	31	red	Java	h6g6	120.265	2bak4/4a2c1/4b4/2N1p2Cp/5np2/2P1c4/5rP1P/1C2B1N2/R3A4/3AK1B2 w - - 0 1	depth 5 score 395
+5	black	32	black	Pikafish	h8h2	122.907	2bak4/4a2c1/4b4/2N1p1C1p/5np2/2P1c4/5rP1P/1C2B1N2/R3A4/3AK1B2 b - - 0 1	info depth 12 seldepth 15 multipv 1 score cp 145 lowerbound nodes 34688 nps 284327 hashfull 5 tbhits 0 time 122 pv h8h2 a1d1
+5	black	33	red	Java	b2b6	121.250	2bak4/4a4/4b4/2N1p1C1p/5np2/2P1c4/5rP1P/1C2B1Nc1/R3A4/3AK1B2 w - - 0 1	depth 5 score 399
+5	black	34	black	Pikafish	e9f9	122.053	2bak4/4a4/4b4/1CN1p1C1p/5np2/2P1c4/5rP1P/4B1Nc1/R3A4/3AK1B2 b - - 0 1	info depth 11 seldepth 13 multipv 1 score cp 330 lowerbound nodes 32094 nps 267450 hashfull 4 tbhits 0 time 120 pv e9f9 g6f6
+5	black	35	red	Java	b6e6	121.311	2ba1k3/4a4/4b4/1CN1p1C1p/5np2/2P1c4/5rP1P/4B1Nc1/R3A4/3AK1B2 w - - 0 1	depth 5 score 501
+5	black	36	black	Pikafish	f5d4	123.692	2ba1k3/4a4/4b4/2N1C1C1p/5np2/2P1c4/5rP1P/4B1Nc1/R3A4/3AK1B2 b - - 0 1	info depth 10 seldepth 15 multipv 1 score cp 457 lowerbound nodes 8672 nps 70504 hashfull 2 tbhits 0 time 123 pv f5d4 g6f6
+5	black	37	red	Java	g6f6	120.335	2ba1k3/4a4/4b4/2N1C1C1p/6p2/2Pnc4/5rP1P/4B1Nc1/R3A4/3AK1B2 w - - 0 1	depth 5 score 44
+5	black	38	black	Pikafish	d4e6	127.055	2ba1k3/4a4/4b4/2N1CC2p/6p2/2Pnc4/5rP1P/4B1Nc1/R3A4/3AK1B2 b - - 0 1	info depth 10 seldepth 10 multipv 1 score cp 592 nodes 8690 nps 71818 hashfull 3 tbhits 0 time 121 pv d4e6 i3i4 f3f1 a1a2 f1f6
+5	black	39	red	Java	c6e7	122.360	2ba1k3/4a4/4b4/2N1nC2p/6p2/2P1c4/5rP1P/4B1Nc1/R3A4/3AK1B2 w - - 0 1	depth 5 score -238
+5	black	40	black	Pikafish	f3f6	121.299	2ba1k3/4a4/4N4/4nC2p/6p2/2P1c4/5rP1P/4B1Nc1/R3A4/3AK1B2 b - - 0 1	info depth 28 seldepth 8 multipv 1 score mate 4 nodes 47958 nps 396347 hashfull 8 tbhits 0 time 121 pv f3f6 g2e3 h2h0 e1f0 f6f0 e0e1 f0f1
+5	black	41	red	Java	g2e3	39.239	2ba1k3/4a4/4N4/4nr2p/6p2/2P1c4/6P1P/4B1Nc1/R3A4/3AK1B2 w - - 0 1	depth 6 score -28994
+5	black	42	black	Pikafish	h2h0	121.997	2ba1k3/4a4/4N4/4nr2p/6p2/2P1c4/4N1P1P/4B2c1/R3A4/3AK1B2 b - - 0 1	info depth 56 seldepth 6 multipv 1 score mate 3 nodes 74235 nps 613512 hashfull 1 tbhits 0 time 121 pv h2h0 e1f0 f6f0 e0e1 f0f1
+5	black	43	red	Java	e1f0	3.284	2ba1k3/4a4/4N4/4nr2p/6p2/2P1c4/4N1P1P/4B4/R3A4/3AK1Bc1 w - - 0 1	depth 4 score -28996
+5	black	44	black	Pikafish	f6f0	26.127	2ba1k3/4a4/4N4/4nr2p/6p2/2P1c4/4N1P1P/4B4/R8/3AKABc1 b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 17311 nps 692440 hashfull 0 tbhits 0 time 25 pv f6f0 e0e1 f0f1
+5	black	45	red	Java	e0e1	1.371	2ba1k3/4a4/4N4/4n3p/6p2/2P1c4/4N1P1P/4B4/R8/3AKrBc1 w - - 0 1	depth 0 score -373
+5	black	46	black	Pikafish	f0f1	17.361	2ba1k3/4a4/4N4/4n3p/6p2/2P1c4/4N1P1P/4B4/R3K4/3A1rBc1 b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 9817 nps 701214 hashfull 0 tbhits 0 time 14 pv f0f1
+6	black	1	red	Java	h2b2	122.616	r1bakab1r/9/1cn1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/N6C1/9/1RBAKABNR w - - 0 1	depth 6 score -163
+6	black	2	black	Pikafish	b7b2	143.893	r1bakab1r/9/1cn1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/NC7/9/1RBAKABNR b - - 0 1	info depth 11 seldepth 22 multipv 1 score cp 130 nodes 9656 nps 67524 hashfull 3 tbhits 0 time 143 pv b7b2 b0b2 i9h9 h0g2 g6g5 c3c4 a9b9 f0e1 h9h3
+6	black	3	red	Java	b0b2	127.241	r1bakab1r/9/2n1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/Nc7/9/1RBAKABNR w - - 0 1	depth 6 score -143
+6	black	4	black	Pikafish	i9h9	134.233	r1bakab1r/9/2n1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/NR7/9/2BAKABNR b - - 0 1	info depth 12 seldepth 13 multipv 1 score cp 131 nodes 5051 nps 42091 hashfull 1 tbhits 0 time 120 pv i9h9 h0g2 g6g5 c3c4 e6e5 i0h0 h9h0 g2h0 a9b9
+6	black	5	red	Java	h0g2	121.414	r1bakabr1/9/2n1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/NR7/9/2BAKABNR w - - 0 1	depth 5 score -109
+6	black	6	black	Pikafish	g6g5	129.142	r1bakabr1/9/2n1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/NR4N2/9/2BAKAB1R b - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 125 upperbound nodes 10099 nps 82778 hashfull 3 tbhits 0 time 122 pv g6g5 c3c4
+6	black	7	red	Java	b2b5	121.742	r1bakabr1/9/2n1c1n2/pCp1p3p/6p2/9/P1P1P1P1P/NR4N2/9/2BAKAB1R w - - 0 1	depth 5 score -39
+6	black	8	black	Pikafish	a9b9	176.444	r1bakabr1/9/2n1c1n2/pCp1p3p/1R4p2/9/P1P1P1P1P/N5N2/9/2BAKAB1R b - - 0 1	info depth 10 seldepth 15 multipv 1 score cp 210 upperbound nodes 12258 nps 100475 hashfull 4 tbhits 0 time 122 pv a9b9 a3a4
+6	black	9	red	Java	b5g5	120.549	1rbakabr1/9/2n1c1n2/pCp1p3p/1R4p2/9/P1P1P1P1P/N5N2/9/2BAKAB1R w - - 0 1	depth 5 score -17
+6	black	10	black	Pikafish	b9b6	122.119	1rbakabr1/9/2n1c1n2/pCp1p3p/6R2/9/P1P1P1P1P/N5N2/9/2BAKAB1R b - - 0 1	info depth 14 seldepth 23 multipv 1 score cp 318 nodes 22183 nps 184858 hashfull 9 tbhits 0 time 120 pv b9b6 g5g7 h9h2 i0i2 h2i2 g0i2 b6b2 g2h0 c6c5 g7g5 c9a7 g5g4 c7b5 a3a4 b5c3 g4b4 c3d1 b4b2 d1b2 a2b4 b2c0
+6	black	11	red	Java	g5g7	121.464	2bakabr1/9/2n1c1n2/prp1p3p/6R2/9/P1P1P1P1P/N5N2/9/2BAKAB1R w - - 0 1	depth 6 score -24
+6	black	12	black	Pikafish	h9h2	128.395	2bakabr1/9/2n1c1R2/prp1p3p/9/9/P1P1P1P1P/N5N2/9/2BAKAB1R b - - 0 1	info depth 14 seldepth 28 multipv 1 score cp 303 lowerbound nodes 20820 nps 163937 hashfull 9 tbhits 0 time 127 pv h9h2 i0i2
+6	black	13	red	Java	i0i2	126.482	2bakab2/9/2n1c1R2/prp1p3p/9/9/P1P1P1P1P/N5Nr1/9/2BAKAB1R w - - 0 1	depth 6 score -50
+6	black	14	black	Pikafish	h2i2	180.265	2bakab2/9/2n1c1R2/prp1p3p/9/9/P1P1P1P1P/N5NrR/9/2BAKAB2 b - - 0 1	info depth 13 seldepth 27 multipv 1 score cp 308 lowerbound nodes 18404 nps 152099 hashfull 7 tbhits 0 time 121 pv h2i2 g0i2
+6	black	15	red	Java	g0i2	123.196	2bakab2/9/2n1c1R2/prp1p3p/9/9/P1P1P1P1P/N5N1r/9/2BAKAB2 w - - 0 1	depth 6 score -62
+6	black	16	black	Pikafish	b6b2	123.673	2bakab2/9/2n1c1R2/prp1p3p/9/9/P1P1P1P1P/N5N1B/9/2BAKA3 b - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 306 lowerbound nodes 8050 nps 67083 hashfull 2 tbhits 0 time 120 pv b6b2 g2h0
+6	black	17	red	Java	g2h0	121.998	2bakab2/9/2n1c1R2/p1p1p3p/9/9/P1P1P1P1P/Nr4N1B/9/2BAKA3 w - - 0 1	depth 6 score -105
+6	black	18	black	Pikafish	e6e5	123.511	2bakab2/9/2n1c1R2/p1p1p3p/9/9/P1P1P1P1P/Nr6B/9/2BAKA1N1 b - - 0 1	info depth 13 seldepth 16 multipv 1 score cp 314 nodes 30600 nps 255000 hashfull 10 tbhits 0 time 120 pv e6e5 f0e1 b2h2 h0f1 h2i2 g7h7 i2g2 a2c1 g2c2 c1e2 c2c0 f1h2 c0c2 h2g4
+6	black	19	red	Java	g7g9	120.513	2bakab2/9/2n1c1R2/p1p5p/4p4/9/P1P1P1P1P/Nr6B/9/2BAKA1N1 w - - 0 1	depth 6 score -37
+6	black	20	black	Pikafish	e5e4	121.025	2bakaR2/9/2n1c4/p1p5p/4p4/9/P1P1P1P1P/Nr6B/9/2BAKA1N1 b - - 0 1	info depth 12 seldepth 18 multipv 1 score cp 388 upperbound nodes 15781 nps 130421 hashfull 5 tbhits 0 time 121 pv e5e4 g9h9
+6	black	21	red	Java	g9g6	120.675	2bakaR2/9/2n1c4/p1p5p/9/4p4/P1P1P1P1P/Nr6B/9/2BAKA1N1 w - - 0 1	depth 7 score -70
+6	black	22	black	Pikafish	e4e3	127.760	2baka3/9/2n1c4/p1p3R1p/9/4p4/P1P1P1P1P/Nr6B/9/2BAKA1N1 b - - 0 1	info depth 16 seldepth 19 multipv 1 score cp 524 nodes 11681 nps 95745 hashfull 2 tbhits 0 time 122 pv e4e3 f0e1 b2h2 h0f1 h2i2 g6h6 e3f3 e0f0 e7f7 f0e0 f7f1 e0f0 f1g1 h6f6
+6	black	23	red	Java	d0e1	120.527	2baka3/9/2n1c4/p1p3R1p/9/9/P1P1p1P1P/Nr6B/9/2BAKA1N1 w - - 0 1	depth 7 score -190
+6	black	24	black	Pikafish	b2c2	132.337	2baka3/9/2n1c4/p1p3R1p/9/9/P1P1p1P1P/Nr6B/4A4/2B1KA1N1 b - - 0 1	info depth 16 seldepth 22 multipv 1 score cp 564 nodes 11791 nps 93579 hashfull 5 tbhits 0 time 126 pv b2c2 e0d0 c2c0 d0d1 e3d3 g6d6 f9e8 h0f1 c6c5 d6d3 e7d7 d3f3
+6	black	25	red	Java	e0d0	121.720	2baka3/9/2n1c4/p1p3R1p/9/9/P1P1p1P1P/N1r5B/4A4/2B1KA1N1 w - - 0 1	depth 7 score -161
+6	black	26	black	Pikafish	c2c0	122.122	2baka3/9/2n1c4/p1p3R1p/9/9/P1P1p1P1P/N1r5B/4A4/2BK1A1N1 b - - 0 1	info depth 19 seldepth 20 multipv 1 score cp 576 nodes 31777 nps 262619 hashfull 7 tbhits 0 time 121 pv c2c0 d0d1 e7d7 h0f1 c6c5 g6e6 f9e8 e6c6 e3d3 e1d2 c0c2 c6c7 d3d2 d1e1 d2e2 e1e0 d7e7 e0d0
+6	black	27	red	Java	d0d1	1.805	2baka3/9/2n1c4/p1p3R1p/9/9/P1P1p1P1P/N7B/4A4/2rK1A1N1 w - - 0 1	depth 0 score -249
+6	black	28	black	Pikafish	e7d7	124.775	2baka3/9/2n1c4/p1p3R1p/9/9/P1P1p1P1P/N7B/3KA4/2r2A1N1 b - - 0 1	info depth 18 seldepth 21 multipv 1 score cp 592 nodes 32380 nps 267603 hashfull 11 tbhits 0 time 121 pv e7d7 h0f1 e3d3 g6d6 d9e8 e1d0 c0c2 d1e1 d7e7 d6d3 c7e6 e1d1 e7d7 d1e1 c2a2
+6	black	29	red	Java	h0f1	126.792	2baka3/9/2nc5/p1p3R1p/9/9/P1P1p1P1P/N7B/3KA4/2r2A1N1 w - - 0 1	depth 7 score -209
+6	black	30	black	Pikafish	e3d3	135.604	2baka3/9/2nc5/p1p3R1p/9/9/P1P1p1P1P/N7B/3KAN3/2r2A3 b - - 0 1	info depth 16 seldepth 19 multipv 1 score cp 599 nodes 12683 nps 99085 hashfull 3 tbhits 0 time 128 pv e3d3 g6d6 d9e8 f1h2 c0c2 d1d0 c2h2 a2b0 h2h6 d6d4 d3c3 d4c4
+6	black	31	red	Java	g6d6	123.918	2baka3/9/2nc5/p1p3R1p/9/9/P1Pp2P1P/N7B/3KAN3/2r2A3 w - - 0 1	depth 8 score -376
+6	black	32	black	Pikafish	d9e8	121.728	2baka3/9/2nc5/p1pR4p/9/9/P1Pp2P1P/N7B/3KAN3/2r2A3 b - - 0 1	info depth 17 seldepth 20 multipv 1 score cp 569 nodes 29029 nps 239909 hashfull 8 tbhits 0 time 121 pv d9e8 a3a4 c6c5 e1d2 c0c2 d6d3 c2a2 d1e1 d7e7 f1h2 a2a1 e1e0 c7e6 e0d0 e6f4 d3f3
+6	black	33	red	Java	e1d0	120.711	2b1ka3/4a4/2nc5/p1pR4p/9/9/P1Pp2P1P/N7B/3KAN3/2r2A3 w - - 0 1	depth 7 score -376
+6	black	34	black	Pikafish	c0c2	125.108	2b1ka3/4a4/2nc5/p1pR4p/9/9/P1Pp2P1P/N7B/3K1N3/2rA1A3 b - - 0 1	info depth 18 seldepth 19 multipv 1 score cp 606 nodes 26506 nps 217262 hashfull 8 tbhits 0 time 122 pv c0c2 d1e1 d7e7 d6d3 c2a2 e1d1 a2a1 d1d2 a1f1 d3d6 f1f5 d2d1 f5c5 g3g4 c5c3 d0e1
+6	black	35	red	Java	d1e1	121.374	2b1ka3/4a4/2nc5/p1pR4p/9/9/P1Pp2P1P/N1r5B/3K1N3/3A1A3 w - - 0 1	depth 7 score -306
+6	black	36	black	Pikafish	d7e7	129.217	2b1ka3/4a4/2nc5/p1pR4p/9/9/P1Pp2P1P/N1r5B/4KN3/3A1A3 b - - 0 1	info depth 14 seldepth 16 multipv 1 score cp 627 nodes 9299 nps 72648 hashfull 2 tbhits 0 time 128 pv d7e7 d6d3 c2a2 d3d6 a2a1 e1e0 a1f1
+6	black	37	red	Java	d6c6	120.395	2b1ka3/4a4/2n1c4/p1pR4p/9/9/P1Pp2P1P/N1r5B/4KN3/3A1A3 w - - 0 1	depth 7 score -364
+6	black	38	black	Pikafish	c7d9	120.553	2b1ka3/4a4/2n1c4/p1R5p/9/9/P1Pp2P1P/N1r5B/4KN3/3A1A3 b - - 0 1	info depth 15 seldepth 19 multipv 1 score cp 598 nodes 27297 nps 227475 hashfull 8 tbhits 0 time 120 pv c7d9 i2g4 c2a2 f1h0 d3e3 e1d1 a2a1 d1d2
+6	black	39	red	Java	c6d6	121.593	2bnka3/4a4/4c4/p1R5p/9/9/P1Pp2P1P/N1r5B/4KN3/3A1A3 w - - 0 1	depth 6 score -456
+6	black	40	black	Pikafish	c2a2	128.350	2bnka3/4a4/4c4/p2R4p/9/9/P1Pp2P1P/N1r5B/4KN3/3A1A3 b - - 0 1	info depth 14 seldepth 15 multipv 1 score cp 605 nodes 12249 nps 97214 hashfull 4 tbhits 0 time 126 pv c2a2 d6d3 d9c7 d3d1 c7e6 f1e3 e6f4 e3f5 a2e2 e1f1 e7f7
+6	black	41	red	Java	d6d3	121.249	2bnka3/4a4/4c4/p2R4p/9/9/P1Pp2P1P/r7B/4KN3/3A1A3 w - - 0 1	depth 7 score -537
+6	black	42	black	Pikafish	d9c7	126.426	2bnka3/4a4/4c4/p7p/9/9/P1PR2P1P/r7B/4KN3/3A1A3 b - - 0 1	info depth 13 seldepth 16 multipv 1 score cp 595 nodes 15872 nps 126976 hashfull 8 tbhits 0 time 125 pv d9c7 f1h0 a2a3 g3g4 c7e6 e1f1 e6f4 d3e3
+6	black	43	red	Java	d3f3	120.563	2b1ka3/4a4/2n1c4/p7p/9/9/P1PR2P1P/r7B/4KN3/3A1A3 w - - 0 1	depth 6 score -534
+6	black	44	black	Pikafish	c7e6	121.666	2b1ka3/4a4/2n1c4/p7p/9/9/P1P2RP1P/r7B/4KN3/3A1A3 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 895 nodes 26204 nps 216561 hashfull 8 tbhits 0 time 121 pv c7e6 f3e3 a2f2 e1d1 e7e3 d0e1 f2f1 c3c4 e3i3
+6	black	45	red	Java	e1d1	122.398	2b1ka3/4a4/4c4/p3n3p/9/9/P1P2RP1P/r7B/4KN3/3A1A3 w - - 0 1	depth 8 score -1351
+6	black	46	black	Pikafish	a2a1	121.652	2b1ka3/4a4/4c4/p3n3p/9/9/P1P2RP1P/r7B/3K1N3/3A1A3 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 985 nodes 24245 nps 200371 hashfull 11 tbhits 0 time 121 pv a2a1 d1d2 e7d7 d2e2 e6d4 f3d3 d7d3 d0e1 a1a2 e1d2 d3a3 e2f2 a3g3
+6	black	47	red	Java	d1d2	0.180	2b1ka3/4a4/4c4/p3n3p/9/9/P1P2RP1P/8B/r2K1N3/3A1A3 w - - 0 1	depth 0 score -384
+6	black	48	black	Pikafish	e6d4	124.825	2b1ka3/4a4/4c4/p3n3p/9/9/P1P2RP1P/3K4B/r4N3/3A1A3 b - - 0 1	info depth 15 seldepth 16 multipv 1 score cp 990 nodes 31086 nps 250693 hashfull 11 tbhits 0 time 124 pv e6d4 f3d3 e7d7 f1h2 d7d3 i3i4 a1a2 d2d1 a6a5 d1e1 a2h2 c3c4 d4f3 e1e0 h2i2
+6	black	49	red	Java	f3f9	130.347	2b1ka3/4a4/4c4/p7p/9/3n5/P1P2RP1P/3K4B/r4N3/3A1A3 w - - 0 1	depth 8 score -1463
+6	black	50	black	Pikafish	e8f9	136.534	2b1kR3/4a4/4c4/p7p/9/3n5/P1P3P1P/3K4B/r4N3/3A1A3 b - - 0 1	info depth 15 seldepth 20 multipv 1 score cp 1371 lowerbound nodes 12763 nps 102104 hashfull 3 tbhits 0 time 125 pv e8f9 f1e3
+6	black	51	red	Java	f1e3	121.929	2b1ka3/9/4c4/p7p/9/3n5/P1P3P1P/3K4B/r4N3/3A1A3 w - - 0 1	depth 7 score -1650
+6	black	52	black	Pikafish	a1a3	122.473	2b1ka3/9/4c4/p7p/9/3n5/P1P1N1P1P/3K4B/r8/3A1A3 b - - 0 1	info depth 13 seldepth 16 multipv 1 score mate 8 nodes 5926 nps 49383 hashfull 2 tbhits 0 time 120 pv a1a3 d2d1 e7d7 d1e1 d4f3 e1d1 a3c3 f0e1 c3d3 e1d2 d3e3 d2e1 e3d3 e1d2 d3d2
+6	black	53	red	Java	d2d1	124.414	2b1ka3/9/4c4/p7p/9/3n5/r1P1N1P1P/3K4B/9/3A1A3 w - - 0 1	depth 8 score -1793
+6	black	54	black	Pikafish	a3c3	131.805	2b1ka3/9/4c4/p7p/9/3n5/r1P1N1P1P/8B/3K5/3A1A3 b - - 0 1	info depth 17 seldepth 10 multipv 1 score mate 5 nodes 13008 nps 108400 hashfull 2 tbhits 0 time 120 pv a3c3 d0e1 c3e3 e1d2 e7d7 i2g4 e3e1 d1d0 d4c2
+6	black	55	red	Java	e3d5	121.133	2b1ka3/9/4c4/p7p/9/3n5/2r1N1P1P/8B/3K5/3A1A3 w - - 0 1	depth 7 score -1793
+6	black	56	black	Pikafish	c3c1	125.395	2b1ka3/9/4c4/p7p/3N5/3n5/2r3P1P/8B/3K5/3A1A3 b - - 0 1	info depth 22 seldepth 8 multipv 1 score mate 4 nodes 23364 nps 194700 hashfull 3 tbhits 0 time 120 pv c3c1 d1d2 d4f3 d5e3 c1c3 d2d1 c3d3
+6	black	57	red	Java	d1d2	1.167	2b1ka3/9/4c4/p7p/3N5/3n5/6P1P/8B/2rK5/3A1A3 w - - 0 1	depth 0 score -1352
+6	black	58	black	Pikafish	d4f3	121.505	2b1ka3/9/4c4/p7p/3N5/3n5/6P1P/3K4B/2r6/3A1A3 b - - 0 1	info depth 46 seldepth 6 multipv 1 score mate 3 nodes 49193 nps 409941 hashfull 1 tbhits 0 time 120 pv d4f3 d5e3 c1c3 d2d1 c3d3
+6	black	59	red	Java	d5e3	3.341	2b1ka3/9/4c4/p7p/3N5/9/5nP1P/3K4B/2r6/3A1A3 w - - 0 1	depth 4 score -28996
+6	black	60	black	Pikafish	c1c3	30.277	2b1ka3/9/4c4/p7p/9/9/4NnP1P/3K4B/2r6/3A1A3 b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 19522 nps 750846 hashfull 0 tbhits 0 time 26 pv c1c3 d2d1 c3d3
+6	black	61	red	Java	d2d1	3.005	2b1ka3/9/4c4/p7p/9/9/2r1NnP1P/3K4B/9/3A1A3 w - - 0 1	depth 2 score -28998
+6	black	62	black	Pikafish	c3d3	21.969	2b1ka3/9/4c4/p7p/9/9/2r1NnP1P/8B/3K5/3A1A3 b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 8102 nps 540133 hashfull 0 tbhits 0 time 15 pv c3d3
+6	red	1	red	Pikafish	h2b2	133.967	r1bakab1r/9/1cn1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/N6C1/9/1RBAKABNR w - - 0 1	info depth 14 seldepth 16 multipv 1 score cp -133 nodes 10878 nps 85653 hashfull 5 tbhits 0 time 127 pv h2b2 b7b2 b0b2 i9h9 h0g2 g6g5 b2b4 a9b9 a3a4 c6c5 g3g4 g5g4 b4g4 b9b6 g4g7
+6	red	2	black	Java	b7b2	120.909	r1bakab1r/9/1cn1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/NC7/9/1RBAKABNR b - - 0 1	depth 6 score 161
+6	red	3	red	Pikafish	b0b2	142.276	r1bakab1r/9/2n1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/Nc7/9/1RBAKABNR w - - 0 1	info depth 12 seldepth 23 multipv 1 score cp -132 upperbound nodes 10334 nps 77699 hashfull 5 tbhits 0 time 133 pv b0b2 e7e3
+6	red	4	black	Java	e7e3	120.393	r1bakab1r/9/2n1c1n2/pCp1p1p1p/9/9/P1P1P1P1P/NR7/9/2BAKABNR b - - 0 1	depth 6 score 124
+6	red	5	red	Pikafish	b2b4	121.305	r1bakab1r/9/2n3n2/pCp1p1p1p/9/9/P1P1c1P1P/NR7/9/2BAKABNR w - - 0 1	info depth 12 seldepth 23 multipv 1 score cp -140 upperbound nodes 27278 nps 225438 hashfull 8 tbhits 0 time 121 pv b2b4 a9b9
+6	red	6	black	Java	e3a3	120.374	r1bakab1r/9/2n3n2/pCp1p1p1p/9/1R7/P1P1c1P1P/N8/9/2BAKABNR b - - 0 1	depth 6 score 201
+6	red	7	red	Pikafish	b4c4	127.212	r1bakab1r/9/2n3n2/pCp1p1p1p/9/1R7/c1P3P1P/N8/9/2BAKABNR w - - 0 1	info depth 11 seldepth 17 multipv 1 score cp -52 upperbound nodes 26310 nps 208809 hashfull 9 tbhits 0 time 126 pv b4c4 i9h9
+6	red	8	black	Java	a3g3	125.449	r1bakab1r/9/2n3n2/pCp1p1p1p/9/2R6/c1P3P1P/N8/9/2BAKABNR b - - 0 1	depth 5 score 232
+6	red	9	red	Pikafish	h0g2	125.018	r1bakab1r/9/2n3n2/pCp1p1p1p/9/2R6/2P3c1P/N8/9/2BAKABNR w - - 0 1	info depth 11 seldepth 13 multipv 1 score cp 3 nodes 6878 nps 56377 hashfull 2 tbhits 0 time 122 pv h0g2 a9b9 c4c6 g9e7 g0e2 g3g5
+6	red	10	black	Java	i9h9	121.566	r1bakab1r/9/2n3n2/pCp1p1p1p/9/2R6/2P3c1P/N5N2/9/2BAKAB1R b - - 0 1	depth 5 score 220
+6	red	11	red	Pikafish	c4c6	125.030	r1bakabr1/9/2n3n2/pCp1p1p1p/9/2R6/2P3c1P/N5N2/9/2BAKAB1R w - - 0 1	info depth 12 seldepth 19 multipv 1 score cp -2 lowerbound nodes 10553 nps 85104 hashfull 3 tbhits 0 time 124 pv c4c6 a9b9
+6	red	12	black	Java	a9a7	120.546	r1bakabr1/9/2n3n2/pCR1p1p1p/9/9/2P3c1P/N5N2/9/2BAKAB1R b - - 0 1	depth 6 score 194
+6	red	13	red	Pikafish	g2e3	120.950	2bakabr1/9/r1n3n2/pCR1p1p1p/9/9/2P3c1P/N5N2/9/2BAKAB1R w - - 0 1	info depth 9 seldepth 12 multipv 1 score cp 4 upperbound nodes 13232 nps 110266 hashfull 5 tbhits 0 time 120 pv g2e3 c7a8
+6	red	14	black	Java	h9h4	120.281	2bakabr1/9/r1n3n2/pCR1p1p1p/9/9/2P1N1c1P/N8/9/2BAKAB1R b - - 0 1	depth 5 score 213
+6	red	15	red	Pikafish	e3f5	121.496	2bakab2/9/r1n3n2/pCR1p1p1p/9/7r1/2P1N1c1P/N8/9/2BAKAB1R w - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 32 upperbound nodes 26824 nps 221685 hashfull 10 tbhits 0 time 121 pv e3f5 g3g5
+6	red	16	black	Java	h4f4	121.076	2bakab2/9/r1n3n2/pCR1p1p1p/5N3/7r1/2P3c1P/N8/9/2BAKAB1R b - - 0 1	depth 7 score 223
+6	red	17	red	Pikafish	f5d6	122.797	2bakab2/9/r1n3n2/pCR1p1p1p/5N3/5r3/2P3c1P/N8/9/2BAKAB1R w - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 80 upperbound nodes 30491 nps 249926 hashfull 8 tbhits 0 time 122 pv f5d6 f4f8
+6	red	18	black	Java	f4f8	120.501	2bakab2/9/r1n3n2/pCRNp1p1p/9/5r3/2P3c1P/N8/9/2BAKAB1R b - - 0 1	depth 6 score 222
+6	red	19	red	Pikafish	i0i2	123.579	2bakab2/5r3/r1n3n2/pCRNp1p1p/9/9/2P3c1P/N8/9/2BAKAB1R w - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 69 lowerbound nodes 30440 nps 253666 hashfull 8 tbhits 0 time 120 pv i0i2 a7b7
+6	red	20	black	Java	g6g5	121.053	2bakab2/5r3/r1n3n2/pCRNp1p1p/9/9/2P3c1P/N7R/9/2BAKAB2 b - - 0 1	depth 6 score 216
+6	red	21	red	Pikafish	i2f2	121.299	2bakab2/5r3/r1n3n2/pCRNp3p/6p2/9/2P3c1P/N7R/9/2BAKAB2 w - - 0 1	info depth 12 seldepth 17 multipv 1 score cp 166 lowerbound nodes 29756 nps 247966 hashfull 9 tbhits 0 time 120 pv i2f2 f8d8
+6	red	22	black	Java	f8h8	120.902	2bakab2/5r3/r1n3n2/pCRNp3p/6p2/9/2P3c1P/N4R3/9/2BAKAB2 b - - 0 1	depth 5 score 202
+6	red	23	red	Pikafish	b6b2	120.501	2bakab2/7r1/r1n3n2/pCRNp3p/6p2/9/2P3c1P/N4R3/9/2BAKAB2 w - - 0 1	info depth 12 seldepth 23 multipv 1 score cp 208 upperbound nodes 29460 nps 245500 hashfull 9 tbhits 0 time 120 pv b6b2 a7b7
+6	red	24	black	Java	g5g4	120.516	2bakab2/7r1/r1n3n2/p1RNp3p/6p2/9/2P3c1P/NC3R3/9/2BAKAB2 b - - 0 1	depth 5 score 159
+6	red	25	red	Pikafish	a2b4	120.826	2bakab2/7r1/r1n3n2/p1RNp3p/9/6p2/2P3c1P/NC3R3/9/2BAKAB2 w - - 0 1	info depth 13 seldepth 19 multipv 1 score cp 293 nodes 26614 nps 221783 hashfull 8 tbhits 0 time 120 pv a2b4 g3h3 b4d5 h8d8 b2d2 h3h6 f2f6 h6h5 f6g6 g7e8 d5b6 d8d6 c6d6 e8d6 b6d7 e9e8 g6e6 c9e7
+6	red	26	black	Java	i6i5	120.371	2bakab2/7r1/r1n3n2/p1RNp3p/9/1N4p2/2P3c1P/1C3R3/9/2BAKAB2 b - - 0 1	depth 4 score 199
+6	red	27	red	Pikafish	b4d5	184.997	2bakab2/7r1/r1n3n2/p1RNp4/8p/1N4p2/2P3c1P/1C3R3/9/2BAKAB2 w - - 0 1	info depth 12 seldepth 22 multipv 1 score cp 353 upperbound nodes 13763 nps 106689 hashfull 9 tbhits 0 time 129 pv b4d5 h8d8
+6	red	28	black	Java	g3g1	122.832	2bakab2/7r1/r1n3n2/p1RNp4/3N4p/6p2/2P3c1P/1C3R3/9/2BAKAB2 b - - 0 1	depth 4 score 204
+6	red	29	red	Pikafish	d5b6	127.374	2bakab2/7r1/r1n3n2/p1RNp4/3N4p/6p2/2P5P/1C3R3/6c2/2BAKAB2 w - - 0 1	info depth 12 seldepth 18 multipv 1 score cp 552 lowerbound nodes 13323 nps 104905 hashfull 2 tbhits 0 time 127 pv d5b6 h8d8
+6	red	30	black	Java	h8d8	121.207	2bakab2/7r1/r1n3n2/pNRNp4/8p/6p2/2P5P/1C3R3/6c2/2BAKAB2 b - - 0 1	depth 5 score -282
+6	red	31	red	Pikafish	d6c8	125.529	2bakab2/3r5/r1n3n2/pNRNp4/8p/6p2/2P5P/1C3R3/6c2/2BAKAB2 w - - 0 1	info depth 13 seldepth 14 multipv 1 score cp 621 nodes 14224 nps 113792 hashfull 6 tbhits 0 time 125 pv d6c8 f9e8 f2d2 g1c1 d2d8 c1c6 d8d2 c6c8 b6c8 e9f9 c8a7
+6	red	32	black	Java	c7e8	126.828	2bakab2/2Nr5/r1n3n2/pNR1p4/8p/6p2/2P5P/1C3R3/6c2/2BAKAB2 b - - 0 1	depth 5 score -311
+6	red	33	red	Pikafish	f2d2	123.628	2bakab2/2Nrn4/r5n2/pNR1p4/8p/6p2/2P5P/1C3R3/6c2/2BAKAB2 w - - 0 1	info depth 11 seldepth 11 multipv 1 score cp 917 nodes 12659 nps 102918 hashfull 3 tbhits 0 time 123 pv f2d2 e8d6 c6d6 g1d1 d6d8 d1d8 d2d8 f9e8 c8a7 e9f9
+6	red	34	black	Java	e8d6	120.715	2bakab2/2Nrn4/r5n2/pNR1p4/8p/6p2/2P5P/1C1R5/6c2/2BAKAB2 b - - 0 1	depth 6 score -1445
+6	red	35	red	Pikafish	c6d6	120.662	2bakab2/2Nr5/r5n2/pNRnp4/8p/6p2/2P5P/1C1R5/6c2/2BAKAB2 w - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 1167 lowerbound nodes 14655 nps 122125 hashfull 5 tbhits 0 time 120 pv c6d6 g1d1
+6	red	36	black	Java	g1c1	121.076	2bakab2/2Nr5/r5n2/pN1Rp4/8p/6p2/2P5P/1C1R5/6c2/2BAKAB2 b - - 0 1	depth 6 score -1665
+6	red	37	red	Pikafish	d6d8	121.226	2bakab2/2Nr5/r5n2/pN1Rp4/8p/6p2/2P5P/1C1R5/2c6/2BAKAB2 w - - 0 1	info depth 19 seldepth 12 multipv 1 score mate 6 nodes 28157 nps 234641 hashfull 7 tbhits 0 time 120 pv d6d8 c1c8 b6c8 a7a8 d8d9 e9e8 d2d8 e8e7 d8f8 a8c8 b2e2
+6	red	38	black	Java	c1c8	120.624	2bakab2/2NR5/r5n2/pN2p4/8p/6p2/2P5P/1C1R5/2c6/2BAKAB2 b - - 0 1	depth 7 score -1679
+6	red	39	red	Pikafish	b6c8	121.273	2bakab2/2cR5/r5n2/pN2p4/8p/6p2/2P5P/1C1R5/9/2BAKAB2 w - - 0 1	info depth 30 seldepth 10 multipv 1 score mate 5 nodes 66427 nps 548983 hashfull 11 tbhits 0 time 121 pv b6c8 a7a8 d8d9 e9e8 d2d8 e8e7 d8f8 a8c8 b2e2
+6	red	40	black	Java	a7a8	25.961	2bakab2/2NR5/r5n2/p3p4/8p/6p2/2P5P/1C1R5/9/2BAKAB2 b - - 0 1	depth 6 score -28990
+6	red	41	red	Pikafish	d8d9	123.613	2bakab2/r1NR5/6n2/p3p4/8p/6p2/2P5P/1C1R5/9/2BAKAB2 w - - 0 1	info depth 37 seldepth 8 multipv 1 score mate 4 nodes 110102 nps 917516 hashfull 9 tbhits 0 time 120 pv d8d9 e9e8 d2d8 e8e7 d8f8 a8c8 b2e2
+6	red	42	black	Java	e9e8	0.316	2bRkab2/r1N6/6n2/p3p4/8p/6p2/2P5P/1C1R5/9/2BAKAB2 b - - 0 1	depth 0 score -1471
+6	red	43	red	Pikafish	d2d8	120.122	2bR1ab2/r1N1k4/6n2/p3p4/8p/6p2/2P5P/1C1R5/9/2BAKAB2 w - - 0 1	info depth 106 seldepth 6 multipv 1 score mate 3 nodes 219601 nps 1830008 hashfull 1 tbhits 0 time 120 pv d2d8 e8e7 d8f8 a8c8 b2e2
+6	red	44	black	Java	e8e7	0.278	2bR1ab2/r1NRk4/6n2/p3p4/8p/6p2/2P5P/1C7/9/2BAKAB2 b - - 0 1	depth 0 score -1466
+6	red	45	red	Pikafish	d8f8	14.689	2bR1ab2/r1NR5/4k1n2/p3p4/8p/6p2/2P5P/1C7/9/2BAKAB2 w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 17825 nps 1485416 hashfull 0 tbhits 0 time 12 pv d8f8 a8c8 b2e2
+6	red	46	black	Java	a8c8	0.161	2bR1ab2/r1N2R3/4k1n2/p3p4/8p/6p2/2P5P/1C7/9/2BAKAB2 b - - 0 1	depth 0 score -949
+6	red	47	red	Pikafish	b2e2	10.817	2bR1ab2/2r2R3/4k1n2/p3p4/8p/6p2/2P5P/1C7/9/2BAKAB2 w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 12510 nps 1251000 hashfull 0 tbhits 0 time 10 pv b2e2
+7	red	1	red	Pikafish	b0c2	120.644	1rbakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/4B1NC1/9/RN1AKAB1R w - - 0 1	info depth 12 seldepth 25 multipv 1 score cp -201 upperbound nodes 41932 nps 349433 hashfull 13 tbhits 0 time 120 pv b0c2 b9b2
+7	red	2	black	Java	b9b2	120.388	1rbakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/2N1B1NC1/9/R2AKAB1R b - - 0 1	depth 6 score 86
+7	red	3	red	Pikafish	a0c0	123.219	2bakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1rN1B1NC1/9/R2AKAB1R w - - 0 1	info depth 15 seldepth 19 multipv 1 score cp -181 nodes 23968 nps 199733 hashfull 8 tbhits 0 time 120 pv a0c0 g6g5 c3c4 i9i8 i0i1 i8f8 c2d4 b2d2 d4c6 e7c7 c4c5 d2d6 d0e1 f8f3 c0d0 d6d0 e1d0
+7	red	4	black	Java	g6g5	129.301	2bakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/1rN1B1NC1/9/2RAKAB1R b - - 0 1	depth 5 score 83
+7	red	5	red	Pikafish	c3c4	123.689	2bakab1r/9/4c1nc1/p1p1p3p/6p2/9/P1P1P1P1P/1rN1B1NC1/9/2RAKAB1R w - - 0 1	info depth 12 seldepth 18 multipv 1 score cp -208 upperbound nodes 26026 nps 216883 hashfull 8 tbhits 0 time 120 pv c3c4 g7f5
+7	red	6	black	Java	g7f5	120.953	2bakab1r/9/4c1nc1/p1p1p3p/6p2/2P6/P3P1P1P/1rN1B1NC1/9/2RAKAB1R b - - 0 1	depth 6 score 94
+7	red	7	red	Pikafish	h2i2	121.451	2bakab1r/9/4c2c1/p1p1p3p/5np2/2P6/P3P1P1P/1rN1B1NC1/9/2RAKAB1R w - - 0 1	info depth 12 seldepth 21 multipv 1 score cp -219 lowerbound nodes 25860 nps 215500 hashfull 8 tbhits 0 time 120 pv h2i2 b2b1
+7	red	8	black	Java	h7g7	128.514	2bakab1r/9/4c2c1/p1p1p3p/5np2/2P6/P3P1P1P/1rN1B1N1C/9/2RAKAB1R b - - 0 1	depth 4 score 149
+7	red	9	red	Pikafish	i0h0	129.109	2bakab1r/9/4c1c2/p1p1p3p/5np2/2P6/P3P1P1P/1rN1B1N1C/9/2RAKAB1R w - - 0 1	info depth 11 seldepth 15 multipv 1 score cp -216 lowerbound nodes 8968 nps 73508 hashfull 3 tbhits 0 time 122 pv i0h0 f5g3
+7	red	10	black	Java	f5g3	121.532	2bakab1r/9/4c1c2/p1p1p3p/5np2/2P6/P3P1P1P/1rN1B1N1C/9/2RAKABR1 b - - 0 1	depth 5 score 178
+7	red	11	red	Pikafish	h0h3	125.982	2bakab1r/9/4c1c2/p1p1p3p/6p2/2P6/P3P1n1P/1rN1B1N1C/9/2RAKABR1 w - - 0 1	info depth 12 seldepth 14 multipv 1 score cp -208 nodes 15047 nps 125391 hashfull 3 tbhits 0 time 120 pv h0h3 i9i8 c4c5 i8f8 c5c6 f8f1 f0e1 b2b5 c6d6 e7e8 c2d4 b5d5
+7	red	12	black	Java	b2b1	123.168	2bakab1r/9/4c1c2/p1p1p3p/6p2/2P6/P3P1nRP/1rN1B1N1C/9/2RAKAB2 b - - 0 1	depth 4 score 184
+7	red	13	red	Pikafish	d0e1	149.323	2bakab1r/9/4c1c2/p1p1p3p/6p2/2P6/P3P1nRP/2N1B1N1C/1r7/2RAKAB2 w - - 0 1	info depth 10 seldepth 12 multipv 1 score cp -143 upperbound nodes 6997 nps 57826 hashfull 1 tbhits 0 time 121 pv d0e1 i6i5
+7	red	14	black	Java	g3e2	120.594	2bakab1r/9/4c1c2/p1p1p3p/6p2/2P6/P3P1nRP/2N1B1N1C/1r2A4/2R1KAB2 b - - 0 1	depth 5 score 208
+7	red	15	red	Pikafish	i2e2	125.889	2bakab1r/9/4c1c2/p1p1p3p/6p2/2P6/P3P2RP/2N1n1N1C/1r2A4/2R1KAB2 w - - 0 1	info depth 11 seldepth 18 multipv 1 score cp 71 upperbound nodes 20707 nps 169729 hashfull 8 tbhits 0 time 122 pv i2e2 g7g2
+7	red	16	black	Java	g7g2	121.637	2bakab1r/9/4c1c2/p1p1p3p/6p2/2P6/P3P2RP/2N1C1N2/1r2A4/2R1KAB2 b - - 0 1	depth 5 score 178
+7	red	17	red	Pikafish	e2e6	138.322	2bakab1r/9/4c4/p1p1p3p/6p2/2P6/P3P2RP/2N1C1c2/1r2A4/2R1KAB2 w - - 0 1	info depth 9 seldepth 16 multipv 1 score cp 59 nodes 6495 nps 48470 hashfull 3 tbhits 0 time 134 pv e2e6 f9e8 h3h2 g2g3 c0d0 b1b5 d0d4 e9f9 d4f4 e7f7
+7	red	18	black	Java	e7c7	121.144	2bakab1r/9/4c4/p1p1C3p/6p2/2P6/P3P2RP/2N3c2/1r2A4/2R1KAB2 b - - 0 1	depth 5 score 187
+7	red	19	red	Pikafish	c0d0	144.966	2bakab1r/9/2c6/p1p1C3p/6p2/2P6/P3P2RP/2N3c2/1r2A4/2R1KAB2 w - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 304 nodes 11907 nps 98404 hashfull 3 tbhits 0 time 121 pv c0d0 i9i8 d0d7 b1c1 c2d4 i8b8 d7c7 c1d1 d4c2 d1c1 c2d4 g2a2 c7e7 d9e8
+7	red	20	black	Java	b1c1	121.200	2bakab1r/9/2c6/p1p1C3p/6p2/2P6/P3P2RP/2N3c2/1r2A4/3RKAB2 b - - 0 1	depth 5 score 214
+7	red	21	red	Pikafish	d0d8	131.217	2bakab1r/9/2c6/p1p1C3p/6p2/2P6/P3P2RP/2N3c2/2r1A4/3RKAB2 w - - 0 1	info depth 10 seldepth 18 multipv 1 score cp 346 upperbound nodes 13371 nps 105283 hashfull 6 tbhits 0 time 127 pv d0d8 c7g7
+7	red	22	black	Java	c1c2	121.973	2bakab1r/3R5/2c6/p1p1C3p/6p2/2P6/P3P2RP/2N3c2/2r1A4/4KAB2 b - - 0 1	depth 5 score 581
+7	red	23	red	Pikafish	h3h8	124.604	2bakab1r/3R5/2c6/p1p1C3p/6p2/2P6/P3P2RP/2r3c2/4A4/4KAB2 w - - 0 1	info depth 15 seldepth 16 multipv 1 score cp 1235 nodes 15272 nps 123161 hashfull 2 tbhits 0 time 124 pv h3h8 g2e2 g0e2 c2c0 e2c0 c7c8 d8c8 i9i7 c8d8 i7d7 d8d7 g5g4 d7d8
+7	red	24	black	Java	c2c0	25.307	2bakab1r/3R3R1/2c6/p1p1C3p/6p2/2P6/P3P3P/2r3c2/4A4/4KAB2 b - - 0 1	depth 6 score -28994
+7	red	25	red	Pikafish	e1d0	66.627	2bakab1r/3R3R1/2c6/p1p1C3p/6p2/2P6/P3P3P/6c2/4A4/2r1KAB2 w - - 0 1	info depth 245 seldepth 6 multipv 1 score mate 3 nodes 32447 nps 499184 hashfull 0 tbhits 0 time 65 pv e1d0 c0d0 e0d0 g2d2 h8e8
+7	red	26	black	Java	c0d0	0.966	2bakab1r/3R3R1/2c6/p1p1C3p/6p2/2P6/P3P3P/6c2/9/2rAKAB2 b - - 0 1	depth 4 score -28996
+7	red	27	red	Pikafish	e0d0	23.634	2bakab1r/3R3R1/2c6/p1p1C3p/6p2/2P6/P3P3P/6c2/9/3rKAB2 w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 8275 nps 435526 hashfull 0 tbhits 0 time 19 pv e0d0 g2d2 h8e8
+7	red	28	black	Java	c7d7	0.428	2bakab1r/3R3R1/2c6/p1p1C3p/6p2/2P6/P3P3P/6c2/9/3K1AB2 b - - 0 1	depth 2 score -28998
+7	red	29	red	Pikafish	d8e8	13.643	2bakab1r/3R3R1/3c5/p1p1C3p/6p2/2P6/P3P3P/6c2/9/3K1AB2 w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 9324 nps 717230 hashfull 0 tbhits 0 time 13 pv d8e8
+7	black	1	red	Java	i0i1	122.681	1rbakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/4B1NC1/9/RN1AKAB1R w - - 0 1	depth 5 score -68
+7	black	2	black	Pikafish	h7i7	126.185	1rbakab1r/9/4c1nc1/p1p1p1p1p/9/9/P1P1P1P1P/4B1NC1/8R/RN1AKAB2 b - - 0 1	info depth 10 seldepth 16 multipv 1 score cp 235 upperbound nodes 9698 nps 80816 hashfull 3 tbhits 0 time 120 pv h7i7 g3g4
+7	black	3	red	Java	h2h4	123.208	1rbakab1r/9/4c1n1c/p1p1p1p1p/9/9/P1P1P1P1P/4B1NC1/8R/RN1AKAB2 w - - 0 1	depth 5 score -62
+7	black	4	black	Pikafish	g6g5	166.520	1rbakab1r/9/4c1n1c/p1p1p1p1p/9/7C1/P1P1P1P1P/4B1N2/8R/RN1AKAB2 b - - 0 1	info depth 12 seldepth 15 multipv 1 score cp 298 nodes 12703 nps 104122 hashfull 6 tbhits 0 time 122 pv g6g5 h4f4 i9h9 b0c2 b9b2 f4c4 h9h2 i1i2 h2i2
+7	black	5	red	Java	b0c2	121.764	1rbakab1r/9/4c1n1c/p1p1p3p/6p2/7C1/P1P1P1P1P/4B1N2/8R/RN1AKAB2 w - - 0 1	depth 4 score -52
+7	black	6	black	Pikafish	i9h9	139.093	1rbakab1r/9/4c1n1c/p1p1p3p/6p2/7C1/P1P1P1P1P/2N1B1N2/8R/R2AKAB2 b - - 0 1	info depth 11 seldepth 21 multipv 1 score cp 283 upperbound nodes 9148 nps 76233 hashfull 2 tbhits 0 time 120 pv i9h9 i1h1
+7	black	7	red	Java	g3g4	123.786	1rbakabr1/9/4c1n1c/p1p1p3p/6p2/7C1/P1P1P1P1P/2N1B1N2/8R/R2AKAB2 w - - 0 1	depth 4 score -75
+7	black	8	black	Pikafish	g5g4	123.517	1rbakabr1/9/4c1n1c/p1p1p3p/6p2/6PC1/P1P1P3P/2N1B1N2/8R/R2AKAB2 b - - 0 1	info depth 11 seldepth 22 multipv 1 score cp 368 upperbound nodes 11978 nps 99816 hashfull 4 tbhits 0 time 120 pv g5g4 e2g4
+7	black	9	red	Java	e2g4	120.829	1rbakabr1/9/4c1n1c/p1p1p3p/9/6pC1/P1P1P3P/2N1B1N2/8R/R2AKAB2 w - - 0 1	depth 5 score -101
+7	black	10	black	Pikafish	g7f5	123.616	1rbakabr1/9/4c1n1c/p1p1p3p/9/6BC1/P1P1P3P/2N3N2/8R/R2AKAB2 b - - 0 1	info depth 12 seldepth 18 multipv 1 score cp 360 nodes 12892 nps 106545 hashfull 4 tbhits 0 time 121 pv g7f5 a0a2 h9h5 h4i4 i7g7 g4e2 h5h3 c3c4 h3g3 i1f1 g7g2
+7	black	11	red	Java	h4i4	122.172	1rbakabr1/9/4c3c/p1p1p3p/5n3/6BC1/P1P1P3P/2N3N2/8R/R2AKAB2 w - - 0 1	depth 6 score -121
+7	black	12	black	Pikafish	b9b2	122.726	1rbakabr1/9/4c3c/p1p1p3p/5n3/6B1C/P1P1P3P/2N3N2/8R/R2AKAB2 b - - 0 1	info depth 12 seldepth 17 multipv 1 score cp 394 lowerbound nodes 19739 nps 161795 hashfull 10 tbhits 0 time 122 pv b9b2 a0c0
+7	black	13	red	Java	a0c0	122.849	2bakabr1/9/4c3c/p1p1p3p/5n3/6B1C/P1P1P3P/1rN3N2/8R/R2AKAB2 w - - 0 1	depth 6 score -124
+7	black	14	black	Pikafish	i7i4	128.283	2bakabr1/9/4c3c/p1p1p3p/5n3/6B1C/P1P1P3P/1rN3N2/8R/2RAKAB2 b - - 0 1	info depth 12 seldepth 25 multipv 1 score cp 427 upperbound nodes 11994 nps 93703 hashfull 3 tbhits 0 time 128 pv i7i4 i3i4
+7	black	15	red	Java	i3i4	120.777	2bakabr1/9/4c4/p1p1p3p/5n3/6B1c/P1P1P3P/1rN3N2/8R/2RAKAB2 w - - 0 1	depth 6 score -131
+7	black	16	black	Pikafish	h9h2	122.375	2bakabr1/9/4c4/p1p1p3p/5n3/6B1P/P1P1P4/1rN3N2/8R/2RAKAB2 b - - 0 1	info depth 14 seldepth 21 multipv 1 score cp 434 nodes 10525 nps 86270 hashfull 3 tbhits 0 time 122 pv h9h2 i1i2 h2i2 g0i2 f5d4 g2e1 b2b3 e1g2 e6e5 c2e1 b3a3 c0c1 e5e4 e3e4 a3a2 g2f4
+7	black	17	red	Java	i1i2	120.438	2bakab2/9/4c4/p1p1p3p/5n3/6B1P/P1P1P4/1rN3Nr1/8R/2RAKAB2 w - - 0 1	depth 7 score -147
+7	black	18	black	Pikafish	h2i2	124.142	2bakab2/9/4c4/p1p1p3p/5n3/6B1P/P1P1P4/1rN3NrR/9/2RAKAB2 b - - 0 1	info depth 14 seldepth 17 multipv 1 score cp 434 nodes 15263 nps 127191 hashfull 7 tbhits 0 time 120 pv h2i2 g4i2 f5d4 g2e1 b2b3 e1g2 e6e5 c3c4 d4f3 c0c1 b3c3 c1f1 c3c2 f1f3
+7	black	19	red	Java	g0i2	128.351	2bakab2/9/4c4/p1p1p3p/5n3/6B1P/P1P1P4/1rN3N1r/9/2RAKAB2 w - - 0 1	depth 6 score -158
+7	black	20	black	Pikafish	f5d4	132.815	2bakab2/9/4c4/p1p1p3p/5n3/6B1P/P1P1P4/1rN3N1B/9/2RAKA3 b - - 0 1	info depth 14 seldepth 18 multipv 1 score cp 428 nodes 8303 nps 68619 hashfull 2 tbhits 0 time 121 pv f5d4 g2e1 b2b3 e1g2 e6e5 i2g0 d4f3 c0c1 b3c3 g0e2 e5e4 e3e4 f9e8 c1f1 f3d2 f1d1 d2e4
+7	black	21	red	Java	g2e1	120.557	2bakab2/9/4c4/p1p1p3p/9/3n2B1P/P1P1P4/1rN3N1B/9/2RAKA3 w - - 0 1	depth 7 score -140
+7	black	22	black	Pikafish	b2b3	123.596	2bakab2/9/4c4/p1p1p3p/9/3n2B1P/P1P1P4/1rN5B/4N4/2RAKA3 b - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 450 lowerbound nodes 8547 nps 71225 hashfull 2 tbhits 0 time 120 pv b2b3 c3c4
+7	black	23	red	Java	c3c4	120.566	2bakab2/9/4c4/p1p1p3p/9/3n2B1P/PrP1P4/2N5B/4N4/2RAKA3 w - - 0 1	depth 7 score -148
+7	black	24	black	Pikafish	b3c3	153.857	2bakab2/9/4c4/p1p1p3p/9/2Pn2B1P/Pr2P4/2N5B/4N4/2RAKA3 b - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 480 nodes 13733 nps 113495 hashfull 5 tbhits 0 time 121 pv b3c3 a3a4 e6e5 i2g0 e5e4 e3e4 c3c2 g4e2 c2c0 e1c0 f9e8 d0e1 e8f9
+7	black	25	red	Java	i2g0	125.114	2bakab2/9/4c4/p1p1p3p/9/2Pn2B1P/P1r1P4/2N5B/4N4/2RAKA3 w - - 0 1	depth 6 score -148
+7	black	26	black	Pikafish	e6e5	120.666	2bakab2/9/4c4/p1p1p3p/9/2Pn2B1P/P1r1P4/2N6/4N4/2RAKAB2 b - - 0 1	info depth 13 seldepth 16 multipv 1 score cp 456 upperbound nodes 10159 nps 84658 hashfull 3 tbhits 0 time 120 pv e6e5 c0b0
+7	black	27	red	Java	g4e2	122.717	2bakab2/9/4c4/p1p5p/4p4/2Pn2B1P/P1r1P4/2N6/4N4/2RAKAB2 w - - 0 1	depth 6 score -161
+7	black	28	black	Pikafish	d4f3	122.771	2bakab2/9/4c4/p1p5p/4p4/2Pn4P/P1r1P4/2N1B4/4N4/2RAKAB2 b - - 0 1	info depth 17 seldepth 20 multipv 1 score cp 578 nodes 17372 nps 142393 hashfull 7 tbhits 0 time 122 pv d4f3 e1g2 f3g1 e0e1 e7h7 g2h4 e5e4 e3e4 c3h3 e4e5 h3h4 e1d1 h4h3 d0e1 h3d3 e1d2 d3g3
+7	black	29	red	Java	e1g2	122.308	2bakab2/9/4c4/p1p5p/4p4/2P5P/P1r1Pn3/2N1B4/4N4/2RAKAB2 w - - 0 1	depth 7 score -170
+7	black	30	black	Pikafish	f3g1	127.335	2bakab2/9/4c4/p1p5p/4p4/2P5P/P1r1Pn3/2N1B1N2/9/2RAKAB2 b - - 0 1	info depth 16 seldepth 19 multipv 1 score cp 580 nodes 8516 nps 68677 hashfull 2 tbhits 0 time 124 pv f3g1 e0e1 e7h7 g2h4 e5e4 e3e4 c3h3 e4e5 h3h4 e1d1 h4e4 e5d5 e4e8 d5d6
+7	black	31	red	Java	e0e1	0.927	2bakab2/9/4c4/p1p5p/4p4/2P5P/P1r1P4/2N1B1N2/6n2/2RAKAB2 w - - 0 1	depth 0 score -57
+7	black	32	black	Pikafish	e5e4	136.831	2bakab2/9/4c4/p1p5p/4p4/2P5P/P1r1P4/2N1B1N2/4K1n2/2RA1AB2 b - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 576 nodes 6904 nps 50764 hashfull 2 tbhits 0 time 136 pv e5e4 e3e4 e7h7 g2h4 c3b3 c0c1 b3h3 e4e5 h3h4 e1d1 h4i4
+7	black	33	red	Java	e3e4	127.468	2bakab2/9/4c4/p1p5p/9/2P1p3P/P1r1P4/2N1B1N2/4K1n2/2RA1AB2 w - - 0 1	depth 6 score -107
+7	black	34	black	Pikafish	e7h7	135.153	2bakab2/9/4c4/p1p5p/9/2P1P3P/P1r6/2N1B1N2/4K1n2/2RA1AB2 b - - 0 1	info depth 14 seldepth 15 multipv 1 score cp 538 upperbound nodes 7016 nps 52751 hashfull 4 tbhits 0 time 133 pv e7h7 g2h4
+7	black	35	red	Java	g2h4	149.244	2bakab2/9/7c1/p1p5p/9/2P1P3P/P1r6/2N1B1N2/4K1n2/2RA1AB2 w - - 0 1	depth 7 score -92
+7	black	36	black	Pikafish	c3h3	213.077	2bakab2/9/7c1/p1p5p/9/2P1P2NP/P1r6/2N1B4/4K1n2/2RA1AB2 b - - 0 1	info depth 11 seldepth 15 multipv 1 score cp 521 nodes 5138 nps 26214 hashfull 1 tbhits 0 time 196 pv c3h3 c0b0 h3h4 b0b7 h4h1 e1d1 h1h3 b7g7 g1f3
+7	black	37	red	Java	h4f5	129.144	2bakab2/9/7c1/p1p5p/9/2P1P2NP/P6r1/2N1B4/4K1n2/2RA1AB2 w - - 0 1	depth 6 score -63
+7	black	38	black	Pikafish	h3b3	140.129	2bakab2/9/7c1/p1p5p/5N3/2P1P3P/P6r1/2N1B4/4K1n2/2RA1AB2 b - - 0 1	info depth 20 seldepth 6 multipv 1 score mate 3 nodes 4979 nps 38898 hashfull 0 tbhits 0 time 128 pv h3b3 f5h4 b3b1 c0c1 b1c1
+7	black	39	red	Java	e1d1	6.987	2bakab2/9/7c1/p1p5p/5N3/2P1P3P/Pr7/2N1B4/4K1n2/2RA1AB2 w - - 0 1	depth 4 score -28996
+7	black	40	black	Pikafish	b3d3	25.240	2bakab2/9/7c1/p1p5p/5N3/2P1P3P/Pr7/2N1B4/3K2n2/2RA1AB2 b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 23391 nps 935640 hashfull 0 tbhits 0 time 25 pv b3d3 d1e1 h7h1
+7	black	41	red	Java	d1e1	10.613	2bakab2/9/7c1/p1p5p/5N3/2P1P3P/P2r5/2N1B4/3K2n2/2RA1AB2 w - - 0 1	depth 0 score 101
+7	black	42	black	Pikafish	h7h1	36.624	2bakab2/9/7c1/p1p5p/5N3/2P1P3P/P2r5/2N1B4/4K1n2/2RA1AB2 b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 12012 nps 387483 hashfull 0 tbhits 0 time 31 pv h7h1
+8	black	1	red	Java	c0e2	123.624	r1bakabnr/9/1cn1c4/p3p1p1p/2p6/9/P3P1P1P/1CN4C1/9/R1BAKABNR w - - 0 1	depth 5 score -125
+8	black	2	black	Pikafish	h9g7	124.478	r1bakabnr/9/1cn1c4/p3p1p1p/2p6/9/P3P1P1P/1CN1B2C1/9/R2AKABNR b - - 0 1	info depth 11 seldepth 18 multipv 1 score cp 171 nodes 20303 nps 163733 hashfull 7 tbhits 0 time 124 pv h9g7 g3g4 i9h9 h2f2 b7a7 h0g2 a9b9 a0b0
+8	black	3	red	Java	h2h4	122.475	r1bakab1r/9/1cn1c1n2/p3p1p1p/2p6/9/P3P1P1P/1CN1B2C1/9/R2AKABNR w - - 0 1	depth 5 score -154
+8	black	4	black	Pikafish	c5c4	120.443	r1bakab1r/9/1cn1c1n2/p3p1p1p/2p6/7C1/P3P1P1P/1CN1B4/9/R2AKABNR b - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 228 lowerbound nodes 26587 nps 221558 hashfull 8 tbhits 0 time 120 pv c5c4 e2c4
+8	black	5	red	Java	e2c4	120.628	r1bakab1r/9/1cn1c1n2/p3p1p1p/9/2p4C1/P3P1P1P/1CN1B4/9/R2AKABNR w - - 0 1	depth 5 score -81
+8	black	6	black	Pikafish	i9h9	124.052	r1bakab1r/9/1cn1c1n2/p3p1p1p/9/2B4C1/P3P1P1P/1CN6/9/R2AKABNR b - - 0 1	info depth 10 seldepth 17 multipv 1 score cp 187 upperbound nodes 11942 nps 98694 hashfull 4 tbhits 0 time 121 pv i9h9 h4d4
+8	black	7	red	Java	b2b4	122.080	r1bakabr1/9/1cn1c1n2/p3p1p1p/9/2B4C1/P3P1P1P/1CN6/9/R2AKABNR w - - 0 1	depth 5 score -93
+8	black	8	black	Pikafish	c7d5	122.104	r1bakabr1/9/1cn1c1n2/p3p1p1p/9/1CB4C1/P3P1P1P/2N6/9/R2AKABNR b - - 0 1	info depth 12 seldepth 18 multipv 1 score cp 311 lowerbound nodes 11933 nps 98619 hashfull 4 tbhits 0 time 121 pv c7d5 h4e4
+8	black	9	red	Java	h0g2	121.060	r1bakabr1/9/1c2c1n2/p3p1p1p/3n5/1CB4C1/P3P1P1P/2N6/9/R2AKABNR w - - 0 1	depth 6 score -113
+8	black	10	black	Pikafish	b7c7	125.641	r1bakabr1/9/1c2c1n2/p3p1p1p/3n5/1CB4C1/P3P1P1P/2N3N2/9/R2AKAB1R b - - 0 1	info depth 12 seldepth 18 multipv 1 score cp 366 lowerbound nodes 23333 nps 189699 hashfull 10 tbhits 0 time 123 pv b7c7 a0a2
+8	black	11	red	Java	a0a2	121.386	r1bakabr1/9/2c1c1n2/p3p1p1p/3n5/1CB4C1/P3P1P1P/2N3N2/9/R2AKAB1R w - - 0 1	depth 6 score -123
+8	black	12	black	Pikafish	a9b9	122.341	r1bakabr1/9/2c1c1n2/p3p1p1p/3n5/1CB4C1/P3P1P1P/R1N3N2/9/3AKAB1R b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp 363 nodes 22791 nps 186811 hashfull 7 tbhits 0 time 122 pv a9b9 i0h0 b9b6 a2b2 g6g5 g0e2 f9e8 f0e1 c7c2 b2c2 d5b4
+8	black	13	red	Java	g2e1	120.506	1rbakabr1/9/2c1c1n2/p3p1p1p/3n5/1CB4C1/P3P1P1P/R1N3N2/9/3AKAB1R w - - 0 1	depth 6 score -125
+8	black	14	black	Pikafish	e6e5	123.541	1rbakabr1/9/2c1c1n2/p3p1p1p/3n5/1CB4C1/P3P1P1P/R1N6/4N4/3AKAB1R b - - 0 1	info depth 12 seldepth 16 multipv 1 score cp 375 nodes 16708 nps 135837 hashfull 9 tbhits 0 time 123 pv e6e5 i0h0 b9b6 a2b2 g6g5 e1d3 h9h6 d0e1 f9e8 h0h2 c7c2 h2c2 e7e3 c2e2
+8	black	15	red	Java	i0i2	135.909	1rbakabr1/9/2c1c1n2/p5p1p/3np4/1CB4C1/P3P1P1P/R1N6/4N4/3AKAB1R w - - 0 1	depth 5 score -117
+8	black	16	black	Pikafish	f9e8	134.431	1rbakabr1/9/2c1c1n2/p5p1p/3np4/1CB4C1/P3P1P1P/R1N5R/4N4/3AKAB2 b - - 0 1	info depth 11 seldepth 16 multipv 1 score cp 414 upperbound nodes 9690 nps 75116 hashfull 4 tbhits 0 time 129 pv f9e8 h4h2
+8	black	17	red	Java	i2h2	121.082	1rbak1br1/4a4/2c1c1n2/p5p1p/3np4/1CB4C1/P3P1P1P/R1N5R/4N4/3AKAB2 w - - 0 1	depth 4 score -109
+8	black	18	black	Pikafish	b9b6	127.311	1rbak1br1/4a4/2c1c1n2/p5p1p/3np4/1CB4C1/P3P1P1P/R1N4R1/4N4/3AKAB2 b - - 0 1	info depth 11 seldepth 18 multipv 1 score cp 404 lowerbound nodes 8816 nps 72859 hashfull 4 tbhits 0 time 121 pv b9b6 c4e2
+8	black	19	red	Java	a3a4	124.646	2bak1br1/4a4/2c1c1n2/pr4p1p/3np4/1CB4C1/P3P1P1P/R1N4R1/4N4/3AKAB2 w - - 0 1	depth 3 score -117
+8	black	20	black	Pikafish	d5b4	123.061	2bak1br1/4a4/2c1c1n2/pr4p1p/3np4/PCB4C1/4P1P1P/R1N4R1/4N4/3AKAB2 b - - 0 1	info depth 12 seldepth 18 multipv 1 score cp 470 lowerbound nodes 8212 nps 67311 hashfull 2 tbhits 0 time 122 pv d5b4 a2b2
+8	black	21	red	Java	c2b4	120.724	2bak1br1/4a4/2c1c1n2/pr4p1p/4p4/PnB4C1/4P1P1P/R1N4R1/4N4/3AKAB2 w - - 0 1	depth 6 score -183
+8	black	22	black	Pikafish	e7e3	130.865	2bak1br1/4a4/2c1c1n2/pr4p1p/4p4/PNB4C1/4P1P1P/R6R1/4N4/3AKAB2 b - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 496 lowerbound nodes 9516 nps 78000 hashfull 4 tbhits 0 time 122 pv e7e3 e1c2
+8	black	23	red	Java	e1d3	120.471	2bak1br1/4a4/2c3n2/pr4p1p/4p4/PNB4C1/4c1P1P/R6R1/4N4/3AKAB2 w - - 0 1	depth 5 score -127
+8	black	24	black	Pikafish	c7e7	132.887	2bak1br1/4a4/2c3n2/pr4p1p/4p4/PNB4C1/3Nc1P1P/R6R1/9/3AKAB2 b - - 0 1	info depth 11 seldepth 14 multipv 1 score cp 553 nodes 8964 nps 72290 hashfull 3 tbhits 0 time 124 pv c7e7 g3g4 e3h3 g0e2 h9h4 f0e1 h4h9
+8	black	25	red	Java	h4h6	121.304	2bak1br1/4a4/4c1n2/pr4p1p/4p4/PNB4C1/3Nc1P1P/R6R1/9/3AKAB2 w - - 0 1	depth 4 score -222
+8	black	26	black	Pikafish	g6g5	128.004	2bak1br1/4a4/4c1n2/pr4pCp/4p4/PNB6/3Nc1P1P/R6R1/9/3AKAB2 b - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 562 nodes 10574 nps 85967 hashfull 5 tbhits 0 time 123 pv g6g5 h6h7 h9h7 h2h7 e3i3 a2e2 e7h7 d3e5 b6e6 g3g4 i3i5 b4c6 i5e5 c6e5
+8	black	27	red	Java	h6h4	120.910	2bak1br1/4a4/4c1n2/pr5Cp/4p1p2/PNB6/3Nc1P1P/R6R1/9/3AKAB2 w - - 0 1	depth 4 score -459
+8	black	28	black	Pikafish	e5e4	125.189	2bak1br1/4a4/4c1n2/pr6p/4p1p2/PNB4C1/3Nc1P1P/R6R1/9/3AKAB2 b - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 744 nodes 8102 nps 65338 hashfull 4 tbhits 0 time 124 pv e5e4 d3e5 e3e5 f0e1 b6b4 h4h6 b4c4 a2f2 c4c5
+8	black	29	red	Java	b4a6	120.581	2bak1br1/4a4/4c1n2/pr6p/6p2/PNB1p2C1/3Nc1P1P/R6R1/9/3AKAB2 w - - 0 1	depth 5 score -663
+8	black	30	black	Pikafish	e4d4	128.853	2bak1br1/4a4/4c1n2/Nr6p/6p2/P1B1p2C1/3Nc1P1P/R6R1/9/3AKAB2 b - - 0 1	info depth 15 seldepth 16 multipv 1 score cp 1128 nodes 11705 nps 91445 hashfull 4 tbhits 0 time 128 pv e4d4 h4e4 d4e4 d3e5 e3e5 f0e1 e4f4 h2e2 e7e2 a2e2 e5e7 e2e5 b6a6 e0f0
+8	black	31	red	Java	h4e4	0.550	2bak1br1/4a4/4c1n2/Nr6p/6p2/P1Bp3C1/3Nc1P1P/R6R1/9/3AKAB2 w - - 0 1	depth 0 score -136
+8	black	32	black	Pikafish	d4e4	121.814	2bak1br1/4a4/4c1n2/Nr6p/6p2/P1BpC4/3Nc1P1P/R6R1/9/3AKAB2 b - - 0 1	info depth 18 seldepth 19 multipv 1 score cp 1153 nodes 17268 nps 142710 hashfull 5 tbhits 0 time 121 pv d4e4 d3e5 e3e5 f0e1 e4f4 a2e2 h9h2 e2e5 b6a6 c4e2 a6d6 e5g5 h2h0
+8	black	33	red	Java	d3c5	120.551	2bak1br1/4a4/4c1n2/Nr6p/6p2/P1B1p4/3Nc1P1P/R6R1/9/3AKAB2 w - - 0 1	depth 6 score -1634
+8	black	34	black	Pikafish	e4f4	122.519	2bak1br1/4a4/4c1n2/Nr6p/2N3p2/P1B1p4/4c1P1P/R6R1/9/3AKAB2 b - - 0 1	info depth 13 seldepth 17 multipv 1 score cp 1386 lowerbound nodes 10570 nps 86639 hashfull 2 tbhits 0 time 122 pv e4f4 c5e6
+8	black	35	red	Java	c5e6	124.731	2bak1br1/4a4/4c1n2/Nr6p/2N3p2/P1B2p3/4c1P1P/R6R1/9/3AKAB2 w - - 0 1	depth 7 score -2612
+8	black	36	black	Pikafish	g7e6	124.622	2bak1br1/4a4/4c1n2/Nr2N3p/6p2/P1B2p3/4c1P1P/R6R1/9/3AKAB2 b - - 0 1	info depth 17 seldepth 10 multipv 1 score mate 5 nodes 15165 nps 125330 hashfull 3 tbhits 0 time 121 pv g7e6 h2h6 e6d4 h6e6 d4e6 e0e1 b6b1 e1e2 h9h2
+8	black	37	red	Java	h2h6	58.918	2bak1br1/4a4/4c4/Nr2n3p/6p2/P1B2p3/4c1P1P/R6R1/9/3AKAB2 w - - 0 1	depth 6 score -28994
+8	black	38	black	Pikafish	h9h6	120.078	2bak1br1/4a4/4c4/Nr2n2Rp/6p2/P1B2p3/4c1P1P/R8/9/3AKAB2 b - - 0 1	info depth 31 seldepth 6 multipv 1 score mate 3 nodes 25817 nps 215141 hashfull 1 tbhits 0 time 120 pv h9h6 e0e1 b6b1 e1e2 h6h2
+8	black	39	red	Java	e0e1	3.671	2bak1b2/4a4/4c4/Nr2n2rp/6p2/P1B2p3/4c1P1P/R8/9/3AKAB2 w - - 0 1	depth 4 score -28996
+8	black	40	black	Pikafish	b6b1	56.355	2bak1b2/4a4/4c4/Nr2n2rp/6p2/P1B2p3/4c1P1P/R8/4K4/3A1AB2 b - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 24412 nps 478666 hashfull 0 tbhits 0 time 51 pv b6b1 e1e2 h6h2
+8	black	41	red	Java	e1e0	1.188	2bak1b2/4a4/4c4/N3n2rp/6p2/P1B2p3/4c1P1P/R8/1r2K4/3A1AB2 w - - 0 1	depth 2 score -28998
+8	black	42	black	Pikafish	e6d4	21.381	2bak1b2/4a4/4c4/N3n2rp/6p2/P1B2p3/4c1P1P/R8/1r7/3AKAB2 b - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 14994 nps 749700 hashfull 0 tbhits 0 time 20 pv e6d4
+8	red	1	red	Pikafish	g0e2	124.536	r1bakabnr/9/1cn1c4/p3p1p1p/2p6/9/P3P1P1P/1CN4C1/9/R1BAKABNR w - - 0 1	info depth 13 seldepth 15 multipv 1 score cp -146 nodes 15974 nps 128822 hashfull 7 tbhits 0 time 124 pv g0e2 h9g7 c2d4 i9h9 b2c2 c7d5 a0b0 b7d7 d4f5 g6g5 f5e7 c9e7
+8	red	2	black	Java	a9a8	121.644	r1bakabnr/9/1cn1c4/p3p1p1p/2p6/9/P3P1P1P/1CN1B2C1/9/R1BAKA1NR b - - 0 1	depth 5 score 132
+8	red	3	red	Pikafish	g3g4	122.674	2bakabnr/r8/1cn1c4/p3p1p1p/2p6/9/P3P1P1P/1CN1B2C1/9/R1BAKA1NR w - - 0 1	info depth 11 seldepth 16 multipv 1 score cp -128 lowerbound nodes 14358 nps 119650 hashfull 2 tbhits 0 time 120 pv g3g4 h9g7
+8	red	4	black	Java	h9g7	121.740	2bakabnr/r8/1cn1c4/p3p1p1p/2p6/6P2/P3P3P/1CN1B2C1/9/R1BAKA1NR b - - 0 1	depth 5 score 143
+8	red	5	red	Pikafish	h0g2	124.199	2bakab1r/r8/1cn1c1n2/p3p1p1p/2p6/6P2/P3P3P/1CN1B2C1/9/R1BAKA1NR w - - 0 1	info depth 9 seldepth 15 multipv 1 score cp -114 lowerbound nodes 8700 nps 70731 hashfull 3 tbhits 0 time 123 pv h0g2 i9h9
+8	red	6	black	Java	i9h9	120.316	2bakab1r/r8/1cn1c1n2/p3p1p1p/2p6/6P2/P3P3P/1CN1B1NC1/9/R1BAKA2R b - - 0 1	depth 5 score 143
+8	red	7	red	Pikafish	h2h4	124.004	2bakabr1/r8/1cn1c1n2/p3p1p1p/2p6/6P2/P3P3P/1CN1B1NC1/9/R1BAKA2R w - - 0 1	info depth 10 seldepth 19 multipv 1 score cp -115 upperbound nodes 19480 nps 158373 hashfull 8 tbhits 0 time 123 pv h2h4 c7d5
+8	red	8	black	Java	a8f8	120.689	2bakabr1/r8/1cn1c1n2/p3p1p1p/2p6/6PC1/P3P3P/1CN1B1N2/9/R1BAKA2R b - - 0 1	depth 5 score 154
+8	red	9	red	Pikafish	c2d4	120.873	2bakabr1/5r3/1cn1c1n2/p3p1p1p/2p6/6PC1/P3P3P/1CN1B1N2/9/R1BAKA2R w - - 0 1	info depth 10 seldepth 12 multipv 1 score cp -81 upperbound nodes 13514 nps 112616 hashfull 2 tbhits 0 time 120 pv c2d4 c7d5
+8	red	10	black	Java	e7e3	120.531	2bakabr1/5r3/1cn1c1n2/p3p1p1p/2p6/3N2PC1/P3P3P/1C2B1N2/9/R1BAKA2R b - - 0 1	depth 3 score 216
+8	red	11	red	Pikafish	g2e3	131.773	2bakabr1/5r3/1cn3n2/p3p1p1p/2p6/3N2PC1/P3c3P/1C2B1N2/9/R1BAKA2R w - - 0 1	info depth 12 seldepth 19 multipv 1 score cp -29 upperbound nodes 15871 nps 130090 hashfull 5 tbhits 0 time 122 pv g2e3 h9h4
+8	red	12	black	Java	h9h4	122.348	2bakabr1/5r3/1cn3n2/p3p1p1p/2p6/3N2PC1/P3N3P/1C2B4/9/R1BAKA2R b - - 0 1	depth 5 score 195
+8	red	13	red	Pikafish	b2c2	127.993	2bakab2/5r3/1cn3n2/p3p1p1p/2p6/3N2Pr1/P3N3P/1C2B4/9/R1BAKA2R w - - 0 1	info depth 13 seldepth 19 multipv 1 score cp -19 nodes 9511 nps 74889 hashfull 4 tbhits 0 time 127 pv b2c2 h4h3 a0b0 b7a7 e3f5 h3c3 f0e1 e6e5 i0f0 f9e8 b0b6
+8	red	14	black	Java	g7e8	120.361	2bakab2/5r3/1cn3n2/p3p1p1p/2p6/3N2Pr1/P3N3P/2C1B4/9/R1BAKA2R b - - 0 1	depth 5 score 174
+8	red	15	red	Pikafish	a0b0	120.979	2bakab2/4nr3/1cn6/p3p1p1p/2p6/3N2Pr1/P3N3P/2C1B4/9/R1BAKA2R w - - 0 1	info depth 12 seldepth 19 multipv 1 score cp -12 lowerbound nodes 12060 nps 99669 hashfull 2 tbhits 0 time 121 pv a0b0 b7a7
+8	red	16	black	Java	b7a7	120.823	2bakab2/4nr3/1cn6/p3p1p1p/2p6/3N2Pr1/P3N3P/2C1B4/9/1RBAKA2R b - - 0 1	depth 5 score 151
+8	red	17	red	Pikafish	b0b8	123.013	2bakab2/4nr3/c1n6/p3p1p1p/2p6/3N2Pr1/P3N3P/2C1B4/9/1RBAKA2R w - - 0 1	info depth 14 seldepth 29 multipv 1 score cp -11 lowerbound nodes 27262 nps 225305 hashfull 10 tbhits 0 time 121 pv b0b8 h4h3
+8	red	18	black	Java	h4h3	120.475	2bakab2/1R2nr3/c1n6/p3p1p1p/2p6/3N2Pr1/P3N3P/2C1B4/9/2BAKA2R b - - 0 1	depth 5 score 84
+8	red	19	red	Pikafish	c2c7	121.937	2bakab2/1R2nr3/c1n6/p3p1p1p/2p6/3N2P2/P3N2rP/2C1B4/9/2BAKA2R w - - 0 1	info depth 15 seldepth 24 multipv 1 score cp -4 nodes 27191 nps 224719 hashfull 10 tbhits 0 time 121 pv c2c7 f8f7 d4b5 e8d6 b5a7 f7c7 b8b6 h3e3 b6d6 c9a7 f0e1 d9e8 i0h0 e6e5 d6g6 e3i3
+8	red	20	black	Java	h3e3	120.477	2bakab2/1R2nr3/c1C6/p3p1p1p/2p6/3N2P2/P3N2rP/4B4/9/2BAKA2R b - - 0 1	depth 6 score 210
+8	red	21	red	Pikafish	d4c6	127.541	2bakab2/1R2nr3/c1C6/p3p1p1p/2p6/3N2P2/P3r3P/4B4/9/2BAKA2R w - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 4 upperbound nodes 9406 nps 74062 hashfull 4 tbhits 0 time 127 pv d4c6 f8f7
+8	red	22	black	Java	f8f5	120.400	2bakab2/1R2nr3/c1C6/p1N1p1p1p/2p6/6P2/P3r3P/4B4/9/2BAKA2R b - - 0 1	depth 6 score 208
+8	red	23	red	Pikafish	c6a7	121.442	2bakab2/1R2n4/c1C6/p1N1p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA2R w - - 0 1	info depth 10 seldepth 20 multipv 1 score cp 31 upperbound nodes 9029 nps 75241 hashfull 1 tbhits 0 time 120 pv c6a7 e8c7
+8	red	24	black	Java	e8c7	120.411	2bakab2/1R2n4/N1C6/p3p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA2R b - - 0 1	depth 7 score 210
+8	red	25	red	Pikafish	a7c8	119.943	2bakab2/1R7/N1n6/p3p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA2R w - - 0 1	info depth 14 seldepth 26 multipv 1 score cp 33 upperbound nodes 41038 nps 341983 hashfull 17 tbhits 0 time 120 pv a7c8 e9e8
+8	red	26	black	Java	e9e8	0.242	2bakab2/1RN6/2n6/p3p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA2R b - - 0 1	depth 0 score 201
+8	red	27	red	Pikafish	i0h0	121.132	2ba1ab2/1RN1k4/2n6/p3p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA2R w - - 0 1	info depth 14 seldepth 23 multipv 1 score cp 32 upperbound nodes 41997 nps 347082 hashfull 21 tbhits 0 time 121 pv i0h0 e8d8
+8	red	28	black	Java	e8d8	121.769	2ba1ab2/1RN1k4/2n6/p3p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA1R1 b - - 0 1	depth 6 score 145
+8	red	29	red	Pikafish	h0h7	122.959	2ba1ab2/1RNk5/2n6/p3p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA1R1 w - - 0 1	info depth 12 seldepth 20 multipv 1 score cp 24 nodes 21336 nps 177800 hashfull 6 tbhits 0 time 120 pv h0h7 e3f3 d0e1 f5f7 h7h5 f3f5 h5h3 f7d7 b8b9 c5c4 b9c9 d9e8 c8a7 f5b5 c9c8 d8d9
+8	red	30	black	Java	e3f3	120.608	2ba1ab2/1RNk5/2n4R1/p3p1p1p/2p2r3/6P2/P3r3P/4B4/9/2BAKA3 b - - 0 1	depth 6 score 161
+8	red	31	red	Pikafish	d0e1	121.801	2ba1ab2/1RNk5/2n4R1/p3p1p1p/2p2r3/6P2/P4r2P/4B4/9/2BAKA3 w - - 0 1	info depth 13 seldepth 20 multipv 1 score cp 23 upperbound nodes 16785 nps 138719 hashfull 4 tbhits 0 time 121 pv d0e1 f5f7
+8	red	32	black	Java	f5f7	120.545	2ba1ab2/1RNk5/2n4R1/p3p1p1p/2p2r3/6P2/P4r2P/4B4/4A4/2B1KA3 b - - 0 1	depth 6 score 151
+8	red	33	red	Pikafish	h7h9	122.497	2ba1ab2/1RNk5/2n2r1R1/p3p1p1p/2p6/6P2/P4r2P/4B4/4A4/2B1KA3 w - - 0 1	info depth 14 seldepth 24 multipv 1 score cp 21 upperbound nodes 20655 nps 169303 hashfull 4 tbhits 0 time 122 pv h7h9 g9i7
+8	red	34	black	Java	g9e7	120.389	2ba1abR1/1RNk5/2n2r3/p3p1p1p/2p6/6P2/P4r2P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score 158
+8	red	35	red	Pikafish	b8b7	124.100	2ba1a1R1/1RNk5/2n1br3/p3p1p1p/2p6/6P2/P4r2P/4B4/4A4/2B1KA3 w - - 0 1	info depth 13 seldepth 15 multipv 1 score cp 43 nodes 22745 nps 187975 hashfull 5 tbhits 0 time 121 pv b8b7 e7g5 h9g9 g5i7 g9g6 d9e8 g6i6 f7d7 i6e6 d7d0 e1d0 c7e6 b7i7
+8	red	36	black	Java	e7g5	120.300	2ba1a1R1/2Nk5/1Rn1br3/p3p1p1p/2p6/6P2/P4r2P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score 48
+8	red	37	red	Pikafish	g4g5	128.481	2ba1a1R1/2Nk5/1Rn2r3/p3p1p1p/2p3b2/6P2/P4r2P/4B4/4A4/2B1KA3 w - - 0 1	info depth 12 seldepth 19 multipv 1 score cp 50 lowerbound nodes 31514 nps 246203 hashfull 12 tbhits 0 time 128 pv g4g5 g6g5
+8	red	38	black	Java	g6g5	120.891	2ba1a1R1/2Nk5/1Rn2r3/p3p1p1p/2p3P2/9/P4r2P/4B4/4A4/2B1KA3 b - - 0 1	depth 6 score 40
+8	red	39	red	Pikafish	h9h4	130.093	2ba1a1R1/2Nk5/1Rn2r3/p3p3p/2p3p2/9/P4r2P/4B4/4A4/2B1KA3 w - - 0 1	info depth 12 seldepth 22 multipv 1 score cp 44 upperbound nodes 31105 nps 250846 hashfull 9 tbhits 0 time 124 pv h9h4 f7d7
+8	red	40	black	Java	f3d3	120.408	2ba1a3/2Nk5/1Rn2r3/p3p3p/2p3p2/7R1/P4r2P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score 46
+8	red	41	red	Pikafish	b7b9	122.354	2ba1a3/2Nk5/1Rn2r3/p3p3p/2p3p2/7R1/P2r4P/4B4/4A4/2B1KA3 w - - 0 1	info depth 11 seldepth 9 multipv 1 score cp 83 lowerbound nodes 9241 nps 75745 hashfull 3 tbhits 0 time 122 pv b7b9 f7d7
+8	red	42	black	Java	c9a7	120.944	1Rba1a3/2Nk5/2n2r3/p3p3p/2p3p2/7R1/P2r4P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score 0
+8	red	43	red	Pikafish	b9a9	141.768	1R1a1a3/2Nk5/b1n2r3/p3p3p/2p3p2/7R1/P2r4P/4B4/4A4/2B1KA3 w - - 0 1	info depth 9 seldepth 15 multipv 1 score cp 119 lowerbound nodes 9688 nps 80066 hashfull 3 tbhits 0 time 121 pv b9a9 d3d7
+8	red	44	black	Java	f7d7	120.338	R2a1a3/2Nk5/b1n2r3/p3p3p/2p3p2/7R1/P2r4P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score -36
+8	red	45	red	Pikafish	c8a7	147.338	R2a1a3/2Nk5/b1nr5/p3p3p/2p3p2/7R1/P2r4P/4B4/4A4/2B1KA3 w - - 0 1	info depth 11 seldepth 9 multipv 1 score cp 154 lowerbound nodes 7322 nps 56759 hashfull 0 tbhits 0 time 129 pv c8a7 d8e8
+8	red	46	black	Java	d8e8	120.300	R2a1a3/3k5/N1nr5/p3p3p/2p3p2/7R1/P2r4P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score -109
+8	red	47	red	Pikafish	h4f4	129.772	R2a1a3/4k4/N1nr5/p3p3p/2p3p2/7R1/P2r4P/4B4/4A4/2B1KA3 w - - 0 1	info depth 10 seldepth 13 multipv 1 score cp 202 lowerbound nodes 6595 nps 52341 hashfull 3 tbhits 0 time 126 pv h4f4 d3c3
+8	red	48	black	Java	d3a3	121.264	R2a1a3/4k4/N1nr5/p3p3p/2p3p2/5R3/P2r4P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score -146
+8	red	49	red	Pikafish	f4f9	151.803	R2a1a3/4k4/N1nr5/p3p3p/2p3p2/5R3/r7P/4B4/4A4/2B1KA3 w - - 0 1	info depth 10 seldepth 11 multipv 1 score cp 388 lowerbound nodes 4935 nps 32467 hashfull 3 tbhits 0 time 152 pv f4f9 a3b3
+8	red	50	black	Java	a3i3	120.743	R2a1R3/4k4/N1nr5/p3p3p/2p3p2/9/r7P/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score -198
+8	red	51	red	Pikafish	a9c9	136.954	R2a1R3/4k4/N1nr5/p3p3p/2p3p2/9/8r/4B4/4A4/2B1KA3 w - - 0 1	info depth 13 seldepth 24 multipv 1 score cp 520 lowerbound nodes 13656 nps 113800 hashfull 6 tbhits 0 time 120 pv a9c9 i3d3
+8	red	52	black	Java	i3d3	121.185	2Ra1R3/4k4/N1nr5/p3p3p/2p3p2/9/8r/4B4/4A4/2B1KA3 b - - 0 1	depth 6 score -283
+8	red	53	red	Pikafish	f9h9	142.316	2Ra1R3/4k4/N1nr5/p3p3p/2p3p2/9/3r5/4B4/4A4/2B1KA3 w - - 0 1	info depth 13 seldepth 14 multipv 1 score cp 591 nodes 11157 nps 78570 hashfull 2 tbhits 0 time 142 pv f9h9 d7f7 c9c8 d3d8 h9h8 f7f8 h8f8 e8f8 c8d8 d9e8 a7c8
+8	red	54	black	Java	e8f8	120.404	2Ra3R1/4k4/N1nr5/p3p3p/2p3p2/9/3r5/4B4/4A4/2B1KA3 b - - 0 1	depth 6 score -338
+8	red	55	red	Pikafish	c9c8	129.759	2Ra3R1/5k3/N1nr5/p3p3p/2p3p2/9/3r5/4B4/4A4/2B1KA3 w - - 0 1	info depth 17 seldepth 20 multipv 1 score cp 629 nodes 18335 nps 142131 hashfull 6 tbhits 0 time 129 pv c9c8 d9e8 h9h8 f8f9 c8e8 d3d0 e1d0 d7d0 e0d0 c7e8 h8h9 f9f8 f0e1 e8f6
+8	red	56	black	Java	d7d8	135.927	3a3R1/2R2k3/N1nr5/p3p3p/2p3p2/9/3r5/4B4/4A4/2B1KA3 b - - 0 1	depth 8 score -1143
+8	red	57	red	Pikafish	c8c7	121.993	3a3R1/2Rr1k3/N1n6/p3p3p/2p3p2/9/3r5/4B4/4A4/2B1KA3 w - - 0 1	info depth 15 seldepth 16 multipv 1 score cp 706 nodes 15332 nps 126710 hashfull 5 tbhits 0 time 121 pv c8c7 d8d7 c7c8 d7d8 c8c5 e6e5 c5c4 d8d4 c4c7 d4d7 c7c8 d9e8 h9h8 f8f9
+8	red	58	black	Java	d8d7	122.275	3a3R1/3r1k3/N1R6/p3p3p/2p3p2/9/3r5/4B4/4A4/2B1KA3 b - - 0 1	depth 5 score -623
+8	red	59	red	Pikafish	c7c5	121.082	3a3R1/5k3/N1Rr5/p3p3p/2p3p2/9/3r5/4B4/4A4/2B1KA3 w - - 0 1	info depth 15 seldepth 18 multipv 1 score cp 716 nodes 15481 nps 129008 hashfull 5 tbhits 0 time 120 pv c7c5 e6e5 c5c8 d7d8 h9h8 f8f9 h8d8 d3d8 c8d8 g5g4 d8d9 f9f8
+8	red	60	black	Java	e6e5	121.674	3a3R1/5k3/N2r5/p3p3p/2R3p2/9/3r5/4B4/4A4/2B1KA3 b - - 0 1	depth 6 score -759
+8	red	61	red	Pikafish	a7c8	124.534	3a3R1/5k3/N2r5/p7p/2R1p1p2/9/3r5/4B4/4A4/2B1KA3 w - - 0 1	info depth 13 seldepth 18 multipv 1 score cp 830 lowerbound nodes 22619 nps 182411 hashfull 13 tbhits 0 time 124 pv a7c8 d7g7
+8	red	62	black	Java	d3e3	120.448	3a3R1/2N2k3/3r5/p7p/2R1p1p2/9/3r5/4B4/4A4/2B1KA3 b - - 0 1	depth 6 score -823
+8	red	63	red	Pikafish	c5c6	121.445	3a3R1/2N2k3/3r5/p7p/2R1p1p2/9/4r4/4B4/4A4/2B1KA3 w - - 0 1	info depth 14 seldepth 16 multipv 1 score cp 1156 nodes 19109 nps 159241 hashfull 5 tbhits 0 time 120 pv c5c6 d7d0 e0d0 e3d3 d0e0 d3d8 c6f6 f8e8 h9h8 e8e9 h8d8
+8	red	64	black	Java	e3f3	122.333	3a3R1/2N2k3/3r5/p1R5p/4p1p2/9/4r4/4B4/4A4/2B1KA3 b - - 0 1	depth 7 score -1610
+8	red	65	red	Pikafish	c6g6	121.051	3a3R1/2N2k3/3r5/p1R5p/4p1p2/9/5r3/4B4/4A4/2B1KA3 w - - 0 1	info depth 20 seldepth 12 multipv 1 score mate 6 nodes 25737 nps 214475 hashfull 15 tbhits 0 time 120 pv c6g6 d7d0 e0d0 f3d3 d0e0 d3d0 e1d0 e5e4 g6g8 f8f7 h9h7
+8	red	66	black	Java	d7d0	124.597	3a3R1/2N2k3/3r5/p5R1p/4p1p2/9/5r3/4B4/4A4/2B1KA3 b - - 0 1	depth 7 score -1820
+8	red	67	red	Pikafish	e0d0	128.500	3a3R1/2N2k3/9/p5R1p/4p1p2/9/5r3/4B4/4A4/2BrKA3 w - - 0 1	info depth 106 seldepth 10 multipv 1 score mate 5 nodes 39569 nps 324336 hashfull 2 tbhits 0 time 122 pv e0d0 f3d3 d0e0 d3d0 e1d0 e5e4 g6g8 f8f7 h9h7
+8	red	68	black	Java	f3d3	113.475	3a3R1/2N2k3/9/p5R1p/4p1p2/9/5r3/4B4/4A4/2BK1A3 b - - 0 1	depth 8 score -28992
+8	red	69	red	Pikafish	d0e0	57.151	3a3R1/2N2k3/9/p5R1p/4p1p2/9/3r5/4B4/4A4/2BK1A3 w - - 0 1	info depth 245 seldepth 8 multipv 1 score mate 4 nodes 46005 nps 807105 hashfull 4 tbhits 0 time 57 pv d0e0 d3d0 e1d0 e5e4 g6g8 f8f7 h9h7
+8	red	70	black	Java	d3d0	11.663	3a3R1/2N2k3/9/p5R1p/4p1p2/9/3r5/4B4/4A4/2B1KA3 b - - 0 1	depth 6 score -28994
+8	red	71	red	Pikafish	e1d0	12.966	3a3R1/2N2k3/9/p5R1p/4p1p2/9/9/4B4/4A4/2BrKA3 w - - 0 1	info depth 245 seldepth 6 multipv 1 score mate 3 nodes 12086 nps 1007166 hashfull 7 tbhits 0 time 12 pv e1d0 e5e4 g6g8 f8f7 h9h7
+8	red	72	black	Java	g5g4	5.929	3a3R1/2N2k3/9/p5R1p/4p1p2/9/9/4B4/9/2BAKA3 b - - 0 1	depth 4 score -28996
+8	red	73	red	Pikafish	g6g8	21.582	3a3R1/2N2k3/9/p5R1p/4p4/6p2/9/4B4/9/2BAKA3 w - - 0 1	info depth 245 seldepth 4 multipv 1 score mate 2 nodes 19389 nps 923285 hashfull 1 tbhits 0 time 21 pv g6g8 f8f7 h9h7
+8	red	74	black	Java	f8f7	0.187	3a3R1/2N2kR2/9/p7p/4p4/6p2/9/4B4/9/2BAKA3 b - - 0 1	depth 0 score -2695
+8	red	75	red	Pikafish	h9h7	8.205	3a3R1/2N3R2/5k3/p7p/4p4/6p2/9/4B4/9/2BAKA3 w - - 0 1	info depth 245 seldepth 2 multipv 1 score mate 1 nodes 9083 nps 1297571 hashfull 3 tbhits 0 time 7 pv h9h7
