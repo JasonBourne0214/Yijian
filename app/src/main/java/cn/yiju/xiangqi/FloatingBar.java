@@ -16,9 +16,10 @@ final class FloatingBar extends LinearLayout {
     private final SharedPreferences prefs;
     private final int screenW,screenH,slop;
     private final UI ui;
-    private float fractionX,fractionY,x0,y0;
+    private float fractionX,fractionY,anchorX,anchorY,x0,y0;
     private int left,top;
     private boolean dragging,touching,onHandle,sliding,seeking;
+    private boolean seekBottom,parked;
     private IntConsumer slide;
     private int boardTop,boardBottom;
     private int originY=-1,expandedHeight;
@@ -30,11 +31,28 @@ final class FloatingBar extends LinearLayout {
         slop=ViewConfiguration.get(ctx).getScaledTouchSlop();
         fractionX=prefs.getFloat("stripX",.5f);
         fractionY=prefs.getFloat("stripY",-1);
-        lp.x=Math.round(maxX()*fractionX);
-        lp.y=fractionY<0?ui.d(12):Math.round(maxY()*fractionY);
+        anchorX=prefs.getFloat("stripCenterX",-1);
+        anchorY=prefs.getFloat("stripCenterY",-1);
+        lp.x=preferredX();
+        lp.y=preferredY();
         addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             if(!dragging&&(r-l!=or-ol||b-t!=ob-ot))post(()->{measureOrigin();restore();});
         });
+    }
+    boolean hasGrid(){return boardBottom!=0;}
+    boolean overlapsBoard(){
+        int y=lp.y+origin();
+        return boardBottom==0||(y<boardBottom&&y+barHeight()>boardTop);
+    }
+    // If the user's last placement actually hid the board, keep auto-docking
+    // until they drag again. Never overwrite their preference for future runs.
+    void seekingBoard(){
+        if(touching)return;
+        seekBottom=boardBottom==0?!seekBottom:
+                screenH-inset(false)-boardBottom>=boardTop-origin();
+        boardTop=boardBottom=0;
+        seeking=parked=true;
+        restore();
     }
     void onSlide(IntConsumer listener){
         slide=listener;
@@ -50,7 +68,7 @@ final class FloatingBar extends LinearLayout {
         if(bottom<=top)return;
         int old=originY;
         measureOrigin();
-        if(old==originY&&boardBottom>0&&Math.abs(top-boardTop)<=ui.d(2)&&Math.abs(bottom-boardBottom)<=ui.d(2))return;
+        if(!seeking&&old==originY&&boardBottom>0&&Math.abs(top-boardTop)<=ui.d(2)&&Math.abs(bottom-boardBottom)<=ui.d(2))return;
         seeking=false;boardTop=top;boardBottom=bottom;
         restore();
     }
@@ -75,8 +93,19 @@ final class FloatingBar extends LinearLayout {
     private int maxY(){
         return Math.max(0,screenH-origin()-inset(false)-barHeight());
     }
+    // Keep a user's chosen centre through changes of level and width. The
+    // temporary clamp while expanded must not move the minimized anchor.
+    private int preferredX(){
+        if(anchorX<0)return Math.round(fractionX*maxX());
+        return Math.max(0,Math.min(maxX(),Math.round(anchorX*screenW-lp.width*.5f)));
+    }
+    private int preferredY(){
+        if(anchorY>=0)return Math.max(0,Math.min(maxY(),Math.round(anchorY*screenH-barHeight()*.5f)));
+        return fractionY<0?ui.d(12):Math.round(fractionY*maxY());
+    }
     private int dockY(int requested){
-        if(boardBottom==0)return seeking?ui.d(12):requested;
+        if(seeking)return seekBottom?Math.max(0,maxY()-ui.d(4)):ui.d(4);
+        if((anchorY>=0&&!parked)||boardBottom==0)return requested;
         int h=barHeight(),max=maxY(),gap=ui.d(4),status=origin();
         // Select the side for all three levels together. Don't learn the
         // exceptional height of a temporary settings menu as the normal size.
@@ -88,7 +117,7 @@ final class FloatingBar extends LinearLayout {
         int lowEnd=screenH-status-reserve-gap-h;
         int lowStart=boardBottom-status+gap;
         int highEnd=boardTop-status-gap-h;
-        boolean manual=fractionY>=0;
+        boolean manual=fractionY>=0&&!parked;
         if(lowEnd-lowStart>=extra||(highEnd<extra&&lowEnd>=lowStart)){
             if(!manual)return lowEnd;
             int low=Math.max(lowStart,Math.min(requested,lowEnd));
@@ -102,8 +131,7 @@ final class FloatingBar extends LinearLayout {
     }
     private void restore(){
         if(!touching&&isAttachedToWindow()){
-            int x=Math.round(fractionX*maxX()),y=fractionY<0?ui.d(12):Math.round(fractionY*maxY());
-            y=dockY(y);
+            int x=preferredX(),y=dockY(preferredY());
             if(x!=lp.x||y!=lp.y)move(x,y);
         }
     }
@@ -115,31 +143,42 @@ final class FloatingBar extends LinearLayout {
         boolean attached=isAttachedToWindow();
         if(attached)wm.removeViewImmediate(this);
         lp.width=target;
-        lp.x=Math.round(fractionX*maxX());
+        lp.x=preferredX();
         if(attached)wm.addView(this,lp);
     }
     private void move(int x,int y){
-        lp.x=Math.max(0,Math.min(maxX(),x));lp.y=Math.max(0,Math.min(maxY(),y));
+        x=Math.max(0,Math.min(maxX(),x));y=Math.max(0,Math.min(maxY(),y));
+        if(x==lp.x&&y==lp.y)return;
+        lp.x=x;lp.y=y;
         if(isAttachedToWindow())try{wm.updateViewLayout(this,lp);}catch(IllegalArgumentException ignored){}
     }
     private void save(){
-        seeking=false;
-        if(maxX()>0)fractionX=lp.x/(float)maxX();
-        if(maxY()>0)fractionY=lp.y/(float)maxY();
-        prefs.edit().putFloat("stripX",fractionX).putFloat("stripY",fractionY).apply();
+        seeking=parked=seekBottom=false;
+        anchorX=(lp.x+lp.width*.5f)/screenW;
+        anchorY=(lp.y+barHeight()*.5f)/screenH;
+        prefs.edit().putFloat("stripCenterX",anchorX).putFloat("stripCenterY",anchorY).apply();
     }
     @Override public boolean dispatchTouchEvent(MotionEvent ev){
         int action=ev.getActionMasked();
         if(action==MotionEvent.ACTION_DOWN){
             touching=true;dragging=sliding=false;x0=ev.getRawX();y0=ev.getRawY();left=lp.x;top=lp.y;
+            requestUnbufferedDispatch(ev);
             View handle=slide==null?null:getChildAt(0);
-            onHandle=handle!=null&&ev.getX()>=handle.getLeft()&&ev.getX()<handle.getRight()
+            View tools=getChildAt(1);
+            // With only the arrow visible, reserve taps for opening and all
+            // drag directions for repositioning, including straight up/down.
+            onHandle=handle!=null&&(tools==null||tools.getVisibility()!=View.GONE)
+                    &&ev.getX()>=handle.getLeft()&&ev.getX()<handle.getRight()
                     &&ev.getY()>=handle.getTop()&&ev.getY()<handle.getBottom();
+        }else if(action==MotionEvent.ACTION_POINTER_UP&&ev.getActionIndex()==0){
+            // Raw coordinates refer to the first pointer on Android 8/9.
+            // Rebase when another finger takes its place to prevent a jump.
+            x0+=ev.getX(1)-ev.getX();y0+=ev.getY(1)-ev.getY();
         }else if(action==MotionEvent.ACTION_MOVE||action==MotionEvent.ACTION_UP){
             float dx=ev.getRawX()-x0,dy=ev.getRawY()-y0;
             if(!dragging&&dx*dx+dy*dy>slop*slop){
                 dragging=true;
-                sliding=onHandle&&Math.abs(dx)<=1.25f*Math.abs(dy);
+                sliding=onHandle&&Math.abs(dx)<=Math.abs(dy);
                 MotionEvent cancel=MotionEvent.obtain(ev);
                 cancel.setAction(MotionEvent.ACTION_CANCEL);
                 super.dispatchTouchEvent(cancel);cancel.recycle();
@@ -151,12 +190,12 @@ final class FloatingBar extends LinearLayout {
                     if(!sliding)save();
                     else if(Math.abs(dy)>ui.d(14))
                         slide.accept((dy<0?1:-1)*(Math.abs(dy)>=ui.d(84)?2:1));
-                    restore();
+                    if(sliding)restore();
                 }
                 return true;
             }
         }else if(action==MotionEvent.ACTION_CANCEL&&dragging){
-            touching=dragging=false;restore();return true;
+            touching=dragging=false;move(left,top);return true;
         }
         super.dispatchTouchEvent(ev);
         if(action==MotionEvent.ACTION_UP||action==MotionEvent.ACTION_CANCEL){

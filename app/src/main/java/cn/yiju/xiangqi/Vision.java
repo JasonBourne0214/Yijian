@@ -491,6 +491,34 @@ public final class Vision {
         for(int n:ring)if(n<2)return false;
         return true;
     }
+    // A solid pale origin dot has no dark gap. Insist on a nearly uniform
+    // centre, all four quadrants of the disc and a distinct, darker rim.
+    // A pale piece with writing across the centre must fail this test.
+    private static boolean solidSource(int[] tile){
+        int center=0,rim=0,inside=0,outside=0;
+        int[] quadrants=new int[4];
+        for(int k:MASK){
+            int x=k%SIDE-MID,y=k/SIDE-MID,r=x*x+y*y;
+            int c=tile[k],red=c>>16,green=c>>8&255,blue=c&255;
+            int lo=Math.min(red,Math.min(green,blue)),hi=Math.max(red,Math.max(green,blue));
+            if(r<=16){
+                if(lo<165||hi-lo>40)return false;
+                inside+=green;center++;
+            }else if(r<=36){
+                if(lo>=160&&hi-lo<45)quadrants[(x<0?1:0)+(y<0?2:0)]++;
+            }else if(r>=56){
+                rim++;outside+=green;
+                if(lo>175&&hi-lo<35)return false;
+            }
+        }
+        for(int n:quadrants)if(n<7)return false;
+        return inside/center-outside/rim>=14;
+    }
+    static boolean sourceMarker(int[] p,int w,int h,Grid g,int i){
+        int[] tile=new int[SIDE*SIDE];
+        patch(p,w,h,g,i,tile);
+        return whiteSource(tile)||solidSource(tile);
+    }
     public static Scan read(int[] argb,int width,int height,Grid grid,Model model) {
         return read(argb,width,height,grid,model,false);
     }
@@ -501,11 +529,14 @@ public final class Vision {
         {.06f,-.18f,1.18f},{.06f,-.18f,1f}, // ring in front
         {0,-.13f,1.10f},{.06f,-.18f,1.18f},{0,-.25f,1f},
         {.04f,-.31f,1.20f},{0,-.38f,1.12f},{0,-.07f,1f},
-        {0,0,1.15f},{0,0,1.29f} // centred pulse immediately after landing
+        {0,0,1.15f},{0,0,1.29f}, // centred pulse immediately after landing
+        // Also test the exact lift transforms used by ColdBoard, so its
+        // normalised template can be verified against the original frame.
+        {0,-.16f,1.14f},{0,-.35f,1.14f},{0,-.25f,1.16f},{0,-.39f,1.16f}
     };
     private static char raised(int[] p,int w,int h,Grid g,int cell,Model model,float normal,
                                int[] tile,int[] work,boolean jj,boolean extended) {
-        float best=Math.min(.34f,normal-.075f), next=best+.09f;
+        float best=Math.min(normal>=.81f?.18f:.34f,normal-.075f), next=best+.09f;
         char piece='.';
         for(int pass=jj?0:2;pass<(extended?LIFTS.length:2);pass++){
             float ox=LIFTS[pass][0],oy=LIFTS[pass][1],scale=LIFTS[pass][2];
@@ -605,7 +636,8 @@ public final class Vision {
             // must beat the original match as well as competing identities.
             // Pulsing borders and status text give almost no resemblance
             // to any face. Do not spend the lift budget on them.
-            if(hidden==0 && best<.81f && (jj&&best>.17f || best>.30f&&extra<6)) {
+            boolean displaced=jj&&extra<2&&energy>=model.blank&&best>=.81f;
+            if(hidden==0 && (displaced||best<.81f && (jj&&best>.17f || best>.30f&&extra<6))) {
                 boolean extended=best>.30f && extra++<6;
                 char lifted=raised(argb,width,height,grid,i,model,best,raisedTile,work,jj,extended);
                 if(lifted!='.') {
@@ -623,7 +655,7 @@ public final class Vision {
             if(best<.52f) scan.board[i]=choice;
             scan.unsure[i]=best>.37f || next-best<.048f || hidden>MASK.length/13;
             if(scan.board[i]=='.' && scan.unsure[i] && hidden==0
-                    && ((energy<model.blank&&sourceDot(tile,work,model.floor))||whiteSource(tile)))
+                    && ((energy<model.blank&&sourceDot(tile,work,model.floor))||whiteSource(tile)||solidSource(tile)))
                 scan.unsure[i]=false;
         }
         return scan;

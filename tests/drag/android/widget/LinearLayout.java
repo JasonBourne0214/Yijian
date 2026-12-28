@@ -15,7 +15,9 @@ public class LinearLayout{
  public WindowInsets getRootWindowInsets(){return new WindowInsets();}
  public int height=50;
  public int getHeight(){return height;}
- public View getChildAt(int i){return i==0?new View():null;}
+ public View tools=new View();
+ public View getChildAt(int i){return i==0?new View():i==1?tools:null;}
+ public void requestUnbufferedDispatch(MotionEvent e){}
  public boolean attached=true;
  public boolean isAttachedToWindow(){return attached;}
  public boolean dispatchTouchEvent(MotionEvent ev){if(ev.a==3)cancel++;if(ev.a==1)click++;return true;}

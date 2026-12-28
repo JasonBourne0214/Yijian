@@ -19,8 +19,8 @@ final class AutoBoard {
         private final int[] p;
         private final int w,h;
         private final boolean jj;
-        private Vision.Grid opening,lines;
-        private boolean lookedOpening,lookedLines;
+        private Vision.Grid opening,lines,alternate;
+        private boolean lookedOpening,lookedLines,lookedAlternate;
         Finder(int[] pixels,int width,int height,boolean jj){
             p=pixels;w=width;h=height;this.jj=jj;
         }
@@ -36,17 +36,35 @@ final class AutoBoard {
             }
             return lines;
         }
+        // A plausible grid can belong to a panel, or to an outer decorative
+        // border. Keep a second estimate from broader, fainter rules. Compute
+        // it at most once per frame, regardless of how many skins are saved.
+        private Vision.Grid alternate(){
+            if(!lookedAlternate){
+                lookedAlternate=true;
+                Vision.Grid a=Locator.find(p,w,h,true,true),g=lines();
+                if(usable(a,w,h)&&(g==null||a.x0!=g.x0||a.y0!=g.y0||a.x1!=g.x1||a.y1!=g.y1))
+                    alternate=a;
+            }
+            return alternate;
+        }
         AutoBoard learn(){
             AutoBoard candidate=check(p,w,h,opening(),jj);
-            return candidate!=null?candidate:check(p,w,h,lines(),jj);
+            if(candidate==null)candidate=check(p,w,h,lines(),jj);
+            if(candidate==null&&opening!=null)candidate=check(p,w,h,alternate(),jj);
+            return candidate;
         }
         AutoBoard midgame(){
-            return ColdBoard.find(p,w,h,jj,lines(),opening());
+            AutoBoard a=ColdBoard.find(p,w,h,jj,lines(),opening());
+            if(a!=null||alternate()==null)return a;
+            return ColdBoard.find(p,w,h,jj,alternate,null);
         }
         Vision.Grid relocate(Vision.Model model){
             if(model==null)return null;
             if(matches(p,w,h,lines(),model,jj))return lines;
             if(matches(p,w,h,opening(),model,jj))return opening;
+            if(alternate()!=null&&Vision.generals(p,w,h,alternate,model)&&matches(p,w,h,alternate,model,jj))
+                return alternate;
             if(!usable(lines,w,h))return null;
             // A covered back rank can move the line detector by one or two
             // rows. Test whole-row offsets and allow for the pixel centre of

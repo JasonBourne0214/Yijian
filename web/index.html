@@ -18,7 +18,7 @@ button:not(:disabled):active{filter:brightness(.92)}
 [hidden]{display:none!important}
 h1,h2,h3,p{margin:0}
 svg.i{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.row,.btn,.tab,.brand,h2,.sample,.label,.chip,.tool,.move,.homebtn{display:flex;align-items:center}
+.row,.btn,.tab,.brand,h2,.sample,.label,.chip,.tool,.move{display:flex;align-items:center}
 .between{justify-content:space-between}
 .site{max-width:1240px;padding:0 42px;margin:auto}
 .top{background:#fffefa;border-bottom:1px solid var(--line)}
@@ -48,7 +48,8 @@ h2 svg.i{color:var(--green);height:22px;width:22px}
 #fold{color:var(--tone);height:22px;display:grid;place-items:center;cursor:ns-resize;touch-action:none}
 #fold svg{width:18px;height:12px}
 #fold.rising svg{transform:rotate(180deg)}
-#floating.single #fold{height:32px}
+#floating.single #fold{height:44px;cursor:grab}
+#floating.single.grabbing #fold{cursor:grabbing}
 .bar-top,.recommend,#extras{display:flex;align-items:stretch;gap:4px}
 .recommend,#extras{margin-top:4px}
 .tool,.move{background:var(--pale);justify-content:center;text-align:center;font-size:var(--button);line-height:1.2;font-weight:bold;color:#113e36;white-space:nowrap;border-radius:10px;padding:0 4px;min-height:var(--height)}
@@ -65,7 +66,7 @@ h2 svg.i{color:var(--green);height:22px;width:22px}
 .move{flex:1;flex-direction:column;gap:2px;min-height:46px;padding:3px 1px;background:white}
 .move small{font-size:13px;font-weight:600;color:#476057}
 .move[aria-pressed=true],#recompute{background:var(--gold)}
-#rest{min-height:38px;display:grid;place-items:center;color:var(--muted);font-size:13px;font-weight:650}
+#rest{min-height:50px;display:grid;place-items:center;color:var(--muted);font-size:13px;font-weight:650}
 #extras .tool{width:auto;flex:1}
 #stop{background:#ffe7df;color:#a22d21}
 .caption{margin-top:14px;justify-content:center;gap:6px;font-size:13px;color:var(--muted)}
@@ -74,37 +75,34 @@ h2 svg.i{color:var(--green);height:22px;width:22px}
 .stage.app{background:radial-gradient(ellipse at 40% 30%,#f1f3ec,#dfe7de)}
 .phone{width:390px;height:calc(100% - 48px);max-width:92%;border-radius:33px;background:var(--paper);border:7px solid #2b3331;box-shadow:0 14px 40px #253c3530,0 2px 6px #253c3526;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
 .phone::-webkit-scrollbar{display:none}
-#screen{padding:16px 19px 20px;color:#1e302b;font-size:calc(14px + var(--delta))}
-.homebtn{background:var(--sand);color:var(--green);justify-content:center;border-radius:13px;min-height:42px;font-size:var(--homefont);line-height:1.25;font-weight:650;padding:4px 10px;text-align:center}
-.homebtn.on{background:var(--app);color:#fff}
-.homebtn.clear{background:none}
-#screen .logo{width:37px;height:37px;margin-right:9px}
-#screen strong{flex:1;font-size:calc(25px + var(--delta));white-space:nowrap}
-#screen .halves{display:flex;gap:8px;margin-top:16px}
-.halves>*{flex:1}
-#screen .hero{background:var(--app);padding:18px 19px 18px;border-radius:24px;color:#fff;margin-top:10px}
-.hero .game{font-size:calc(12px + var(--delta));color:#cfe5d9}
-.hero .auto{font-size:calc(26px + var(--delta));font-weight:650;margin:4px 0 2px}
-.hero .homebtn{background:var(--gold);color:#113e36;min-height:50px;margin-top:17px}
-.hero svg{width:88px;flex:none}
-#screen .helper{margin-top:11px;gap:8px}
-#screen .training{margin-top:10px}
-#trainingHome{font-size:calc(15px + var(--delta));font-weight:600;min-height:40px;width:100%}
-#trainingHome::after{content:"";height:22px;width:38px;border-radius:14px;box-shadow:inset 0 0 0 1px #22342925;background:radial-gradient(circle at 11px 11px,white 8px,transparent 9px),#8b9994}
-#trainingHome[aria-checked=true]::after{background:radial-gradient(circle at 27px 11px,white 8px,transparent 9px),var(--green)}
-#screen small{font-size:calc(13px + var(--delta));color:#626e68}
-#screen .helper small{flex:1}
-.helper .homebtn:not(.on){background:#e4ede5;min-height:44px}
-#screen h3{font-size:calc(18px + var(--delta))}
-#screen .extra{margin-top:20px}
-#screen .extra .halves{margin-top:10px}
-#screen .tile{background:white;border-radius:17px;padding:14px;font-size:calc(16px + var(--delta))}
-.tile small{display:block;margin-top:5px}
-.tile b{float:right;color:var(--green)}
-#screen .engine{background:#fff;border:1px solid #dedfd6;border-radius:20px;padding:16px 17px;margin-top:8px}
-#screen .engine .halves{margin-top:7px;gap:6px}
-#screen .engine .homebtn{padding:0 2px}
-#screen .foot{text-align:center;margin-top:15px}
+#screen{padding:16px 17px 20px;color:#1e302b;font-size:calc(14px + var(--delta))}
+#screen .logo{width:36px;height:36px;margin-right:9px}
+#screen strong{flex:1;font-size:calc(24px + var(--delta));letter-spacing:1px}
+#screen .gear{gap:6px;color:var(--app);font-weight:600;font-size:var(--homefont);min-height:42px;padding-left:10px}
+#screen .platform{display:flex;gap:4px;margin:16px 0 12px;padding:4px;background:#e4eae3;border-radius:16px}
+#screen .platform button{flex:1;min-height:39px;border-radius:12px;color:#5c6c65;font-size:var(--homefont);font-weight:600}
+#screen .platform button[aria-pressed=true]{background:white;color:var(--app);box-shadow:0 1px 4px #163e3020}
+#screen .hero{position:relative;isolation:isolate;overflow:hidden;padding:18px;border-radius:24px;background:linear-gradient(118deg,var(--glaze),var(--app) 85%);color:#fff}
+.hero .headline{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:92px}
+.hero h3{font-size:calc(24px + var(--delta));font-weight:750;letter-spacing:.5px}
+.hero p{color:#ffffffdf;font-size:calc(13px + var(--delta));white-space:nowrap}
+.hero .xiangqi{position:absolute;right:-1%;top:-1px;width:45%;height:138px;z-index:-1}
+.hero .start{display:block;width:100%;background:#fff7e4;color:var(--app);border-radius:14px;min-height:49px;margin-top:16px;font-size:calc(16px + var(--delta));font-weight:700}
+#screen .porcelain,#screen .tile{background:#fff;border:1px solid #233e3310;box-shadow:0 2px 5px #24342204}
+#screen .porcelain{margin-top:12px;border-radius:20px;padding:0 16px}
+#screen .setting,#screen .tile{gap:11px;font-size:var(--homefont);font-weight:650}
+#screen .setting{width:100%;min-height:57px;text-align:left}
+#screen .setting .i,#screen .tile .i{width:22px;height:22px;color:var(--app);stroke-width:1.7}
+#screen .setting .name{flex:1}
+#screen .setting .duration{color:var(--app);font-weight:600;gap:5px}
+#screen .setting .duration .i{width:16px;height:16px;color:#87948a}
+#trainingHome{min-height:74px!important;position:relative}
+#trainingHome::before{content:"";position:absolute;bottom:0;left:33px;right:0;height:1px;background:#e8ede7}
+#trainingHome::after{content:"";height:24px;width:41px;border-radius:14px;background:radial-gradient(circle at 12px 12px,#fff 9px,transparent 10px),#a5b1ab}
+#trainingHome[aria-checked=true]::after{background:radial-gradient(circle at 29px 12px,#fff 9px,transparent 10px),var(--app)}
+#trainingHome small{display:block;font-size:calc(12px + var(--delta));font-weight:400;color:#637269;margin-top:2px}
+#screen .extra{display:flex;gap:12px;margin-top:12px}
+#screen .tile{flex:1;justify-content:center;min-height:62px;border-radius:17px;gap:8px}
 .inspector{background:#fffefa;border:1px solid var(--line);border-radius:22px;box-shadow:0 5px 18px #25413204;padding:23px 26px 17px}
 .tabs{display:flex;background:#f0f1eb;padding:4px;border-radius:14px;gap:4px}
 .tab{flex:1;justify-content:center;font-size:16px;font-weight:600;color:var(--muted);gap:7px;height:44px}
@@ -190,14 +188,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-7px;
 .dot{height:17px;width:17px}
 .label,.sliders output{font-size:13px}
 #screen{padding:12px}
-.homebtn{padding:4px 7px}
 #screen .hero{padding:15px}
 }
 @media (max-width:375px){
 .brand h1,.sample>span{display:none}
 #screen strong{font-size:19px}
 #screen .logo{width:30px;height:30px;margin-right:5px}
-.homebtn{padding:4px}
+.hero p{font-size:12px}
+.hero .xiangqi{width:42%;top:-3px}
+#screen .tile{gap:5px}
 .chip{font-size:13px;gap:4px}
 .chip .sub{font-size:11px}
 }
@@ -263,33 +262,51 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-7px;
 <div id="previewHome" hidden>
 <div class="phone" tabindex="0" aria-label="可滚动的首页预览">
 <div id="screen">
-<div class="row"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><strong>弈见</strong><span class="homebtn clear" id="toggleSimple">精简首页</span><span class="homebtn">使用指南</span></div>
-<div class="halves"><span class="homebtn" id="tiantian">天天象棋</span><span class="homebtn on" id="jj">JJ象棋</span></div>
+<div class="row"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><strong>弈见</strong>
+<button class="gear row" id="settingsHome"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="m9.7 2.5 4.6 0 .65 2.5 1.95 1.13 2.5-.7 2.3 4-1.85 1.8v2.04l1.85 1.8-2.3 4-2.5-.7-1.95 1.13-.65 2.5H9.7l-.65-2.5-1.95-1.13-2.5.7-2.3-4 1.85-1.8v-2.04l-1.85-1.8 2.3-4 2.5.7L9.05 5Z"/></svg>设置</button></div>
+<div class="platform" role="group" aria-label="预览练习平台"><button id="tiantian" aria-pressed="true">天天象棋</button><button id="jj" aria-pressed="false">JJ象棋</button></div>
 <div class="hero">
-<div class="row between">
-<div><div class="game">JJ象棋　/　人机练习</div><div class="auto">智能跟练</div>自动认边、找棋盘和判断轮次</div>
-<svg viewBox="-48 -48 88 88" aria-hidden="true"><g transform="rotate(-12)"><path d="M-50 -50H50M-50 -25H50M-50 0H50M-50 25H50M-50 50H50M-50 -50V50M-25 -50V50M0 -50V50M25 -50V50M50 -50V50M-25 -25L25 25M-25 25L25 -25" fill="none" stroke="#e0d9ad" stroke-opacity=".35" stroke-width=".6"/><circle cy="2" r="23.5" fill="#b18b60"/><circle r="23.5" fill="#f8e3b9"/><circle r="20" fill="none" stroke="#b33d2d"/><text y="10" font-size="28" font-family="serif" fill="#b33d2d" text-anchor="middle">馬</text></g></svg>
+<svg class="xiangqi" viewBox="0 0 150 138" aria-hidden="true">
+<defs>
+<linearGradient id="ivory" x2=".5" y2="1"><stop stop-color="#fffdf0"/><stop offset=".64" stop-color="#ffeabe"/><stop offset="1" stop-color="#ebc686"/></linearGradient>
+<linearGradient id="inkstone" x2=".5" y2="1"><stop stop-color="#485449"/><stop offset=".5" stop-color="#203832"/><stop offset="1" stop-color="#132a24"/></linearGradient>
+<linearGradient id="lattice"><stop stop-color="#f2d59c" stop-opacity="0"/><stop offset=".53" stop-color="#f2d59c" stop-opacity=".43"/><stop offset="1" stop-color="#f2d59c" stop-opacity=".15"/></linearGradient>
+</defs>
+<g transform="rotate(-16 80 65)" fill="none" stroke="url(#lattice)" stroke-width=".85">
+<path d="M3 0h180M3 29h180M3 58h180M3 87h180M3 116h180M3 145h180M19-30v200M48-30v200M77-30v200M106-30v200M135-30v200M164-30v200M48 0l58 58M48 58L106 0"/>
+<path d="M39 84h6v-6m6 0v6h6m-18 6h6v6m6 0v-6h6M126 55h6v-6m6 0v6h6m-18 6h6v6m6 0v-6h6" stroke-width="1.5"/>
+</g>
+<g font-family="Kaiti SC,STKaiti,KaiTi,serif" font-weight="bold" text-anchor="middle">
+<g transform="translate(104 48) rotate(12) scale(1 .93)">
+<ellipse cy="8" rx="29" ry="27" fill="#001a17" opacity=".32"/>
+<circle cy="4.5" r="27" fill="#0c1f1b"/>
+<circle r="27" fill="url(#inkstone)" stroke="#a7986d" stroke-width="1.1"/>
+<circle r="23" fill="none" stroke="#e6c989" stroke-width="1.1"/>
+<circle r="21.2" fill="none" stroke="#ccb585" stroke-width=".48"/>
+<text y="10" font-size="30" fill="#f2d69a">車</text></g>
+<g transform="translate(65 83) rotate(-11) scale(1 .94)">
+<ellipse cy="10" rx="35" ry="34" fill="#041610" opacity=".31"/>
+<circle cy="6" r="33" fill="#aa7135"/>
+<circle cy="3.2" r="33" fill="#d9a662"/>
+<circle r="33" fill="url(#ivory)" stroke="#ffe9be" stroke-width="1.2"/>
+<circle r="28.7" fill="none" stroke="#a7462b" stroke-width=".7"/>
+<circle r="26.5" fill="none" stroke="#aa3821" stroke-width="1.5"/>
+<text y="12.3" font-size="39" fill="#a93823">馬</text></g>
+</g>
+</svg>
+<div class="headline"><h3>对局跟练</h3><p>自动识别棋盘和行棋方</p></div>
+<button class="start" id="previewStart">开启悬浮窗</button>
 </div>
-<span class="homebtn">开启悬浮条</span>
+<div class="porcelain">
+<button class="setting row" id="trainingHome" role="switch" aria-checked="false" aria-label="预览先想后看开关">
+<svg class="i" aria-hidden="true"><use href="#eye"/></svg>
+<span class="name">先想后看<small>先看评分，再看走法</small></span></button>
+<button class="setting row" id="timeHome"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.8 2.3"/></svg><span class="name">每步用时</span><span class="row duration"><span id="timeValue">5 秒</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span></button>
 </div>
-<div class="training">
-<button class="row between" id="trainingHome" role="switch" aria-checked="false" aria-label="预览先想后看开关">先想后看</button>
-<small>先看评分，点「显示」再看走法</small>
-</div>
-<div class="row helper"><small>默认下方为我方。中局也会自动找盘，识别不清可用开局校准。</small><span class="homebtn">悬浮窗外观</span></div>
-<div class="row helper"><small>用网页调整首页和悬浮窗，也可导入配置码。</small><span class="homebtn on">界面设计</span></div>
 <div class="extra">
-<h3>离线分析</h3>
-<div class="halves">
-<div class="tile"><b>↗</b><strong style="font-size:inherit">导入截图</strong><small>识别已有局面</small></div>
-<div class="tile"><b>↗</b><strong style="font-size:inherit">摆棋推演</strong><small>试走、改棋、悔棋</small></div>
+<button class="tile row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.7" y="3.5" width="18.6" height="17" rx="3"/><circle cx="8" cy="9" r="1.7"/><path d="m3.5 18 5.1-5 3.2 3.2 4.5-5 4.8 5.3"/></svg>导入截图</button>
+<button class="tile row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="9" cy="15" r="2.8" fill="#fff"/></svg>摆棋推演</button>
 </div>
-<div class="row between" style="margin-top:18px"><h3>皮卡鱼　NNUE</h3><span class="homebtn">引擎说明</span></div>
-<div class="engine"><small>每步思考时间</small>
-<div class="halves"><span class="homebtn">1 秒</span><span class="homebtn on">5 秒</span><span class="homebtn">15 秒</span><span class="homebtn">60 秒</span></div>
-<small style="display:block;margin-top:14px">搜索线程</small><div class="halves"><span class="homebtn on">自动</span><span class="homebtn">2</span><span class="homebtn">4</span><span class="homebtn">8</span></div></div>
-</div>
-<div class="foot"><small>本机计算　·　不上传截图</small></div>
 </div>
 </div>
 </div>
@@ -318,7 +335,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-7px;
 <div id="paper"></div>
 <div id="appSize"></div>
 <div id="simple"></div>
-<p class="note">精简首页会隐藏离线分析和引擎设置。切回完整首页即可重新显示。</p>
+<p class="note">精简首页会隐藏「导入截图」和「摆棋推演」，仍可从应用设置中打开。</p>
 </div>
 <p class="note" id="hint">在手机弈见的「界面设计」中导入配置码，点「应用」保存。</p>
 <div class="row between save"><span class="row"><svg class="i" id="savedIcon"><use href="#saved"/></svg><span id="status">本地保存</span></span><button class="btn ghost" id="resetBtn"><svg class="i"><use href="#reset"/></svg>恢复本页默认</button></div>
@@ -599,11 +616,12 @@ function render(){
   $('previewHome').style.setProperty('--paper',papers[state.paper]);
   $('previewHome').style.setProperty('--homefont',[14,15,17][state.appSize]+'px');
   document.querySelector('.extra').hidden=state.simple;
-  $('toggleSimple').textContent=state.simple?'展开首页':'精简首页';
+  $('previewHome').style.setProperty('--glaze',['#226957','#3b537d','#88573f'][state.appTone]);
   drawMove();place();
 }
 function updateCaption(){
-  $('captionText').textContent=home?'在预览中上下滚动，可查看首页其余内容':
+  $('captionText').textContent=home?'可切换平台、先想后看和用时，预览操作不改变练习设置。':
+    level===1?'拖动小箭头移动悬浮窗，轻点展开。':
     paused?'已暂停，点「自动」继续预览。':
     training!==revealed?'当前只看评分，点「显示」查看走法。':
     '点击或上下拖动小箭头切换三级展开，拖动评分可移动悬浮窗';
@@ -684,10 +702,7 @@ function init(){
     $('applyBtn').style.cssText='min-width:76px;height:42px;font-size:15px';
     try{
       if(typeof source.thinkFirst==='function')training=source.thinkFirst();
-      if(typeof source.title==='function' && source.title()==='天天象棋'){
-        $('tiantian').classList.add('on');$('jj').classList.remove('on');
-        document.querySelector('.hero .game').textContent='天天象棋　/　人机练习';
-      }
+      if(typeof source.title==='function')selectGame(source.title()==='天天象棋');
     }catch(e){}
     $('applyBtn').hidden=false;$('copyBtn').classList.remove('main');
     $('hint').textContent='点「应用」保存当前棋盘的悬浮窗和首页外观。按钮字号会随系统设置略有变化。';
@@ -726,6 +741,19 @@ function toggleDemo(){
   drawMove();place();
   notify('仅切换预览，练习模式可在弈见首页设置。');
 }
+function selectGame(tt){
+  setPressed($('tiantian'),tt);setPressed($('jj'),!tt);
+}
+$('tiantian').onclick=()=>selectGame(true);
+$('jj').onclick=()=>selectGame(false);
+$('settingsHome').onclick=()=>notify('在弈见中点「设置」可调整练习和界面选项。');
+$('previewStart').onclick=()=>{panel(false);paused=false;setLevel(3);};
+$('timeHome').onclick=()=>{
+  const times=['1 秒','5 秒','15 秒','60 秒'], value=$('timeValue');
+  value.textContent=times[(times.indexOf(value.textContent)+1)%times.length];
+  notify('仅预览每步用时，实际用时可在应用首页设置。');
+};
+bySelector('#screen .tile').forEach(b=>b.onclick=()=>notify('请在弈见中使用「'+b.textContent.trim()+'」。'));
 $('thinkDemo').onclick=$('trainingHome').onclick=toggleDemo;
 $('fold').onclick=()=>setLevel(level+(rising?1:-1));
 $('run').onclick=()=>{paused=!paused;extra=false;move=0;drawMove();place();};
@@ -742,36 +770,46 @@ scenarios.forEach((button,index)=>{button.onclick=()=>{
   mate=Boolean(index);move=0;position=null;if(training)revealed=false;
   drawBoard();drawMove();place();
 };});
-let slide=null;
-$('fold').addEventListener('pointerdown',event=>{
-  if(!event.isPrimary || event.button!==0)return;
-  slide={id:event.pointerId,y:event.clientY};
-  $('fold').setPointerCapture(event.pointerId);
-});
-$('fold').addEventListener('pointerup',event=>{
-  if(!slide || event.pointerId!==slide.id)return;
-  const dy=slide.y-event.clientY;
-  slide=null;
-  if(Math.abs(dy)<12)return;
-  const skip=e=>{if(e.detail){e.stopImmediatePropagation();e.preventDefault();}};
-  $('fold').addEventListener('click',skip,{capture:true,once:true});
-  setTimeout(()=>$('fold').removeEventListener('click',skip,true),300);
-  setLevel(level+Math.sign(dy)*(Math.abs(dy)>72?2:1));
-});
-$('fold').addEventListener('pointercancel',()=>{slide=null;});
+let suppressClick=false;
+floating.addEventListener('click',event=>{
+  if(suppressClick && event.detail){
+    event.preventDefault();event.stopImmediatePropagation();suppressClick=false;
+  }
+},true);
 floating.addEventListener('pointerdown',event=>{
-  if(!event.isPrimary || event.button!==0 || event.target.closest('button'))return;
-  const rect=floating.getBoundingClientRect();
-  drag={id:event.pointerId,x:event.clientX-rect.left-rect.width*.5,y:event.clientY-rect.top-rect.height*.5};
-  floating.setPointerCapture(event.pointerId);floating.classList.add('grabbing');
+  if(!event.isPrimary || event.button!==0)return;
+  suppressClick=false;
+  const rect=floating.getBoundingClientRect(), button=event.target.closest('button');
+  drag={id:event.pointerId,handle:button===$('fold')&&level!==1,startX:event.clientX,startY:event.clientY,
+    x:event.clientX-rect.left-rect.width*.5,y:event.clientY-rect.top-rect.height*.5,old:position};
+  (button||floating).setPointerCapture(event.pointerId);
 });
-floating.addEventListener('pointermove',event=>{
+function movePreview(event){
   if(!drag || event.pointerId!==drag.id)return;
+  const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
+  if(!drag.active){
+    if(Math.hypot(dx,dy)<6)return;
+    drag.active=true;drag.slide=drag.handle&&Math.abs(dy)>=Math.abs(dx);
+    suppressClick=true;
+    if(!drag.slide)floating.classList.add('grabbing');
+  }
+  if(drag.slide)return;
   const rect=stage.getBoundingClientRect();
   position={x:(event.clientX-rect.left-drag.x)/rect.width,y:(event.clientY-rect.top-drag.y)/rect.height};
   place();
-});
-floating.addEventListener('lostpointercapture',()=>{drag=null;floating.classList.remove('grabbing');});
+}
+function endPreview(event){
+  if(!drag||event.pointerId!==drag.id)return;
+  const cancel=event.type!=='pointerup';
+  if(!cancel)movePreview(event);
+  const d=drag,dy=d.startY-event.clientY;
+  drag=null;floating.classList.remove('grabbing');
+  if(cancel){position=d.old;place();return;}
+  if(d.slide&&Math.abs(dy)>14)setLevel(level+Math.sign(dy)*(Math.abs(dy)>=84?2:1));
+  else if(d.active)position={x:floating.offsetLeft/stage.clientWidth,y:floating.offsetTop/stage.clientHeight};
+}
+floating.addEventListener('pointermove',movePreview);
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>floating.addEventListener(type,endPreview));
 window.addEventListener('resize',place);
 init();
 })();

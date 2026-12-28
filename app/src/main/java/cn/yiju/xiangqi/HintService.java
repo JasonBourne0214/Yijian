@@ -45,7 +45,12 @@ public final class HintService extends Service {
     private Pika.Report opponentBest;
     private Pika.Ticket review;
     private String verdict="";
-    private TextView fold,more;
+    private DockHandle fold;
+    private TextView more,relocate;
+    private volatile DockHandle.Mark handleMark;
+    private boolean contentHidden;
+    private int lossMoves;
+    private long lossSince=-1,lastPark=-10000;
     static final String LOOKS="cn.yiju.xiangqi.LOOKS";
     private LinearLayout menu,single;
     private Appearance look;
@@ -92,6 +97,21 @@ public final class HintService extends Service {
     private boolean red=true,busy,closed;
     private final MediaProjection.Callback callback=new MediaProjection.Callback(){
         @Override public void onStop(){stopSelf();}
+        @Override public void onCapturedContentVisibilityChanged(boolean visible){
+            boolean hidden=!visible;
+            if(closed||contentHidden==hidden)return;
+            contentHidden=hidden;
+            if(practice!=null){
+                if(contentHidden)unavailable("等棋盘返回",false);
+                practice.screenChanged();
+            }
+        }
+        @Override public void onCapturedContentResize(int cw,int ch){
+            if(closed||cw<=0||ch<=0)return;
+            // The capture is fitted into the existing reader. Discard samples
+            // from before the fit changed and localize again on the next image.
+            if(practice!=null)practice.screenChanged();
+        }
     };
     private final BroadcastReceiver lock=new BroadcastReceiver(){
         public void onReceive(Context c,Intent intent){stopSelf();}
@@ -177,9 +197,9 @@ public final class HintService extends Service {
         bar.setElevation(ui.d(5));
         level=Math.max(1,Math.min(3,setup.prefs.getInt("dockLevel",setup.prefs.getBoolean("compact",false)?2:3)));
         rising=level!=3;
-        fold=ui.txt("",16,DARK,true);fold.setGravity(Gravity.CENTER);
+        fold=new DockHandle(ui);
         fold.setOnClickListener(v->setLevel(level+(rising?1:-1)));
-        bar.addView(fold,M,ui.d(22));
+        bar.addView(fold,M,ui.d(25));
         bar.onSlide(delta->setLevel(level+delta));
         tools=ui.row();
         info=ui.txt("",14,INK,true);info.setMaxLines(2);info.setGravity(Gravity.CENTER);
@@ -199,12 +219,13 @@ public final class HintService extends Service {
         more=key("⋯",PALE,DARK,()->{
             if(busy)return;
             boolean manual=practice==null;
+            relocate.setVisibility(manual||looking?View.GONE:View.VISIBLE);
             reframe.setVisibility(manual&&setup.ready()?View.VISIBLE:View.GONE);
             check.setVisibility(manual&&last!=null?View.VISIBLE:View.GONE);
             single.setVisibility(manual&&setup.ready()?View.VISIBLE:View.GONE);
             adjust.setVisibility(manual?View.VISIBLE:View.GONE);
             boolean waiting=positionNow!=null&&practice!=null&&positionNow.red!=practice.player&&!looking&&!unknownTurn;
-            go.setVisibility(manual&&search==null||waiting?View.GONE:View.VISIBLE);
+            go.setVisibility((manual&&search==null)||waiting||(!manual&&!settled&&!unknownTurn&&!looking)?View.GONE:View.VISIBLE);
             menu.setVisibility(menu.getVisibility()==View.GONE?View.VISIBLE:View.GONE);
         });
         more.setContentDescription("更多操作和结束共享");tools.addView(more,ui.d(36),W);
@@ -222,9 +243,10 @@ public final class HintService extends Service {
         menu=ui.col();ui.pad(menu,1,3);
         LinearLayout actions=ui.row();
         go=key("重算",GOLD,DARK,()->{menu.setVisibility(View.GONE);primary();});
+        relocate=key("重找",PALE,DARK,this::rescan);
         looks=key("外观",PALE,DARK,this::openEditor);
         close=key("结束共享",0xffffe7df,RED,this::stopSelf);
-        ui.flex(actions,go);ui.gap(actions,4);ui.flex(actions,looks);ui.gap(actions,4);ui.flex(actions,close);
+        ui.flex(actions,go);ui.gap(actions,4);ui.flex(actions,relocate);ui.gap(actions,4);ui.flex(actions,looks);ui.gap(actions,4);ui.flex(actions,close);
         menu.addView(actions);
         single=ui.row();ui.flex(single,key("红方单次",0xffffdfd6,RED,()->once(true)));ui.gap(single,5);
         ui.flex(single,key("黑方单次",PALE,INK,()->once(false)));menu.addView(single);
@@ -253,8 +275,10 @@ public final class HintService extends Service {
         boolean cards=level==3&&displayed!=null&&!hide;
         choices.setVisibility(cards?View.VISIBLE:View.GONE);
         rest.setVisibility(level==3&&!cards?View.VISIBLE:View.GONE);
-        rest.setText(practice==null&&displayed==null&&!busy?"已暂停支招":hide?"先想后看 · 走法已隐藏":
-                unknownTurn?"等待上一手标记或下一步走子":practice!=null&&(!settled||positionNow==null)?"等待清晰棋盘":"正在分析局面");
+        rest.setText(practice==null&&displayed==null&&!busy?"已暂停支招":
+                unknownTurn?"等待下一步，或确认轮到自己":looking&&lossSince>=0&&SystemClock.elapsedRealtime()-lossSince>4500?
+                "仍未识别？可在设置里导入开局图":practice!=null&&(!settled||positionNow==null)?"等待清晰棋盘":
+                hide?"先想后看 · 走法已隐藏":"正在分析局面");
     }
     private void modeChanged(){
         hideMoves=revealed=false;refreshDock();pinnedFrom=-1;selectedMove=0;
@@ -269,7 +293,7 @@ public final class HintService extends Service {
         if(closed||editor!=null||sheet!=null)return;
         if(practice!=null){
             if(unknownTurn){practice.myTurn();return;}
-            if(looking){practice.relocate();return;}
+            if(looking){rescan();return;}
             if(!settled||positionNow==null||positionNow.red!=practice.player)return;
             if(search==null&&readyHint!=null&&readyHint.move==null){calculatePractice();return;}
         }
@@ -292,13 +316,15 @@ public final class HintService extends Service {
     }
     private void applySize(){
         boolean auto=practice!=null;
-        fold.setText(rising?"︿":"﹀");
-        fold.setContentDescription(level==1?"展开工具栏":level==3?"收起候选":rising?"展开候选":"收至小箭头");
-        fold.getLayoutParams().height=ui.d(level==1?32:22);
+        fold.direction(rising,look.tone());
+        fold.setContentDescription(level==1?"轻点展开，拖动移位":level==3?"收起候选":rising?"展开候选":"收至小箭头");
+        bar.setPadding(ui.d(6),0,ui.d(6),level==1?0:ui.d(5));
+        fold.getLayoutParams().height=ui.d(level==1?44:25);
+        fold.requestLayout();
         tools.setVisibility(level==1?View.GONE:View.VISIBLE);
         follow.setText(auto?"暂停":"自动");
         follow.setBackground(ui.box(auto?look.tone():GREEN,11));
-        int target=Math.min(width-ui.d(8),ui.d(level==1?72:look.width()));
+        int target=Math.min(width-ui.d(8),ui.d(level==1?76:look.width()));
         if(displayed!=null)renderChoices();
         refreshDock();
         try{bar.resize(target);}
@@ -308,8 +334,8 @@ public final class HintService extends Service {
         look.style(ui,bar,info);
         bar.setPadding(ui.d(6),0,ui.d(6),ui.d(5));
         bar.setBackground(ui.box((look.background()&0xff000000)|0x00fffefa,16));
-        info.setBackground(ui.box(WHITE,10));info.setTextColor(INK);fold.setTextColor(look.tone());
-        for(TextView key:new TextView[]{go,follow,eye,looks,close})look.button(ui,key,false);
+        info.setBackground(ui.box(WHITE,10));info.setTextColor(INK);
+        for(TextView key:new TextView[]{go,follow,eye,relocate,looks,close})look.button(ui,key,false);
         for(TextView key:moveKeys){
             look.button(ui,key,false);key.setMaxLines(2);key.setLines(2);
             key.setHeight(ui.d(46));key.setMinimumHeight(ui.d(46));
@@ -358,31 +384,90 @@ public final class HintService extends Service {
             practice.screenChanged();
         }else if(displayed!=null&&!concealed())handler.postDelayed(erase,8500);
     }
+    private boolean awayFromBoard(){return wrongSize||contentHidden||MainActivity.visible;}
+    private void rescan(){
+        menu.setVisibility(View.GONE);
+        if(practice==null||awayFromBoard())return;
+        ++serial;if(search!=null){search.cancel();search=null;}
+        clearReview();forecast.clear();readyHint=null;positionNow=last=null;
+        settled=shown=unknownTurn=looking=revealed=false;clearArrow();
+        if(bar.overlapsBoard())bar.seekingBoard();
+        lossMoves=0;lossSince=-1;handleMark=null;
+        practice.relocate();
+    }
+    private void placeDock(Vision.Grid grid){
+        if(grid==null||closed||practice==null)return;
+        lossSince=-1;lossMoves=0;
+        float margin=(grid.y1-grid.y0)/18f,scale=height/(float)h;
+        bar.avoid(Math.max(0,Math.round((grid.y0-margin)*scale)),
+                  Math.min(height,Math.round((grid.y1+margin)*scale)));
+    }
+    private void parkDock(){
+        handleMark=null;
+        lastPark=SystemClock.elapsedRealtime();
+        bar.seekingBoard();
+        holdUntil=lastPark+90;
+    }
+    private void lostBoard(String why){
+        if(awayFromBoard()){
+            lossSince=-1;lossMoves=0;
+            unavailable(wrongSize?"等竖屏恢复":contentHidden?"等棋盘返回":why,false);
+            return;
+        }
+        long now=SystemClock.elapsedRealtime();
+        if(lossSince<0)lossSince=now;
+        // If no grid exists yet the handle cannot tell us which squares
+        // it covers. Try each edge once, never oscillate on a loading screen.
+        if(!"等画面".equals(why)&&bar.overlapsBoard()&&lossMoves<2&&
+                now-lossSince>900+lossMoves*1800&&now-lastPark>1300){
+            lossMoves++;parkDock();
+        }
+        unavailable(why,false);
+    }
     private void unavailable(String why,boolean uncertain){
         if(practice==null)return;
-        settled=shown=revealed=false;unknownTurn=uncertain;looking=!uncertain&&!wrongSize&&!MainActivity.visible;
+        settled=shown=revealed=false;unknownTurn=uncertain;looking=!uncertain&&!awayFromBoard();
         if(search!=null){++serial;search.cancel();search=null;positionNow=null;readyHint=null;clearReview();}
         forecast.stop();clearArrow();pinnedFrom=-1;
-        info.setTextColor(INK);info.setText(uncertain?"待判轮次 · 点此轮我":looking?"点此重找棋盘":why);
+        info.setTextColor(INK);info.setText(uncertain?"待判轮次 · 点此轮我":looking?why+" · 重找":why);
         go.setText(uncertain?"轮我":looking?"重找":"等待");
     }
     private void startPractice(){
         if(closed||busy||practice!=null||editor!=null)return;
+        lossSince=-1;lossMoves=0;handleMark=null;
         menu.setVisibility(View.GONE);clearArrow();
         if(!Settings.canDrawOverlays(this)){end("请重新授权悬浮窗");return;}
         try{
             practice=new PracticeSession(display,w,h,setup,new PracticeSession.Listener(){
                 public boolean dragging(){return editor!=null||bar.isDragging()||SystemClock.elapsedRealtime()<holdUntil;}
-                public boolean away(){return wrongSize||MainActivity.visible;}
+                public boolean away(){return awayFromBoard();}
+                public boolean singleApp(){return Build.VERSION.SDK_INT>=34;}
+                public void located(Vision.Grid grid){placeDock(grid);}
+                public boolean obstructed(ByteBuffer rgba,int stride){
+                    DockHandle.Mark mark=handleMark;
+                    return mark!=null&&mark.present(rgba,stride);
+                }
+                public void uncover(){
+                    if(practice==null)return;
+                    parkDock();unavailable("避开棋盘",false);
+                }
                 public boolean hasArrow(){return arrow!=null&&arrow.getVisibility()==View.VISIBLE;}
-                public void refresh(){if(practice!=null)follow.invalidate();}
+                public void refresh(){if(practice!=null)fold.invalidate();}
+                public void beforeSample(){
+                    if(practice==null)return;
+                    // An app-only share normally has no handle in the image.
+                    // Do not move a manually positioned panel unless the image
+                    // really contains it, or repeated reads cannot see a board.
+                    handleMark=bar.hasGrid()&&bar.overlapsBoard()&&menu.getVisibility()!=View.VISIBLE
+                            ?fold.mark(w,h,width,height):null;
+                }
                 public void moving(){
                     if(practice==null)return;
                     if(!settled&&!looking&&!unknownTurn&&displayed==null&&"核对中".contentEquals(info.getText()))return;
                     settled=shown=looking=unknownTurn=false;clearArrow();
                     info.setText("核对中");info.setTextColor(INK);go.setText("识别");
                 }
-                public void lost(String why){unavailable(wrongSize?"等竖屏恢复":why,false);}
+                public void lost(String why){lostBoard(why);}
                 public void uncertain(boolean bottom){unavailable((bottom?"我执红":"我执黑")+"\n待判轮次",true);}
                 public void steady(Match position){practiceFrame(position);}
                 public void pause(String why){stopPractice(why);}
@@ -394,7 +479,7 @@ public final class HintService extends Service {
     }
     private void stopPractice(String why){
         if(practice==null)return;
-        ++serial;menu.setVisibility(View.GONE);clearReview();
+        ++serial;handleMark=null;menu.setVisibility(View.GONE);clearReview();
         forecast.clear();fromCache=false;revealed=unknownTurn=looking=false;
         PracticeSession old=practice;practice=null;old.close();
         if(search!=null){search.cancel();search=null;}
@@ -462,11 +547,7 @@ public final class HintService extends Service {
     // line before the observer confirms the exact board and side to move.
     private void practiceFrame(Match position){
         if(practice==null||closed||editor!=null)return;
-        if(position.grid!=null){
-            float margin=(position.grid.y1-position.grid.y0)/18f,scale=height/(float)h;
-            bar.avoid(Math.max(0,Math.round((position.grid.y0-margin)*scale)),
-                      Math.min(height,Math.round((position.grid.y1+margin)*scale)));
-        }
+        placeDock(position.grid);
         // A verified skin or screen change can move the grid without changing
         // the game. Re-anchor a current hint instead of starting a new search.
         if(positionNow!=null&&position!=positionNow&&position.bottom==positionNow.bottom&&

@@ -27,7 +27,7 @@ public final class MainActivity extends Activity {
     private final Runnable refreshState=new Runnable(){
         public void run(){
             if(home){
-                if(calibrated!=settings.ready())showHome();else sync();
+                if(calibrated!=settings.ready()){if(preferences)settingsPage();else showHome();}else sync();
             }
             MAIN.postDelayed(this,1200);
         }
@@ -38,7 +38,7 @@ public final class MainActivity extends Activity {
     private int homeTone;
     private void selectGame(boolean jj){
         if(jj==settings.jj)return;
-        if(requesting||HintService.running){toast("请先关闭悬浮条，再切换棋盘");return;}
+        if(requesting||HintService.running){toast("请先关闭悬浮窗，再切换棋盘");return;}
         Match.Setup.select(this,jj);settings=new Match.Setup(this);showHome();
     }
     private Intent targetIntent(){
@@ -71,73 +71,135 @@ public final class MainActivity extends Activity {
     private void show(View view,boolean atHome){
         home=atHome;page.removeAllViews();page.addView(view,M,M);
     }
+    private boolean preferences;
+    private TextView timeValue,caption;
+    private final int[] times={1000,5000,15000,60000};
+    private final String[] timeLabels={"1 秒","5 秒","15 秒","60 秒"};
     private void showHome(){
+        preferences=false;updateButton=null;
         ++loadNumber;calibrated=settings.ready();
         Appearance profile=new Appearance(settings);
         ui.sizeDelta=profile.appDelta();homeTone=profile.homeColor();
         page.setBackgroundColor(profile.paper());
-        LinearLayout root=ui.col();ui.pad(root,19,16);
+        LinearLayout root=ui.col();ui.pad(root,20,16);
         LinearLayout head=ui.row();
-        ImageView iv=new ImageView(this);iv.setImageResource(R.drawable.logo);head.addView(iv,ui.d(37),ui.d(37));
-        ui.gap(head,9);ui.flex(head,ui.txt("弈见",25,INK,true));
-        boolean simple=settings.prefs.getBoolean("homeSimple",false);
-        TextView layout=ui.button(simple?"展开首页":"精简首页",0,GREEN,()->{
-            settings.prefs.edit().putBoolean("homeSimple",!simple).apply();showHome();
-        });
-        layout.setMinimumHeight(ui.d(42));head.addView(layout);ui.gap(head,4);
-        TextView help=ui.button("使用指南",SAND,GREEN,this::guide);
-        help.setMinimumHeight(ui.d(42));head.addView(help);
-        root.addView(head);ui.gap(root,16);
-        LinearLayout targets=ui.row();
-        TextView[] games={ui.button("天天象棋",SAND,INK,()->selectGame(false)),
-                ui.button("JJ象棋",SAND,INK,()->selectGame(true))};
-        recolor(games,settings.jj?1:0);
-        for(int i=0;i<games.length;i++){
-            if(i==1)ui.gap(targets,8);
-            games[i].setMinimumHeight(ui.d(42));
-            games[i].setSelected(i==(settings.jj?1:0));
-            ui.flex(targets,games[i]);
+        ImageView iv=new ImageView(this);iv.setImageResource(R.drawable.logo);
+        head.addView(iv,ui.d(34),ui.d(34));ui.gap(head,9);
+        ui.flex(head,ui.txt("弈见",24,INK,true));
+        LinearLayout gear=ui.row();ui.hit(gear,0,16,this::settingsPage);
+        gear.setMinimumHeight(ui.d(46));ui.pad(gear,5,3);
+        gear.addView(new HomeArt(this,HomeArt.GEAR,INK),ui.d(20),ui.d(20));
+        ui.gap(gear,6);gear.addView(ui.txt("设置",15,INK,true));head.addView(gear);
+        root.addView(head);ui.gap(root,19);
+        LinearLayout targets=ui.row();targets.setBackground(ui.box(0x12152e27,16));ui.pad(targets,4,4);
+        for(int i=0;i<2;i++){
+            final boolean jj=i==1;
+            boolean on=jj==settings.jj;
+            TextView label=ui.button(jj?"JJ象棋":"天天象棋",on?WHITE:0,on?homeTone:MUTED,()->selectGame(jj));
+            label.setSelected(on);label.setMinimumHeight(ui.d(42));ui.pad(label,2,5);
+            ui.flex(targets,label);
         }
-        root.addView(targets);ui.gap(root,10);
-        hero=ui.col();hero.setBackground(ui.box(homeTone,24));ui.pad(hero,19,18);
+        root.addView(targets);ui.gap(root,14);
+        hero=ui.col();ui.pad(hero,18,16);
+        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+            new int[]{Color.rgb(Color.red(homeTone)+13,Color.green(homeTone)+27,Color.blue(homeTone)+23),homeTone});
+        bg.setCornerRadius(ui.d(24));hero.setBackground(bg);
         LinearLayout lead=ui.row(),copy=ui.col();
-        copy.addView(ui.txt(settings.title+"  /  人机练习",12,0xffb9d9c9,false));
-        ui.gap(copy,7);copy.addView(ui.txt("智能跟练",26,WHITE,true));
-        ui.gap(copy,6);copy.addView(ui.txt("自动认边、找棋盘和判断轮次",14,0xffe9f1e8,false));
-        ui.flex(lead,copy);lead.addView(new Emblem(this),ui.d(88),ui.d(88));hero.addView(lead);
-        ui.gap(hero,17);
-        launch=ui.button("开启悬浮条",GOLD,DARK,this::startOrStop);hero.addView(launch,M,ui.d(50));
-        root.addView(hero);ui.gap(root,11);
-        LinearLayout training=ui.row();ui.pad(training,5,1);
-        LinearLayout how=ui.col();how.addView(ui.txt("先想后看",17,INK,true));
-        ui.gap(how,3);how.addView(ui.small("先看评分，点「显示」再看走法"));
-        ui.flex(training,how);
+        TextView title=ui.txt("对局跟练",25,WHITE,true);
+        title.setMaxLines(1);title.setAutoSizeTextTypeUniformWithConfiguration(16,25+ui.sizeDelta,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        title.setTypeface(Typeface.create("serif",Typeface.BOLD));copy.addView(title);
+        ui.gap(copy,8);caption=ui.txt("",13,0xfff4efdd,false);copy.addView(caption);
+        ui.flex(lead,copy);
+        int contentWidth=getResources().getDisplayMetrics().widthPixels-ui.d(76);
+        int artWidth=Math.max(ui.d(70),Math.min(ui.d(134),contentWidth*42/100));
+        lead.addView(new HomeArt(this,HomeArt.SCENE,GOLD),artWidth,ui.d(100));hero.addView(lead);
+        ui.gap(hero,13);
+        launch=ui.button("开启悬浮窗",0xfff9e7c4,homeTone,this::startOrStop);
+        launch.setAutoSizeTextTypeUniformWithConfiguration(14,18+ui.sizeDelta,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        hero.addView(launch,M,ui.d(54));root.addView(hero);ui.gap(root,14);
+        LinearLayout training=ui.col();training.setBackground(ui.box(WHITE,20));
+        LinearLayout first=ui.row();ui.pad(first,17,12);
+        first.addView(new HomeArt(this,HomeArt.EYE,homeTone),ui.d(23),ui.d(23));ui.gap(first,13);
+        LinearLayout how=ui.col();how.addView(ui.txt("先想后看",16,INK,true));
+        ui.gap(how,4);how.addView(ui.small("先看评分，再看走法"));ui.flex(first,how);
         mode=new Switch(this);mode.setContentDescription("先想后看");
         mode.setMinHeight(ui.d(48));mode.setChecked(settings.thinkFirst());
         mode.setOnCheckedChangeListener((v,b)->{
             if(b!=settings.thinkFirst())settings.prefs.edit().putBoolean("thinkFirst",b).apply();
         });
-        training.addView(mode);training.setOnClickListener(v->mode.toggle());
-        root.addView(training);ui.gap(root,9);
-        LinearLayout hint=ui.row();ui.pad(hint,3,0);
-        ui.flex(hint,ui.small(settings.ready()?"默认下方为我方。换皮肤后也会尝试识别中局，识别不清可用开局校准。":"默认下方为我方。中局也会自动找盘，识别不清可用开局校准。"));
-        ui.gap(hint,8);TextView look=ui.button("悬浮窗外观",PALE,GREEN,this::appearance);
-        look.setMinimumHeight(ui.d(44));hint.addView(look);
-        root.addView(hint);
-        ui.gap(root,9);
-        LinearLayout design=ui.row();
-        ui.flex(design,ui.small("用网页调整首页和悬浮窗，也可导入配置码。"));
-        ui.gap(design,8);
-        design.addView(ui.button("界面设计",homeTone,WHITE,this::design));
-        root.addView(design);
-        addUpdates(root);
-        if(!simple)addTools(root);
-        ui.gap(root,15);TextView foot=ui.small("本机计算  ·  不上传截图"+(installed==null?"":"  ·  v"+installed));
-        foot.setGravity(Gravity.CENTER);root.addView(foot);ui.gap(root,8);
-        ScrollView scroll=ui.scroll(root);scroll.setBackgroundColor(profile.paper());show(scroll,true);sync();
+        first.addView(mode);first.setOnClickListener(v->mode.toggle());
+        training.addView(first);divider(training,53);
+        LinearLayout duration=ui.row();ui.hit(duration,0,18,this::chooseTime);ui.pad(duration,17,10);
+        duration.setMinimumHeight(ui.d(61));
+        duration.addView(new HomeArt(this,HomeArt.CLOCK,homeTone),ui.d(23),ui.d(23));
+        ui.gap(duration,13);ui.flex(duration,ui.txt("每步用时",16,INK,true));
+        timeValue=ui.txt(settings.time()/1000+" 秒",15,homeTone,true);duration.addView(timeValue);
+        ui.gap(duration,4);chevron(duration);training.addView(duration);root.addView(training);
+        if(!settings.prefs.getBoolean("homeSimple",false))addShortcuts(root);
+        showScroll(root,profile.paper());sync();
+    }
+    private void showScroll(LinearLayout root,int paper){
+        ui.gap(root,15);
+        ScrollView scroll=ui.scroll(root);scroll.setBackgroundColor(paper);show(scroll,true);
+    }
+    private void chooseTime(){
+        int at=1;for(int i=0;i<times.length;i++)if(settings.time()==times[i])at=i;
+        new AlertDialog.Builder(this).setTitle("每步用时").setSingleChoiceItems(timeLabels,at,(d,i)->{
+            settings.prefs.edit().putInt("pikaTime",times[i]).apply();
+            timeValue.setText(timeLabels[i]);d.dismiss();
+        }).setNegativeButton("取消",null).show();
+    }
+    private void chevron(LinearLayout row){
+        row.addView(new HomeArt(this,HomeArt.NEXT,0xff82918a),ui.d(18),ui.d(18));
+    }
+    private void divider(LinearLayout parent,int start){
+        View rule=new View(this);rule.setBackgroundColor(0xffeceeea);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(M,Math.max(1,ui.d(.6f)));
+        lp.leftMargin=ui.d(start);lp.rightMargin=ui.d(16);parent.addView(rule,lp);
+    }
+    private void addShortcuts(LinearLayout root){
+        ui.gap(root,14);LinearLayout links=ui.row();
+        ui.flex(links,tile("导入截图",HomeArt.PHOTO,()->pick(PHOTO)));ui.gap(links,12);
+        ui.flex(links,tile("摆棋推演",HomeArt.BOARD,()->study(new Match(),false)));root.addView(links);
+    }
+    private void nav(LinearLayout list,String label,Runnable action){
+        if(list.getChildCount()>0)divider(list,16);
+        LinearLayout row=ui.row();ui.hit(row,0,14,action);ui.pad(row,16,6);
+        row.setMinimumHeight(ui.d(53));ui.flex(row,ui.txt(label,15,INK,false));chevron(row);list.addView(row);
+    }
+    private void settingsPage(){
+        preferences=true;mode=null;hero=null;launch=null;calibrated=settings.ready();
+        LinearLayout root=ui.col();ui.pad(root,18,10);
+        LinearLayout head=ui.row();ui.hit(head,0,12,this::showHome);head.setMinimumHeight(ui.d(52));
+        head.addView(new HomeArt(this,HomeArt.BACK,INK),ui.d(24),ui.d(24));ui.gap(head,8);
+        ui.flex(head,ui.txt("设置",21,INK,true));head.addView(ui.small(settings.title));root.addView(head);
+        ui.gap(root,12);
+        LinearLayout list=ui.col();list.setBackground(ui.box(WHITE,18));
+        nav(list,"悬浮窗外观",this::appearance);
+        nav(list,"界面设计与配置码",this::design);
+        nav(list,"棋盘识别与校准",this::boardSettings);
+        nav(list,"引擎设置",this::engineSettings);
+        nav(list,"使用指南",this::guide);
+        root.addView(list);
+        if(settings.prefs.getBoolean("homeSimple",false))addShortcuts(root);
+        ui.gap(root,18);root.addView(ui.txt("版本更新"+(installed==null?"":"   v"+installed),15,INK,true));
+        ui.gap(root,8);LinearLayout status=ui.card();addUpdates(status);root.addView(status);
+        showScroll(root,new Appearance(settings).paper());offerUpdate();
+    }
+    private void boardSettings(){
+        LinearLayout box=ui.col();ui.pad(box,20,8);
+        box.addView(ui.small("识别不到时，先在悬浮窗点「重找」。仍然不清楚，可导入同一皮肤的完整开局图。"));
+        ui.gap(box,10);
+        Switch sw=new Switch(this);sw.setText("开启后切到"+settings.title);sw.setTextColor(INK);
+        sw.setChecked(settings.launch());sw.setMinHeight(ui.d(50));
+        sw.setOnCheckedChangeListener((v,b)->settings.prefs.edit().putBoolean("launch",b).apply());box.addView(sw);
+        AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle("棋盘识别与校准").setView(ui.scroll(box))
+            .setNegativeButton("返回",null).setPositiveButton("导入开局图",(d,i)->pick(ALIGN));
+        if(settings.ready())b.setNeutralButton("清除模板",(d,i)->forget());
+        b.show();
     }
     private void addUpdates(LinearLayout root){
-        ui.gap(root,12);
         LinearLayout row=ui.row();
         Switch automatic=new Switch(this);
         automatic.setText("每天自动检查更新");automatic.setTextSize(14);automatic.setTextColor(INK);
@@ -150,19 +212,19 @@ public final class MainActivity extends Activity {
         ui.flex(row,automatic);ui.gap(row,12);
         updateButton=ui.button(checking&&manualCheck?"检查中…":"检查更新",PALE,GREEN,()->checkUpdates(true));
         row.addView(updateButton);root.addView(row);
-        root.addView(ui.small("仅在弈见打开时向 GitHub 查询版本，下载前会先询问。"));
+        ui.gap(root,6);root.addView(ui.small("打开弈见时检查，下载前会先询问。"));
     }
     private void checkUpdates(boolean manual){
         if(!home||!visible||isFinishing()||isDestroyed())return;
         if(installed==null){if(manual)toast("无法读取当前版本，请稍后再试");return;}
         if(checking){
-            if(manual){manualCheck=true;updateButton.setText("检查中…");}
+            if(manual){manualCheck=true;if(updateButton!=null)updateButton.setText("检查中…");}
             return;
         }
         long now=System.currentTimeMillis();
         if(!manual&&!UpdateCheck.due(updates.getBoolean("automatic",false),updates.getLong("last",0),now))return;
         checking=true;manualCheck=manual;
-        if(manual)updateButton.setText("检查中…");
+        if(manual&&updateButton!=null)updateButton.setText("检查中…");
         updates.edit().putLong("last",now).apply();
         // Keep a slow or offline connection off the local image/analysis queue.
         new Thread(()->{
@@ -178,7 +240,7 @@ public final class MainActivity extends Activity {
     }
     private void finishCheck(UpdateCheck latest,String message){
         if(isFinishing()||isDestroyed())return;
-        checking=false;updateButton.setText("检查更新");
+        checking=false;if(updateButton!=null)updateButton.setText("检查更新");
         if(!manualCheck&&!updates.getBoolean("automatic",false))return;
         pendingUpdate=latest;
         if(latest!=null)offerUpdate();
@@ -198,20 +260,8 @@ public final class MainActivity extends Activity {
                 }catch(ActivityNotFoundException|SecurityException e){toast("无法打开下载链接，请检查系统浏览器");}
             }).show();
     }
-    private void addTools(LinearLayout root){
-        ui.gap(root,20);
-        root.addView(ui.txt("离线分析",18,INK,true));ui.gap(root,10);
-        LinearLayout links=ui.row();ui.flex(links,tile("导入截图","识别已有局面",()->pick(PHOTO)));
-        ui.gap(links,10);ui.flex(links,tile("摆棋推演","试走、改棋、悔棋",()->study(new Match(),false)));
-        root.addView(links);
-        ui.gap(root,18);
-        LinearLayout engine=ui.row();
-        ui.flex(engine,ui.txt("皮卡鱼  NNUE",18,INK,true));
-        engine.addView(ui.button("引擎说明",SAND,GREEN,this::engineInfo));root.addView(engine);ui.gap(root,8);
-        LinearLayout box=ui.card();
-        box.addView(ui.small("每步思考时间"));ui.gap(box,7);
-        box.addView(options("pikaTime",5000,new int[]{1000,5000,15000,60000},new String[]{"1 秒","5 秒","15 秒","60 秒"},null));
-        ui.gap(box,14);
+    private void engineSettings(){
+        LinearLayout box=ui.col();ui.pad(box,19,12);
         TextView stats=ui.small("");
         Runnable refresh=()->{
             Brain.Tuning t=new Brain.Tuning(this);
@@ -226,15 +276,8 @@ public final class MainActivity extends Activity {
         predict.setOnCheckedChangeListener((v,b)->settings.prefs.edit().putBoolean("forecast",b).apply());
         box.addView(predict);
         box.addView(ui.small("利用等候时间预先计算。命中后可立即查看，先想后看模式仍需点「显示」。关闭可降低耗电。"));
-        ui.gap(box,14);
-        LinearLayout row=ui.row();ui.flex(row,ui.txt("棋盘校准",15,INK,true));
-        row.addView(ui.button(settings.ready()?"重新校准":"用开局截图校准",PALE,GREEN,()->pick(ALIGN)));
-        if(settings.ready()){ui.gap(row,6);row.addView(ui.button("清除",SAND,MUTED,this::forget));}
-        box.addView(row);
-        ui.gap(box,6);
-        Switch sw=new Switch(this);sw.setText("开启后切到"+settings.title);sw.setTextSize(14);sw.setTextColor(INK);sw.setChecked(settings.launch());
-        sw.setMinHeight(ui.d(40));sw.setOnCheckedChangeListener((v,b)->settings.prefs.edit().putBoolean("launch",b).apply());
-        box.addView(sw);root.addView(box);
+        new AlertDialog.Builder(this).setTitle("引擎设置").setView(ui.scroll(box))
+            .setPositiveButton("完成",null).setNeutralButton("引擎说明",(d,i)->engineInfo()).show();
     }
     private View options(String key,int def,int[] values,String[] labels,Runnable refresh){
         LinearLayout row=ui.row();
@@ -260,10 +303,12 @@ public final class MainActivity extends Activity {
     private void recolor(TextView[] t,int index){
         for(int j=0;j<t.length;j++){t[j].setTextColor(j==index?WHITE:INK);t[j].setBackground(ui.box(j==index?homeTone:SAND,10));}
     }
-    private View tile(String title,String desc,Runnable run){
-        LinearLayout l=ui.col();ui.pad(l,14,14);ui.hit(l,WHITE,17,run);
-        LinearLayout r=ui.row();ui.flex(r,ui.txt(title,16,INK,true));r.addView(ui.txt("↗",17,GREEN,true));
-        l.addView(r);ui.gap(l,5);l.addView(ui.small(desc));return l;
+    private View tile(String title,int icon,Runnable run){
+        LinearLayout row=ui.row();row.setGravity(Gravity.CENTER);ui.pad(row,6,12);ui.hit(row,WHITE,18,run);
+        row.setMinimumHeight(ui.d(70));row.addView(new HomeArt(this,icon,homeTone),ui.d(25),ui.d(25));
+        ui.gap(row,8);TextView label=ui.txt(title,15,INK,true);label.setMaxLines(1);
+        label.setAutoSizeTextTypeUniformWithConfiguration(12,15+ui.sizeDelta,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        row.addView(label);return row;
     }
     private void design(){
         try{show(new DesignPage(this,settings,this::showHome),false);}
@@ -272,18 +317,18 @@ public final class MainActivity extends Activity {
     private void appearance(){
         if(HintService.running){
             try{startService(new Intent(this,HintService.class).setAction(HintService.LOOKS));}
-            catch(RuntimeException e){toast("请在悬浮条上点「外观」");}
-        }else show(new Appearance(settings).preview(ui,this::showHome),false);
+            catch(RuntimeException e){toast("请在悬浮窗上点「外观」");}
+        }else show(new Appearance(settings).preview(ui,this::settingsPage),false);
     }
     private void guide(){
         new AlertDialog.Builder(this).setTitle("在"+settings.title+"里看提示")
-          .setMessage("1   选择平台，开启悬浮条，按提示授权。进入允许提示的人机练习，保持棋盘完整可见。下方自动视为我方，换皮肤或中途进入也会尝试识别。\n\n2   开局红先。中途进入时，应用会比对上一步痕迹和合法走法。若提示「待判轮次」，可等下一步，或在确定轮到自己时点「轮我」。\n\n3   开启「先想后看」，只显示评估。点「显示」看本回合候选和箭头。走子后自动隐藏。也可在悬浮窗的「外观」中切换。\n\n4   小箭头可点按或上下拖动，切换三级显示，不影响分析。点「隐藏」可只看评分。切屏或动画结束后会自动找盘。仍识别不清时，可显示同一皮肤的标准开局，或在展开的首页用完整开局截图校准。\n\n5   点「暂停」停止采样，点「自动」恢复。点「⋯」可结束共享。请在进入真人对局前结束共享。")
+          .setMessage("1   选择平台，开启悬浮窗，按提示授权。进入允许提示的人机练习，保持棋盘完整可见。下方自动视为我方，换皮肤或中途进入也会尝试识别。\n\n2   开局红先。中途进入时，应用会比对上一步痕迹和合法走法。若提示「待判轮次」，可等下一步，或在确定轮到自己时点「轮我」。\n\n3   开启「先想后看」，只显示评估。点「显示」看本回合候选和箭头。走子后自动隐藏。也可在悬浮窗的「外观」中切换。\n\n4   点小箭头可切换三级显示，展开后也可上下拖动箭头。最小化后，按住箭头可自由移动。点「隐藏」可只看评分。切屏或动画结束后会自动找盘。仍识别不清时，可显示同一皮肤的标准开局，或从设置导入开局图校准。\n\n5   点「暂停」停止采样，点「自动」恢复。点「⋯」可结束共享。请在进入真人对局前结束共享。")
           .setPositiveButton("知道了",null).show();
     }
     private void forget(){
         new AlertDialog.Builder(this).setTitle("清除"+settings.title+"的校准数据？")
             .setMessage("将清除该平台记住的所有皮肤。下次会重新自动识别，识别不清可用标准开局校准。")
-            .setNegativeButton("取消",null).setPositiveButton("清除",(d,i)->{settings.forget();showHome();}).show();
+            .setNegativeButton("取消",null).setPositiveButton("清除",(d,i)->{settings.forget();settingsPage();}).show();
     }
     private void sync(){
         if(home&&mode!=null&&mode.isChecked()!=settings.thinkFirst())mode.setChecked(settings.thinkFirst());
@@ -291,7 +336,11 @@ public final class MainActivity extends Activity {
             int tone=new Appearance(settings).homeColor();
             if(tone!=homeTone){showHome();return;}
         }
-        String label=HintService.running?"关闭悬浮条并停止共享":"开启悬浮条";
+        String label=HintService.running?"结束共享":"开启悬浮窗";
+        if(home&&launch!=null){
+            String sub=HintService.running?"已开启屏幕共享":"自动识别棋盘和行棋方";
+            if(!sub.contentEquals(caption.getText()))caption.setText(sub);
+        }
         if(home && launch!=null && !label.contentEquals(launch.getText()))launch.setText(label);
         offerUpdate();
     }
@@ -300,8 +349,11 @@ public final class MainActivity extends Activity {
     private void startOrStop(){
         if(HintService.running){stopService(new Intent(this,HintService.class));MAIN.postDelayed(this::sync,300);return;}
         if(requesting)return;
-        new AlertDialog.Builder(this).setTitle("开启悬浮条")
-            .setMessage("悬浮条需要显示在其他应用上方。为让提示对准棋盘，请在系统窗口中选择共享整个屏幕。\n\n同意后自动开始找盘，下方为我方。切屏时会继续在本机采样，返回棋盘自动恢复。不会保存整张截图。点「暂停」停止采样，点「⋯」再点「结束共享」。\n\n只在允许提示的人机练习或复盘中使用。离开前请结束共享。")
+        String share=Build.VERSION.SDK_INT>=34
+            ?"系统如提供「单个应用」，建议选它，再选择"+settings.title+"。这样悬浮窗放在棋盘上也不会遮住识别画面。"
+            :"请按系统提示允许屏幕共享。悬浮窗遮住棋盘时，会尝试自动移到边缘。";
+        new AlertDialog.Builder(this).setTitle("开启悬浮窗")
+            .setMessage(share+"\n\n选择整个屏幕时，切屏后仍会采样。画面仅在本机分析。结束时点「⋯」里的「结束共享」。\n\n仅用于允许提示的练习与复盘。")
             .setNegativeButton("取消",null).setPositiveButton("继续",(d,i)->permission()).show();
     }
     private void permission(){
@@ -312,7 +364,8 @@ public final class MainActivity extends Activity {
         }
         try{
             requesting=true;MediaProjectionManager pm=getSystemService(MediaProjectionManager.class);
-            Intent i=Build.VERSION.SDK_INT>=34?pm.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay()):pm.createScreenCaptureIntent();
+            // Let the system offer one-app sharing. The game surface then excludes our overlay.
+            Intent i=pm.createScreenCaptureIntent();
             startActivityForResult(i,CAPTURE);
         }catch(Exception e){requesting=false;toast("系统未提供屏幕共享，可改用导入截图");}
     }
@@ -363,7 +416,7 @@ public final class MainActivity extends Activity {
                     boolean train=req==ALIGN||!settings.ready();
                     if(req==PHOTO&&train)toast("未能读清棋盘，可用同一皮肤的标准开局截图校准。");
                     show(new AlignPanel(this,shot,train,false,this::showHome,m->{
-                        if(train){showHome();toast("已校准，可以导入局面截图或开启悬浮条");}
+                        if(train){showHome();toast("已校准，可以导入局面截图或开启悬浮窗");}
                         else study(m,true);
                     }),false);
                 });
@@ -371,6 +424,6 @@ public final class MainActivity extends Activity {
         });
     }
     void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_LONG).show();}
-    @Override public void onBackPressed(){if(!home)showHome();else super.onBackPressed();}
+    @Override public void onBackPressed(){if(!home||preferences)showHome();else super.onBackPressed();}
     protected void onDestroy(){loadNumber++;super.onDestroy();}
 }

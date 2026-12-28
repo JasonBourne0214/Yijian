@@ -25,6 +25,14 @@ public class Driver {
   int x=lp.x,y=lp.y;
   gesture(b,-55,17,true);
   assert lp.x==x&&lp.y==y;
+  b.tools.visibility=View.GONE;
+  b.resize(72);
+  gesture(b,0,150,false);
+  assert changes.size()==4&&lp.y==y+150;
+  gesture(b,0,-55,false);
+  assert changes.size()==4&&lp.y==y+95;
+  gesture(b,0,0,false);
+  assert b.click==2;
  }
  private static void placement(){
   for(int[] sample:new int[][]{{210,602},{197,589},{176,569},{209,590}}){
@@ -41,7 +49,12 @@ public class Driver {
     edge=physical+height;
     b.dispatchTouchEvent(new MotionEvent(0,80,40));
     b.dispatchTouchEvent(new MotionEvent(1,80,40+400-physical));
-    assert lp.y+24+height<=sample[0]||lp.y+24>=sample[1];
+    assert lp.y+24==400&&b.overlapsBoard();
+    b.avoid(sample[0],sample[1]);
+    assert lp.y+24==400;
+    b.seekingBoard();
+    b.avoid(sample[0],sample[1]);
+    assert !b.overlapsBoard();
    }
   }
   WindowManager.LayoutParams lp=new WindowManager.LayoutParams();
@@ -51,6 +64,9 @@ public class Driver {
   FloatingBar b=new FloatingBar(new Context(),new WindowManager(),lp,360,800,saved);
   b.attached=false;b.onSlide(step->{});assert lp.y==12;
   b.attached=true;b.height=120;
+  assert b.overlapsBoard();
+  b.seekingBoard();assert lp.y>400;
+  b.seekingBoard();assert lp.y<40;
   b.avoid(200,682);
   assert lp.y+24+120<=200;
   b.avoid(70,615);

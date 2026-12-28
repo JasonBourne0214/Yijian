@@ -28,9 +28,9 @@ final class BoardReader {
     private Vision.Grid grid;
     private Vision.Model model;
     private PracticeProbe probe;
-    private int failures;
-    private boolean triedReturn;
-    private long lastFind=-1000,motionSince=-1;
+    private int failures,attempts,movingFrames;
+    private boolean triedReturn,freshFirst;
+    private long lastFind=-1000,motionSince=-1,lastDecode=-1;
     private int[] scratch;
     private LastMove mark;
     BoardReader(int w,int h,boolean jj,Vision.Grid saved,Vision.Model[] known){
@@ -43,10 +43,10 @@ final class BoardReader {
     private void use(Vision.Grid g,Vision.Model sample){
         PracticeProbe next=new PracticeProbe(w,h,g,jj);
         if(probe!=null)probe.close();
-        probe=next;grid=g;model=sample;failures=0;
+        probe=next;grid=g;model=sample;failures=movingFrames=0;motionSince=-1;
     }
     void verified(Vision.Model sample){
-        failures=0;motionSince=-1;triedReturn=false;
+        failures=attempts=0;motionSince=-1;triedReturn=freshFirst=false;
         if(sample!=null){
             skins.remove(sample);skins.add(0,sample);
             while(skins.size()>3)skins.remove(3);
@@ -56,9 +56,29 @@ final class BoardReader {
         if(probe!=null)probe.retry();
         failures=lost?failures+1:0;
     }
-    void restart(){motionSince=-1;if(probe!=null)probe.restart();}
+    void restart(){motionSince=-1;movingFrames=0;if(probe!=null)probe.restart();}
+    void recover(){
+        // Long motion or a doubtful square: try a fresh full search before
+        // decoding again, without throwing away a previously useful probe.
+        if(probe!=null)probe.retry();
+        failures=2;lastFind=-1000;motionSince=-1;triedReturn=false;
+        freshFirst=(attempts&1)==0;
+    }
     void relocate(){
-        restart();failures=2;lastFind=-1000;
+        // A manual rescan must not keep reading from a bad calibrated rectangle.
+        // Keep verified skins as fallbacks, but never pin the first one in front
+        // of independent recognition when the user explicitly asks to relocate.
+        if(probe!=null)probe.close();
+        probe=null;grid=null;model=null;mark=null;
+        attempts=failures=0;triedReturn=false;freshFirst=true;
+        motionSince=lastDecode=-1;lastFind=-1000;
+    }
+    private boolean learn(AutoBoard.Finder finder){
+        AutoBoard learned=finder.learn();
+        if(learned==null)learned=finder.midgame();
+        if(learned==null)return false;
+        use(learned.grid,learned.model);
+        return true;
     }
     private boolean find(ByteBuffer input,int stride,long now,boolean returning){
         if(!returning&&now-lastFind<550)return false;
@@ -74,14 +94,17 @@ final class BoardReader {
                 scratch[i]=(bgr&255)<<16|(bgr&0xff00)|(bgr>>>16&255);
             }
             AutoBoard.Finder finder=new AutoBoard.Finder(scratch,w,h,jj);
-            for(Vision.Model known:skins){
+            // Count complete searches, not calls to read(). A tentative match
+            // can repeatedly fail the second decode; only verified() resets us.
+            int pass=attempts++;
+            boolean fresh=(!returning||freshFirst)&&(pass&1)==(freshFirst?0:1);
+            if(fresh&&learn(finder))return true;
+            for(int i=0;i<skins.size();i++){
+                Vision.Model known=skins.get((i+(returning?0:pass/2))%skins.size());
                 Vision.Grid located=finder.relocate(known);
                 if(located!=null){use(located,known);return true;}
             }
-            AutoBoard learned=finder.learn();
-            if(learned==null)learned=finder.midgame();
-            if(learned==null)return false;
-            use(learned.grid,learned.model);return true;
+            return !fresh&&learn(finder);
         }finally{Arrays.fill(scratch,0);}
     }
     Reading read(ByteBuffer input,int stride,long now,boolean allowMarks){
@@ -92,12 +115,15 @@ final class BoardReader {
             throw new IllegalArgumentException("画面尺寸不符");
         if(probe==null){
             if(!find(input,stride,now,false))return new Reading(MISSING);
-        }else if((failures>=2||motionSince>=0&&now-motionSince>=1200)&&now-lastFind>=550){
+        }else if((failures>=2||movingFrames>=2&&motionSince>=0&&now-motionSince>=1200)&&now-lastFind>=550){
             // Even when a full search misses, keep trying the last known grid.
             motionSince=-1;
             find(input,stride,now,false);
         }
         try{
+            // A low-contrast change can affect too few central pixels to trip
+            // the fast probe. Periodically check the grid even on a quiet board.
+            if(lastDecode>=0&&now-lastDecode>=2200)probe.retry();
             int state=probe.observe(input,stride,rapid);
             // A search just before switching back may have seen the home
             // screen. Allow one early search per loss, only on a scene cut.
@@ -107,13 +133,18 @@ final class BoardReader {
                 if(find(input,stride,now,true))state=probe.observe(input,stride,rapid);
             }
             if(state==PracticeProbe.MOVING){
+                // The first sample of every new probe is always MOVING. On a
+                // slow phone the lookup itself can exceed the motion deadline;
+                // never replace that probe before it has seen a second frame.
+                movingFrames++;
                 if(motionSince<0)motionSince=now;
-            }else motionSince=-1;
+            }else{movingFrames=0;motionSince=-1;}
             if(state!=PracticeProbe.NEW&&state!=PracticeProbe.RECHECK)return new Reading(state);
             mark=null;
             Vision.Scan scan=probe.read(model,allowMarks?(p,cw,ch,g,s)->{
                 mark=LastMove.read(p,cw,ch,g,s.board,jj);
             }:null);
+            lastDecode=now;
             return new Reading(state,scan,mark,grid,model);
         }finally{probe.releaseFrame();}
     }

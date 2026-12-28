@@ -28,7 +28,10 @@ public final class Locator {
         for(int i=0;i<horizontal.energy.length;i++){
             float s=i/8f;
             if(horizontal.energy[i]==0)continue;
-            int lo=(int)(s*9*.96f),hi=Math.min(h,(int)(s*9*1.04f)+1);
+            // Some rendered boards have slightly rectangular cells after
+            // fitting the game viewport. Only widen this on the recovery pass.
+            float tolerance=diffuse?.08f:.04f;
+            int lo=(int)(s*9*(1-tolerance)),hi=Math.min(h,(int)(s*9*(1+tolerance))+1);
             for(int j=lo;j<hi;j++){
                 float score=(horizontal.energy[i]*vertical.energy[j])*
                         (1-3*Math.abs(j/9f-s)/s);
@@ -52,7 +55,9 @@ public final class Locator {
     private static float[] profile(byte[] p,int w,int h,boolean vertical,float unit,boolean wide,boolean diffuse){
         int n=vertical?w:h,m=vertical?h:w;
         int d=vertical?1:w,inc=vertical?w:1;
-        int off=Math.max(1,Math.round(unit*(diffuse?.058f:.032f))),step=Math.max(2,Math.round(unit*.06f));
+        // At a ~20 px grid spacing the two radii otherwise both round to 1,
+        // so retrying the same blurred image adds no independent evidence.
+        int off=Math.max(diffuse?2:1,Math.round(unit*(diffuse?.058f:.032f))),step=Math.max(2,Math.round(unit*.06f));
         float[] raw=new float[n],smoothed=new float[n];
         for(int i=off;i<n-off;i++){
             float sum=0;

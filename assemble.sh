@@ -8,11 +8,11 @@ SRC=app/src/main
 mkdir -p build/local
 D=$(mktemp -d build/local/work.XXXXXXXX)
 trap 'rm -rf -- "$D"' EXIT
-OUT=build/local/Yijian-0.7.0.apk
+OUT=build/local/Yijian-0.8.0.apk
 mkdir -p "$D"/{gen,classes,dex}
 sed 's#<manifest #<manifest package="cn.yiju.xiangqi" #' "$SRC/AndroidManifest.xml" > "$D/AndroidManifest.xml"
 "$BT/aapt2" compile --dir "$SRC/res" -o "$D/res.zip"
-"$BT/aapt2" link -I "$API" -o "$D/app.zip" --java "$D/gen" --min-sdk-version 26 --target-sdk-version 35 --rename-manifest-package cn.yiju.xiangqi.next --version-code 7 -A "$SRC/assets" -A web -0 nnue --version-name 0.7.0 --manifest "$D/AndroidManifest.xml" "$D/res.zip"
+"$BT/aapt2" link -I "$API" -o "$D/app.zip" --java "$D/gen" --min-sdk-version 26 --target-sdk-version 35 --rename-manifest-package cn.yiju.xiangqi.next --version-code 8 -A "$SRC/assets" -A web -0 nnue --version-name 0.8.0 --manifest "$D/AndroidManifest.xml" "$D/res.zip"
 java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -source 8 -target 8 -bootclasspath "$API:$BT/core-lambda-stubs.jar" -d "$D/classes" $(find "$SRC/java" "$D/gen" -name '*.java')
 java -m jdk.jartool/sun.tools.jar.Main cf "$D/classes.jar" -C "$D/classes" .
 "$BT/d8" --min-api 26 --lib "$API" --output "$D/dex" "$D/classes.jar"

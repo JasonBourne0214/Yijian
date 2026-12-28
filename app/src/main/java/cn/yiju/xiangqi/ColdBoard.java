@@ -43,12 +43,7 @@ final class ColdBoard {
         if(a!=null)return a;
         a=reader.check(opening);
         if(a!=null)return a;
-        if(lines==null){
-            lines=Locator.find(p,w,h,true,true);
-            if(lines==null)return null;
-            a=reader.check(lines);
-            if(a!=null)return a;
-        }
+        if(lines==null)return null; // Finder owns the alternate line search.
         float step=(lines.y1-lines.y0)/9;
         for(int offset:new int[]{0,1,-1,2,-2}){
             float shift=(offset+.035f)*step;
@@ -105,27 +100,48 @@ final class ColdBoard {
     }
     private float contrast,best,second;
     private char choice;
-    private static final float[][] EXTRA={{0,.91f},{0,1.10f},{-.16f,1.14f},{-.35f,1.14f},{0,1.26f}};
+    private static final float[][] EXTRA={{0,.91f},{0,1.10f},{-.16f,1.14f},{-.35f,1.14f},{0,1.26f},
+        {-.25f,1.16f},{-.39f,1.16f}};
+    private static final float[] FONT_SCALES={1,.86f,1.16f};
+    // A colour filter can move an ivory disc to the wood palette or vice
+    // versa. Test both sets of strokes together. Accept the same colour AND
+    // glyph at two nearby scales; never use a legal move to supply the label.
+    private char confirm(float x,float y,float zoom){
+        classify(x,y,zoom,true);
+        if(contrast<16||best<.63f||best-second<.095f)return '?';
+        char label=choice;
+        classify(x,y,zoom*(zoom>1?.965f:1.035f),true);
+        return choice==label&&best>.59f&&best-second>.08f?label:'?';
+    }
     private char cell(Vision.Grid g,int i){
         float x=g.x0+dx*(i%9),y=g.y0+dy*(i/9);
         palace=(i<27||i>=63)&&i%9>=3&&i%9<=5;
-        classify(x,y,1);
-        if(contrast<21)return '.';
+        classify(x,y,1,false);
+        if(contrast<21){
+            if(contrast>=16&&best>.50f)return confirm(x,y,1);
+            return '.';
+        }
         if(best>.54f&&best-second>.043f)return choice;
         float normal=best,sd=contrast;
         if(!jj&&sd<34&&normal<.41f)return '.';
         for(float[] alt:EXTRA){
-            classify(x,y+dy*alt[0],alt[1]);
+            classify(x,y+dy*alt[0],alt[1],false);
             if(contrast>=19&&best>Math.max(.57f,normal+.030f)&&best-second>.069f){
                 if(alt[0]!=0||alt[1]>1.2f){lift[i]=alt[0];scale[i]=alt[1];}
                 return choice;
             }
         }
-        return sd<31&&normal<.44f?'.':'?';
+        if(sd<31&&normal<.44f)return '.';
+        if(normal<.40f&&Vision.sourceMarker(p,w,h,g,i))return '.';
+        for(float zoom:FONT_SCALES){
+            char label=confirm(x,y,zoom);
+            if(label!='?')return label;
+        }
+        return '?';
     }
     // Zero-mean correlation separates stroke shape from brightness.
     // The ivory/charcoal bank also covers light strokes on dark discs.
-    private void classify(float x,float y,float zoom){
+    private void classify(float x,float y,float zoom,boolean both){
         best=second=contrast=0;choice='.';Arrays.fill(score,0);
         float sx=dx*zoom/25,sy=dy*zoom/25;
         int base=-1;
@@ -151,10 +167,10 @@ final class ColdBoard {
             }
             if(count<12)continue;
             boolean isRed=ink>count*45||ink>count*26&&ink>count*(chroma/N+6);
-            boolean ivory=!jj&&warmth<N*23;
+            boolean ivory=!both&&!jj&&warmth<N*23;
             int group=(ivory?28:family)+(isRed?7:0);
             float norm=(float)(1/Math.sqrt(variance*N));
-            for(int bank=0;bank<(jj?2:1);bank++,group+=28)for(int c=0;c<7;c++){
+            for(int bank=0;bank<(jj||both?2:1);bank++,group+=28)for(int c=0;c<7;c++){
                 if(!palace&&(c==3||c==4))continue;
                 int dot=0,kernel=(group+c)*N;
                 for(int k=0;k<N;k++)dot+=green[k]*GlyphWeights.FILTERS[kernel+k];
