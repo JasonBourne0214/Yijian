@@ -19,7 +19,7 @@ final class AutoBoard {
         private final int[] p;
         private final int w,h;
         private final boolean jj;
-        private Vision.Grid opening,lines,alternate;
+        private Vision.Grid opening,lines,alternate,lastAnchor,refitted;
         private boolean lookedOpening,lookedLines,lookedAlternate;
         Finder(int[] pixels,int width,int height,boolean jj){
             p=pixels;w=width;h=height;this.jj=jj;
@@ -48,10 +48,47 @@ final class AutoBoard {
             }
             return alternate;
         }
+        // A saved rectangle is only an address at which to read *this* frame.
+        // Never assume an opening, a previous piece, or a previous orientation.
+        private Vision.Grid fitAnchor(Vision.Grid anchor){
+            if(lastAnchor!=anchor){
+                lastAnchor=anchor;
+                refitted=Vision.refit(p,w,h,anchor);
+            }
+            return refitted;
+        }
+        private boolean complete(Vision.Grid g,Vision.Model m){
+            return Vision.valid(g,w,h)&&Vision.generals(p,w,h,g,m)&&matches(p,w,h,g,m,jj);
+        }
+        Vision.Grid recover(Vision.Grid saved,Vision.Model model,int pass){
+            if(model==null||!Vision.valid(saved,w,h))return null;
+            if(matches(p,w,h,saved,model,jj))return saved;
+            Vision.Grid fit=fitAnchor(saved);
+            if(fit!=saved&&complete(fit,model))return fit;
+            if(pass<=0)return null;
+            // After resizing system bars or changing the projection, a small
+            // translation can survive even when the rule fit is poor. Spread
+            // the search over frames. Reject offsets by the two palaces first.
+            float dx=(saved.x1-saved.x0)/8,dy=(saved.y1-saved.y0)/9;
+            int band=(pass-1)%6;
+            for(int k=0;k<6;k++){
+                float sign=k%2==0?1:-1;
+                float y=band<4?(band*3+k/2+1)*.105f*sign:band==4?0:(k/2-1)*.085f;
+                float x=band<4?0:band==4?(k/2+1)*.06f*sign:.07f*sign;
+                Vision.Grid g=new Vision.Grid(saved.x0+x*dx,saved.y0+y*dy,
+                        saved.x1+x*dx,saved.y1+y*dy);
+                if(complete(g,model))return g;
+            }
+            return null;
+        }
+        AutoBoard anchored(Vision.Grid g){
+            if(!Vision.valid(g,w,h))return null;
+            return ColdBoard.find(p,w,h,jj,null,g);
+        }
         AutoBoard learn(){
             AutoBoard candidate=check(p,w,h,opening(),jj);
             if(candidate==null)candidate=check(p,w,h,lines(),jj);
-            if(candidate==null&&opening!=null)candidate=check(p,w,h,alternate(),jj);
+            if(candidate==null)candidate=check(p,w,h,alternate(),jj);
             return candidate;
         }
         AutoBoard midgame(){
@@ -61,8 +98,8 @@ final class AutoBoard {
         }
         Vision.Grid relocate(Vision.Model model){
             if(model==null)return null;
-            if(matches(p,w,h,lines(),model,jj))return lines;
-            if(matches(p,w,h,opening(),model,jj))return opening;
+            if(usable(lines(),w,h)&&matches(p,w,h,lines,model,jj))return lines;
+            if(usable(opening(),w,h)&&matches(p,w,h,opening,model,jj))return opening;
             if(alternate()!=null&&Vision.generals(p,w,h,alternate,model)&&matches(p,w,h,alternate,model,jj))
                 return alternate;
             if(!usable(lines,w,h))return null;
@@ -122,9 +159,9 @@ final class AutoBoard {
     }
 
     private static boolean matches(int[] p,int w,int h,Vision.Grid grid,Vision.Model model,boolean jj){
-        if(!usable(grid,w,h))return false;
+        if(!Vision.valid(grid,w,h))return false;
         Vision.Scan scan=Vision.read(p,w,h,grid,model,jj);
-        for(boolean doubt:scan.unsure)if(doubt)return false;
+        if(!ColdBoard.resolve(p,w,h,grid,jj,scan))return false;
         char[] board=scan.board;
         boolean redBelow=false;
         for(int i=0;i<27;i++){

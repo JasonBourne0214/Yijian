@@ -1,7 +1,5 @@
 package cn.yiju.xiangqi;
 
-import java.util.concurrent.atomic.AtomicReference;
-
 /** One outstanding screen sample. Only peek() and claim() run on the image thread. */
 final class CaptureTiming {
     // Image delivery and full board discovery have very different time budgets.
@@ -13,37 +11,47 @@ final class CaptureTiming {
             start=now;this.marks=marks;this.restart=restart;this.relocate=relocate;this.rapid=rapid;
         }
     }
-    private final AtomicReference<Request> waiting=new AtomicReference<>();
-    private Request pending;
-    private boolean restart,relocate;
+    private Request pending,waiting;
+    private boolean restart,relocate,decodeExpired;
+    private long claimedAt;
     private long activeSince,unstableSince=-1,nextFollowUp;
     private long lastPly=-1000,rapidUntil;
 
-    Request begin(long now,boolean marks){
+    synchronized Request begin(long now,boolean marks){
         if(pending!=null)throw new IllegalStateException("已有待确认的画面");
         pending=new Request(now,marks,restart,relocate,rapid(now));
-        waiting.set(pending);
+        waiting=pending;decodeExpired=false;
         return pending;
     }
-    Request peek(){return waiting.get();}
+    synchronized Request peek(){return waiting;}
     // Look up the request *before* acquiring an image. An older buffer must not
     // consume a request that appeared during acquireLatestImage().
-    boolean claim(Request r){return r!=null&&waiting.compareAndSet(r,null);}
-    boolean complete(Request r){
-        if(r==null||r!=pending||waiting.get()!=null)return false;
+    boolean claim(Request r){return r!=null&&claim(r,r.start);}
+    synchronized boolean claim(Request r,long now){
+        if(r==null||r!=waiting)return false;
+        waiting=null;claimedAt=now;
+        // Consume the one-shot reset when the image worker takes ownership,
+        // not on completion. A slow scan may finish after its result expires.
+        // A newer manual reset always takes precedence via interrupt(true).
+        relocate=false;
+        return true;
+    }
+    synchronized boolean complete(Request r){
+        if(r==null||r!=pending||waiting!=null)return false;
         pending=null;restart=relocate=false;return true;
     }
-    void interrupt(boolean locate){
-        waiting.set(null);pending=null;restart=true;relocate|=locate;
+    synchronized void interrupt(boolean locate){
+        waiting=null;pending=null;restart=true;relocate|=locate;
         lastPly=-1000;rapidUntil=0;
     }
+    boolean decodeExpired(){return decodeExpired;}
     // -1: no request; 0: expired; otherwise time to the next check. A slow
     // decoder must not be abandoned merely because the frame deadline passed.
-    int timeout(long now){
+    synchronized int timeout(long now){
         if(pending==null)return -1;
-        long age=now-pending.start;
-        if(age<FRAME_MS)return (int)(FRAME_MS-age);
-        if(age<DECODE_MS&&!waiting.compareAndSet(pending,null))return (int)(DECODE_MS-age);
+        long left=(waiting!=null?pending.start+FRAME_MS:claimedAt+DECODE_MS)-now;
+        if(left>0)return (int)left;
+        decodeExpired=waiting==null;
         interrupt(false);return 0;
     }
     void active(long now){activeSince=now;unstableSince=-1;nextFollowUp=0;}

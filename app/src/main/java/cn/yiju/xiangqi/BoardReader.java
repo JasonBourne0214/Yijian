@@ -25,7 +25,8 @@ final class BoardReader {
     private final int w,h;
     private final boolean jj;
     private final ArrayList<Vision.Model> skins=new ArrayList<>();
-    private Vision.Grid grid;
+    private Vision.Grid grid,anchor;
+    private Vision.Model anchorSkin;
     private Vision.Model model;
     private PracticeProbe probe;
     private int failures,attempts,movingFrames;
@@ -37,7 +38,7 @@ final class BoardReader {
         this.w=w;this.h=h;this.jj=jj;
         skins.addAll(Arrays.asList(known));
         if(saved!=null&&!skins.isEmpty()){
-            try{use(saved,skins.get(0));}catch(IllegalArgumentException ignored){}
+            try{use(saved,skins.get(0));anchor=saved;anchorSkin=skins.get(0);}catch(IllegalArgumentException ignored){}
         }
     }
     private void use(Vision.Grid g,Vision.Model sample){
@@ -45,11 +46,12 @@ final class BoardReader {
         if(probe!=null)probe.close();
         probe=next;grid=g;model=sample;failures=movingFrames=0;motionSince=-1;
     }
-    void verified(Vision.Model sample){
-        failures=attempts=0;motionSince=-1;triedReturn=freshFirst=false;
+    void verified(Vision.Model sample){verified(grid,sample);}
+    void verified(Vision.Grid fixed,Vision.Model sample){
+        failures=attempts=0;triedReturn=freshFirst=false;
         if(sample!=null){
-            skins.remove(sample);skins.add(0,sample);
-            while(skins.size()>3)skins.remove(3);
+            anchor=fixed;anchorSkin=sample;
+            if(skins.isEmpty()||skins.get(0)!=sample)Vision.Model.remember(skins,sample);
         }
     }
     void retry(boolean lost){
@@ -66,16 +68,16 @@ final class BoardReader {
     }
     void relocate(){
         // A manual rescan must not keep reading from a bad calibrated rectangle.
-        // Keep verified skins as fallbacks, but never pin the first one in front
-        // of independent recognition when the user explicitly asks to relocate.
+        // Keep anchor/anchorSkin separate from a failed provisional probe.
+        // Even a manually calibrated midgame can be read without finding lines.
         if(probe!=null)probe.close();
         probe=null;grid=null;model=null;mark=null;
-        attempts=failures=0;triedReturn=false;freshFirst=true;
+        attempts=failures=movingFrames=0;triedReturn=false;freshFirst=true;
         motionSince=lastDecode=-1;lastFind=-1000;
     }
-    private boolean learn(AutoBoard.Finder finder){
-        AutoBoard learned=finder.learn();
-        if(learned==null)learned=finder.midgame();
+    private boolean learn(AutoBoard.Finder finder,boolean middleFirst){
+        AutoBoard learned=middleFirst?finder.midgame():finder.learn();
+        if(learned==null)learned=middleFirst?finder.learn():finder.midgame();
         if(learned==null)return false;
         use(learned.grid,learned.model);
         return true;
@@ -98,13 +100,27 @@ final class BoardReader {
             // can repeatedly fail the second decode; only verified() resets us.
             int pass=attempts++;
             boolean fresh=(!returning||freshFirst)&&(pass&1)==(freshFirst?0:1);
-            if(fresh&&learn(finder))return true;
+            // Try the exact last validated geometry first. Alternate strategies
+            // on subsequent failures so a bad tentative match cannot starve them.
+            if(pass==0&&anchor!=null&&anchorSkin!=null){
+                Vision.Grid g=finder.recover(anchor,anchorSkin,0);
+                if(g!=null){use(g,anchorSkin);return true;}
+            }
+            if(fresh&&pass!=0&&learn(finder,true))return true;
             for(int i=0;i<skins.size();i++){
                 Vision.Model known=skins.get((i+(returning?0:pass/2))%skins.size());
-                Vision.Grid located=finder.relocate(known);
+                Vision.Grid located=null;
+                if(anchor!=null&&(pass!=0||known!=anchorSkin)){
+                    located=finder.recover(anchor,known,i==0?pass:0);
+                }
+                if(located==null)located=finder.relocate(known);
                 if(located!=null){use(located,known);return true;}
             }
-            return !fresh&&learn(finder);
+            if(anchor!=null&&(pass==0||pass%3==2)){
+                AutoBoard local=finder.anchored(anchor);
+                if(local!=null){use(local.grid,local.model);return true;}
+            }
+            return (!fresh||pass==0)&&learn(finder,anchor!=null||pass!=0);
         }finally{Arrays.fill(scratch,0);}
     }
     Reading read(ByteBuffer input,int stride,long now,boolean allowMarks){
@@ -124,7 +140,11 @@ final class BoardReader {
             // A low-contrast change can affect too few central pixels to trip
             // the fast probe. Periodically check the grid even on a quiet board.
             if(lastDecode>=0&&now-lastDecode>=2200)probe.retry();
-            int state=probe.observe(input,stride,rapid);
+            // Last-move rings can pulse on two or more cells indefinitely.
+            // Once motion persists, decode small changes in full just like
+            // rapid play. RECHECK still requires a second matching board.
+            boolean animated=motionSince>=0&&now-motionSince>=240;
+            int state=probe.observe(input,stride,rapid||animated);
             // A search just before switching back may have seen the home
             // screen. Allow one early search per loss, only on a scene cut.
             // A failed search leaves the previous probe intact.
@@ -138,12 +158,15 @@ final class BoardReader {
                 // never replace that probe before it has seen a second frame.
                 movingFrames++;
                 if(motionSince<0)motionSince=now;
+            }else if(state==PracticeProbe.RECHECK){
+                movingFrames=0;
             }else{movingFrames=0;motionSince=-1;}
             if(state!=PracticeProbe.NEW&&state!=PracticeProbe.RECHECK)return new Reading(state);
             mark=null;
-            Vision.Scan scan=probe.read(model,allowMarks?(p,cw,ch,g,s)->{
-                mark=LastMove.read(p,cw,ch,g,s.board,jj);
-            }:null);
+            Vision.Scan scan=probe.read(model,(p,cw,ch,g,s)->{
+                ColdBoard.resolve(p,cw,ch,g,jj,s);
+                if(allowMarks)mark=LastMove.read(p,cw,ch,g,s.board,jj);
+            });
             lastDecode=now;
             return new Reading(state,scan,mark,grid,model);
         }finally{probe.releaseFrame();}

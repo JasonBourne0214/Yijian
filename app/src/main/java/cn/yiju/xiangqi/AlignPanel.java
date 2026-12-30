@@ -13,17 +13,20 @@ final class AlignPanel extends LinearLayout {
     private final Match.Setup settings;
     private final Match.Shot shot;
     private final Frame frame;
-    private final boolean train, persist;
+    private final boolean train, persist, resume;
     private final Done done;
     private boolean bottom,busy;
     private final TextView status,ok,switcher;
     AlignPanel(Context c,Match.Shot image,boolean opening,boolean saveLocation,Runnable back,Done success){
-        super(c);ui=new UI(c);settings=new Match.Setup(c);
+        this(c,image,opening,saveLocation,false,back,success);
+    }
+    AlignPanel(Context c,Match.Shot image,boolean opening,boolean saveLocation,boolean resume,Runnable back,Done success){
+        super(c);ui=new UI(c);settings=new Match.Setup(c);this.resume=resume;
         shot=image;train=opening;persist=saveLocation;done=success;
         setOrientation(VERTICAL);setBackgroundColor(INK);ui.pad(this,14,12);
         bottom=settings.bottom();
         LinearLayout top=ui.row();
-        ui.flex(top,ui.txt(train?"校准标准开局":"对齐棋盘",20,WHITE,true));
+        ui.flex(top,ui.txt(train?"校准标准开局":resume?"对齐当前中局":"对齐棋盘",20,WHITE,true));
         top.addView(ui.button("取消",0x18ffffff,WHITE,back));addView(top);
         ui.gap(this,8);
         status=ui.txt(train?"请用尚未走子的标准开局。正在定位棋盘…":"拖动两角圆环，对齐左上和右下的交叉点。",14,GOLD,false);
@@ -32,7 +35,8 @@ final class AlignPanel extends LinearLayout {
         ui.flex(this,frame);ui.gap(this,10);
         LinearLayout row=ui.row();
         switcher=ui.button(who(bottom)+"在下",0x20ffffff,WHITE,()->swap());
-        ok=ui.button(train?"保存校准":"识别局面",GOLD,INK,this::confirm);
+        ok=ui.button(train?"保存校准":resume?"识别并继续":"识别局面",GOLD,INK,this::confirm);
+        if(resume)switcher.setVisibility(GONE);
         ui.flex(row,switcher);ui.gap(row,8);ui.flex(row,ok);addView(row);
         {
             busy=true;ok.setEnabled(false);
@@ -65,6 +69,18 @@ final class AlignPanel extends LinearLayout {
         busy=true;status.setText("正在比对棋子…");
         JOB.execute(()->{
             try{
+                if(resume){
+                    // Don't overwrite a good template with an uncertain board.
+                    AutoBoard found=aligned(g);
+                    if(found==null)throw new IllegalArgumentException("还有棋子没读清。请微调网格，或取消后等棋子落稳再试。");
+                    Match m=new Match(found.scan,found.bottom,g);
+                    MAIN.post(()->{
+                        if(!isAttachedToWindow())return;
+                        settings.save(shot,g,m.bottom,found.model);
+                        done.done(m);
+                    });
+                    return;
+                }
                 AutoBoard located=train?AutoBoard.check(shot.pixels,shot.w,shot.h,g,settings.jj):null;
                 if(located!=null&&located.bottom!=below)located=null;
                 Vision.Model model=located!=null?located.model:train?Vision.train(shot.pixels,shot.w,shot.h,g,below):null;
@@ -86,6 +102,16 @@ final class AlignPanel extends LinearLayout {
                 MAIN.post(()->{busy=false;status.setText(reason!=null?reason:"无法识别，请核对棋盘位置和朝向。");});
             }
         });
+    }
+    private AutoBoard aligned(Vision.Grid g){
+        if(!Vision.valid(g,shot.w,shot.h))return null;
+        for(Vision.Model sample:settings.models()){
+            Vision.Scan scan=Vision.read(shot.pixels,shot.w,shot.h,g,sample,settings.jj);
+            if(!ColdBoard.resolve(shot.pixels,shot.w,shot.h,g,settings.jj,scan))continue;
+            Match m=new Match(scan,bottom,g);
+            if(m.plausible())return new AutoBoard(g,sample,scan,m.bottom,m.red);
+        }
+        return new AutoBoard.Finder(shot.pixels,shot.w,shot.h,settings.jj).anchored(g);
     }
     static final class Frame extends View {
         final Match.Shot shot;

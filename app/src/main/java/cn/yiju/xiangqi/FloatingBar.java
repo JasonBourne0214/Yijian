@@ -40,6 +40,9 @@ final class FloatingBar extends LinearLayout {
         });
     }
     boolean hasGrid(){return boardBottom!=0;}
+    boolean fitsBesideBoard(){
+        return !hasGrid()||Math.max(boardTop-origin(),screenH-inset(false)-boardBottom)>=barHeight()+ui.d(4);
+    }
     boolean overlapsBoard(){
         int y=lp.y+origin();
         return boardBottom==0||(y<boardBottom&&y+barHeight()>boardTop);

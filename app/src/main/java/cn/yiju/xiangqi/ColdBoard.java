@@ -34,6 +34,62 @@ final class ColdBoard {
     private ColdBoard(int[] p,int w,int h,boolean jj){
         this.p=p;this.w=w;this.h=h;this.jj=jj;
     }
+    // Re-read an otherwise good template scan from this frame alone. The
+    // template can corroborate a glyph, but is never used to supply one.
+    static boolean resolve(int[] p,int w,int h,Vision.Grid g,boolean jj,Vision.Scan scan){
+        int count=0;
+        for(boolean u:scan.unsure)if(u&&++count>2)return false;
+        if(count==0)return true;
+        if(!Vision.valid(g,w,h)||p==null||(long)w*h>p.length)return false;
+        ColdBoard r=new ColdBoard(p,w,h,jj);
+        r.dx=(g.x1-g.x0)/8;r.dy=(g.y1-g.y0)/9;r.family=jj?14:0;
+        char[] board=scan.board.clone();
+        for(int i=0;i<90;i++)if(scan.unsure[i]){
+            char label=r.verifyPiece(g,i,board[i]);
+            if(label=='?')return false;
+            board[i]=label;
+        }
+        // Validation can veto conflicting evidence, never choose between
+        // ambiguous pieces. Commit both cells together or neither.
+        boolean redBelow=false;
+        for(int i=0;i<27;i++)if(board[i]=='k')redBelow=true;
+        char[] oriented=board;
+        if(!redBelow){
+            oriented=new char[90];
+            for(int i=0;i<90;i++)oriented[i]=board[89-i];
+        }
+        if(Engine.validate(oriented,true)!=null&&Engine.validate(oriented,false)!=null)return false;
+        for(int i=0;i<90;i++)if(scan.unsure[i]){
+            scan.board[i]=board[i];scan.unsure[i]=false;
+        }
+        return true;
+    }
+    // Try the centre first, then an enlarged or lifted face. An unclassified
+    // square needs stronger evidence than a tentative template label. A
+    // blank patch, selection ring or disappearing sprite proves no vacancy.
+    private static final float[][] VERIFY={
+        {0,0,1},{0,0,.88f},{0,0,1.14f},{0,0,1.27f},
+        {.06f,-.18f,1.18f},{0,-.16f,1.14f},{0,-.25f,1.16f},
+        {0,-.35f,1.14f},{0,-.39f,1.16f}
+    };
+    private char verifyPiece(Vision.Grid g,int i,char hint){
+        if(Vision.sourceMarker(p,w,h,g,i))return '?';
+        palace=(i<27||i>=63)&&i%9>=3&&i%9<=5;
+        float min=hint=='.'?.71f:.63f,gap=hint=='.'?.14f:.10f;
+        char result='?';
+        for(float[] t:VERIFY){
+            float x=g.x0+dx*(i%9+t[0]),y=g.y0+dy*(i/9+t[1]),zoom=t[2];
+            if(x<dx*.32f*zoom||y<dy*.32f*zoom||x+dx*.32f*zoom>=w||y+dy*.32f*zoom>=h)continue;
+            classify(x,y,zoom,true);
+            if(contrast<21||best<min||best-second<gap)continue;
+            char label=choice;
+            classify(x,y,zoom*(zoom>1?.955f:1.045f),true);
+            if(contrast<20||choice!=label||best<min-.04f||best-second<gap-.015f)continue;
+            if((hint!='.'&&hint!=label)||(result!='?'&&result!=label))return '?';
+            result=label;
+        }
+        return result;
+    }
     static AutoBoard find(int[] p,int w,int h,boolean jj){
         return new AutoBoard.Finder(p,w,h,jj).midgame();
     }
@@ -93,8 +149,7 @@ final class ColdBoard {
         Vision.Model learned=Vision.midgame(p,w,h,g,b,lift,scale);
         if(learned==null)return null;
         Vision.Scan scan=Vision.read(p,w,h,g,learned,jj);
-        if(!Arrays.equals(b,scan.board))return null;
-        for(boolean u:scan.unsure)if(u)return null;
+        if(!resolve(p,w,h,g,jj,scan)||!Arrays.equals(b,scan.board))return null;
         // The session or photo reader resolves the turn separately.
         return new AutoBoard(g,learned,scan,bottom,canRed);
     }

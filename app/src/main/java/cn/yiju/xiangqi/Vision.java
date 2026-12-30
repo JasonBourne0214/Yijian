@@ -110,6 +110,13 @@ public final class Vision {
             }
         }
         if(best<180 || !valid(result,w,h)) return null;
+        return refit(pixels,w,h,result);
+    }
+
+    // Fit the actual rules near a previously confirmed rectangle. No assumption
+    // about the residents of the two end ranks is needed for this operation.
+    static Grid refit(int[] pixels,int w,int h,Grid result) {
+        if(!valid(result,w,h))return null;
         float[] x=fit(pixels,w,h,result,true),y=fit(pixels,w,h,result,false);
         Grid refined=new Grid(x[0],y[0],x[1],y[1]);
         return valid(refined,w,h)?refined:result;
@@ -236,8 +243,25 @@ public final class Vision {
         private final Template[] faces;
         private volatile Template[] softened;
         private final int floor, blank, colorLimit;
+        private static final String TYPES="rnbakcpRNBAKCP";
+        private final int kinds,richness;
         private Model(Template[] faces) {
             this.faces=faces;
+            int mask=0;
+            int[] counts=new int[TYPES.length()];
+            for(Template t:faces){
+                int i=TYPES.indexOf(t.piece);
+                counts[i]++;mask|=1<<i;
+            }
+            kinds=mask;
+            // Midgame models fill 32 slots by repeating surviving pieces.
+            // The nominal slot count thus cannot identify a full opening.
+            boolean complete=true;
+            for(int i=0;i<counts.length;i++){
+                int expected=i%7==4?1:i%7==6?5:2;
+                if(counts[i]!=expected)complete=false;
+            }
+            richness=2*Integer.bitCount(kinds)+(complete?1:0);
             int[] en=new int[faces.length];
             for(int i=0;i<faces.length;i++) en[i]=faces[i].energy;
             Arrays.sort(en);
@@ -247,6 +271,71 @@ public final class Vision {
             for(Template t:faces) for(int rgb:t.face)
                 limit=Math.max(limit,Math.abs((rgb>>16)-((rgb>>8)&255))+25);
             colorLimit=limit;
+        }
+
+        int coverage(){return kinds;}
+
+        // A template stores a circular patch, not its surrounding pixels.
+        // Compare only the inner radius so every shifted point lands inside
+        // the other circle. Missing pixels must never count as agreements.
+        private boolean matchesType(Model other,char type,int[] tile){
+            for(Template a:faces)if(a.piece==type){
+                for(int k=0;k<MASK.length;k++)tile[MASK[k]]=a.face[k];
+                for(Template b:other.faces)if(b.piece==type){
+                    long limit=(long)(.16*(a.energy+(long)b.energy));
+                    if(limit<=0)continue;
+                    for(int off:OFFSETS){
+                        int y=Math.round(off/(float)SIDE),x=off-y*SIDE;
+                        if(x*x+y*y>4)continue;
+                        int sum=0;
+                        for(int k=0;k<MASK.length;k++){
+                            int pos=MASK[k];
+                            if(sq(pos%SIDE-MID)+sq(pos/SIDE-MID)>sq(RAD-2))continue;
+                            int p=tile[pos+off],q=b.face[k];
+                            sum+=norm((p>>16)-(q>>16),((p>>8)&255)-((q>>8)&255),(p&255)-(q&255));
+                            if(sum>=limit)break;
+                        }
+                        if(sum<limit)return true;
+                    }
+                }
+            }
+            return false;
+        }
+        boolean sameSkin(Model other){
+            if(this==other)return true;
+            int[] tile=new int[SIDE*SIDE];
+            if(!matchesType(other,'k',tile)||!matchesType(other,'K',tile))return false;
+            int shared=kinds&other.kinds;
+            int required=(Integer.bitCount(shared)-1)/2;
+            for(int i=0;i<TYPES.length()&&required>0;i++){
+                if(i%7!=4&&(shared&(1<<i))!=0&&matchesType(other,TYPES.charAt(i),tile))required--;
+            }
+            return required<=0;
+        }
+        // Keep the current reader's exact sample in slot zero. A partial
+        // relearn may coexist with a richer opening, but cannot evict it by
+        // repeatedly inserting new subsets of the same skin.
+        static void remember(java.util.ArrayList<Model> list,Model current){
+            if(current==null||!list.isEmpty()&&list.get(0)==current)return;
+            java.util.ArrayList<Model> backups=new java.util.ArrayList<>(3);
+            Model companion=null;
+            for(Model old:list){
+                if(old==current)continue;
+                if(current.sameSkin(old)){
+                    if((old.richness>current.richness||(old.coverage()&~current.coverage())!=0)
+                            &&(companion==null||old.richness>companion.richness))companion=old;
+                    continue;
+                }
+                int i=0;
+                while(i<backups.size()&&!old.sameSkin(backups.get(i)))i++;
+                if(i==backups.size())backups.add(old);
+                else if(old.richness>backups.get(i).richness)backups.set(i,old);
+            }
+            // Stable sort retains recency for equally informative samples.
+            backups.sort((a,b)->Integer.compare(b.richness,a.richness));
+            list.clear();list.add(current);
+            if(companion!=null)list.add(companion);
+            for(Model old:backups)if(list.size()<3)list.add(old);
         }
 
         // A compressed 20px piece loses the finest strokes of a high-res

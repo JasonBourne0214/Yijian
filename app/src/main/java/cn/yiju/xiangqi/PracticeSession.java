@@ -10,7 +10,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import java.util.Arrays;
 
-/** One capture surface and one decoder per explicit, visible practice session. */
+/** One active surface and one decoder per explicit, visible practice session. */
 final class PracticeSession {
     interface Listener {
         boolean dragging();
@@ -30,7 +30,7 @@ final class PracticeSession {
     }
     private final Handler main=new Handler(Looper.getMainLooper());
     private final VirtualDisplay display;
-    private final ImageReader reader;
+    private volatile ImageReader reader;
     private final HandlerThread thread=new HandlerThread("PracticeVision");
     private final Handler vision;
     private final Listener listener;
@@ -41,10 +41,18 @@ final class PracticeSession {
     private Vision.Grid savedGrid;
     private Vision.Model savedModel;
     private boolean savedBottom,connected,holding,offBoard;
-    private volatile boolean stopped;
+    private volatile boolean stopped,decoding;
+    private int readerReplacements;
     private int timeouts,misses,confirmedSource=-1;
     private long lastWake=-1000,unconfirmedSince=-1;
     private Match trusted,unknown,confirm;
+    // Separate the last complete observation from what may be shown now.
+    // Losing the surface must invalidate a hint, not the evidence for the
+    // next move. This reference never supplies the contents of any square.
+    private Match reference;
+    private int referenceTurn=BoardTurn.UNKNOWN;
+    private long observedAt;
+    private boolean manualRecovery,reviewGranted;
     private int confirmTurn,confirmSource;
     private Vision.Model confirmModel;
     boolean player;
@@ -73,7 +81,7 @@ final class PracticeSession {
     }
     private void invalidate(boolean locate){
         timing.interrupt(locate);main.removeCallbacks(timeout);main.removeCallbacks(wake);
-        unconfirmedSince=-1;
+        unconfirmedSince=-1;reviewGranted=false;
         confirm=unknown=null;
     }
     void screenChanged(){
@@ -99,7 +107,7 @@ final class PracticeSession {
     // just the other app. Request a fresh composition on the same display.
     // Never decode an old frame twice, or recreate the consent-bound display.
     private void wakeSurface(){
-        if(stopped||!connected||timing.peek()==null||listener.away()||listener.dragging())return;
+        if(stopped||decoding||!connected||timing.peek()==null||listener.away()||listener.dragging())return;
         long now=SystemClock.elapsedRealtime();
         if(now-lastWake<120)return;
         lastWake=now;
@@ -119,15 +127,53 @@ final class PracticeSession {
         if(left>0){main.postDelayed(timeout,left);return;}
         main.removeCallbacks(wake);
         if(hold())return;
-        listener.lost("等画面");offBoard=true;confirm=unknown=null;
+        offBoard=true;confirm=unknown=null;
+        if(timing.decodeExpired()||decoding){
+            // A busy worker cannot deliver the next frame. Replacing its
+            // reader here would neither unblock it nor preserve the grid.
+            timeouts=readerReplacements=0;
+            listener.lost("识别较慢");schedule(180);return;
+        }
+        listener.lost("等画面");
         schedule(++timeouts>2?280:80);
+    }
+    // Release on the same handler that owns acquired images. A queued callback
+    // from a retired reader must never take a request intended for its successor.
+    private void retire(ImageReader old){
+        old.setOnImageAvailableListener(null,null);
+        vision.post(old::close);
+    }
+    private void beginCapture(boolean marks){
+        ImageReader old=reader;
+        if(!decoding&&readerReplacements<2&&timeouts>=(readerReplacements==0?3:8)){
+            readerReplacements++;
+            ImageReader next=null;
+            try{
+                next=ImageReader.newInstance(width,height,PixelFormat.RGBA_8888,3);
+                next.setOnImageAvailableListener(this::receive,vision);
+                reader=next;
+            }catch(RuntimeException|OutOfMemoryError e){
+                if(next!=null)retire(next);
+            }
+        }
+        // Arm before attaching: a static app may only send one initial image.
+        timing.begin(SystemClock.elapsedRealtime(),marks);
+        if(reader!=old){
+            try{
+                display.setSurface(reader.getSurface());connected=true;
+            }catch(RuntimeException|OutOfMemoryError e){
+                ImageReader failed=reader;reader=old;
+                retire(failed);connected=false;
+            }
+            if(reader!=old)retire(old);
+        }
+        if(!connected){display.setSurface(reader.getSurface());connected=true;}
     }
     private void sample(){
         if(stopped||hold())return;
         try{
             listener.beforeSample();
-            timing.begin(SystemClock.elapsedRealtime(),!listener.hasArrow());
-            if(!connected){display.setSurface(reader.getSurface());connected=true;}
+            beginCapture(!listener.hasArrow());
             listener.refresh();
             if(listener.singleApp()||timeouts>0||lastWake>=0)
                 main.postDelayed(wake,confirm!=null&&unknown==null?160:380);
@@ -137,10 +183,11 @@ final class PracticeSession {
     private void receive(ImageReader source){
         if(stopped)return;
         CaptureTiming.Request request=timing.peek();
+        if(source!=reader)return;
         boolean claimed=false;
         try(Image frame=source.acquireLatestImage()){
-            if(frame==null||!timing.claim(request))return;
-            claimed=true;
+            if(frame==null||source!=reader||!timing.claim(request,SystemClock.elapsedRealtime()))return;
+            claimed=decoding=true;
             if(request.relocate)scanner.relocate();
             else if(request.restart)scanner.restart();
             Image.Plane plane=frame.getPlanes()[0];
@@ -150,8 +197,9 @@ final class PracticeSession {
                 main.post(()->{
                     if(stopped||!timing.complete(request))return;
                     main.removeCallbacks(timeout);main.removeCallbacks(wake);
+                    timeouts=readerReplacements=0;
                     if(hold())return;
-                    confirm=unknown=null;offBoard=true;unconfirmedSince=-1;
+                    confirm=unknown=null;offBoard=true;unconfirmedSince=-1;reviewGranted=false;
                     listener.uncover();
                     vision.post(scanner::restart);schedule(110);
                 });
@@ -164,29 +212,34 @@ final class PracticeSession {
             if(claimed)deliver(request,new BoardReader.Reading(BoardReader.MISSING));
         }catch(OutOfMemoryError ex){
             main.post(()->{if(!stopped)listener.pause("内存不足");});
+        }finally{
+            if(claimed)decoding=false;
         }
     }
     private void deliver(CaptureTiming.Request request,BoardReader.Reading reading){
         main.post(()->{
             if(stopped||!timing.complete(request))return;
-            main.removeCallbacks(timeout);main.removeCallbacks(wake);timeouts=0;
+            main.removeCallbacks(timeout);main.removeCallbacks(wake);timeouts=readerReplacements=0;
             if(!hold())accept(reading);
         });
     }
     private void retry(boolean lost,int delay){
         vision.post(()->scanner.retry(lost));schedule(delay);
     }
-    private void missing(){
-        confirm=unknown=null;offBoard=true;unconfirmedSince=-1;
-        listener.lost(++misses<3?"正在找盘":setup.ready()?"等棋盘恢复":"等棋盘清晰");
+    private void missing(){missing(null);}
+    private void missing(String detail){
+        confirm=unknown=null;offBoard=true;unconfirmedSince=-1;reviewGranted=false;
+        listener.lost(++misses<3?"正在找盘":detail!=null?detail:setup.ready()?"等棋盘恢复":"等棋盘清晰");
         retry(true,fastRetry());
     }
     void relocate(){
-        if(stopped||listener.away()||listener.dragging())return;
-        invalidate(true);offBoard=true;
+        if(stopped||listener.away())return;
+        invalidate(true);offBoard=manualRecovery=true;
         trusted=null;confirmedSource=-1;misses=0;
         timing.active(SystemClock.elapsedRealtime());
-        listener.moving();schedule(0);
+        // Wait for the dock to leave its old location. A short touch hold
+        // only delays the request; it must not silently cancel a rescan.
+        listener.moving();schedule(110);
     }
     private boolean sameGrid(Vision.Grid a,Vision.Grid b){
         return a==b||a!=null&&b!=null&&Math.abs(a.x0-b.x0)<1.6f&&Math.abs(a.y0-b.y0)<1.6f
@@ -198,9 +251,9 @@ final class PracticeSession {
             savedModel=frame.model;savedGrid=m.grid;savedBottom=m.bottom;
         }
         listener.located(m.grid);
-        vision.post(()->scanner.verified(frame.model));
+        vision.post(()->scanner.verified(frame.grid,frame.model));
         if(offBoard||misses>0)timing.active(SystemClock.elapsedRealtime());
-        misses=0;offBoard=false;unconfirmedSince=-1;
+        misses=0;manualRecovery=offBoard=false;unconfirmedSince=-1;reviewGranted=false;
     }
     private void publish(Match m,int source){
         long now=SystemClock.elapsedRealtime();
@@ -210,6 +263,7 @@ final class PracticeSession {
             if(changed&&m.bottom==trusted.bottom&&sameGrid(m.grid,trusted.grid))timing.moved(now);
             trusted=m;confirmedSource=source;timing.active(now);
         }
+        reference=trusted;referenceTurn=BoardTurn.color(trusted.red);observedAt=now;
         player=trusted.bottom;confirm=unknown=null;
         listener.steady(trusted);
     }
@@ -226,7 +280,7 @@ final class PracticeSession {
         long now=SystemClock.elapsedRealtime();
         if(unconfirmedSince<0)unconfirmedSince=now;
         if(now-unconfirmedSince>=1600){
-            confirm=null;offBoard=true;misses++;unconfirmedSince=now;
+            confirm=null;offBoard=true;misses++;unconfirmedSince=now;reviewGranted=false;
             listener.lost("等棋盘清晰");
             vision.post(scanner::recover);
             schedule(fastRetry());
@@ -245,52 +299,63 @@ final class PracticeSession {
             unsettled(false,timing.moving(SystemClock.elapsedRealtime(),offBoard));return;
         }
         if(state==PracticeProbe.SAME){
-            if(trusted==null||unknown!=null||offBoard){retry(false,fastRetry());return;}
-            unconfirmedSince=-1;
+            if(trusted==null||referenceTurn==BoardTurn.UNKNOWN||unknown!=null||offBoard){
+                retry(false,fastRetry());return;
+            }
+            unconfirmedSince=-1;reviewGranted=false;
             listener.steady(trusted);schedule(timing.steady(SystemClock.elapsedRealtime(),player==trusted.red));return;
         }
         Match m=new Match(frame.scan,savedBottom,frame.grid);
         boolean same=trusted!=null&&m.bottom==trusted.bottom&&Arrays.equals(m.board,trusted.board);
-        Match prior=unknown!=null?unknown:trusted;
-        if(prior!=null&&m.bottom==prior.bottom&&
-                (PracticeTurns.possibleLift(prior.board,prior.red,m.board,m.unsure)||
-                unknown!=null&&PracticeTurns.possibleLift(prior.board,!prior.red,m.board,m.unsure))){
+        Match prior=reference!=null&&reference.bottom==m.bottom?reference:null;
+        int known=prior==null?BoardTurn.UNKNOWN:referenceTurn;
+        long gap=SystemClock.elapsedRealtime()-observedAt;
+        if(prior!=null&&(PracticeTurns.possibleLift(prior.board,prior.red,m.board,m.unsure)||
+                known==BoardTurn.UNKNOWN&&PracticeTurns.possibleLift(prior.board,!prior.red,m.board,m.unsure))){
             confirm=null;unsettled(true,fastRetry());return;
         }
         if(state==PracticeProbe.RECHECK&&m.doubts()!=0){
             confirm=null;unsettled(true,fastRetry());return;
         }
-        if(!m.plausible()){missing();return;}
+        if(!m.plausible()){missing(m.doubts()>0?"棋子未读清":"局面待核对");return;}
         int source=-1;
         if(m.doubts()>0){
-            if(m.doubts()!=1||trusted==null||m.bottom!=trusted.bottom){missing();return;}
+            if(m.doubts()!=1||trusted==null||known==BoardTurn.UNKNOWN||m.bottom!=trusted.bottom){
+                missing("棋子未读清");return;
+            }
             if(same&&confirmedSource>=0&&m.unsure[confirmedSource])source=confirmedSource;
             else source=PracticeTurns.source(trusted.board,trusted.red,m.board,m.unsure);
             if(source<0){missing();return;}
             m.accept();
         }
         int mark=frame.mark!=null&&frame.mark.valid(m.board,m.bottom)?BoardTurn.color(frame.mark.red):BoardTurn.UNKNOWN;
-        int known=unknown!=null||trusted==null?BoardTurn.UNKNOWN:BoardTurn.color(trusted.red);
         int path=BoardTurn.after(prior==null?null:prior.board,known,m.board);
+        // An interruption may span a different line of play. Only a matching
+        // board or a unique legal transition has any historical vote. New,
+        // validated landing evidence takes precedence after a longer gap.
+        if(gap>2500&&mark!=BoardTurn.UNKNOWN&&(offBoard||manualRecovery||!same))path=BoardTurn.UNKNOWN;
         int turn=BoardTurn.infer(m.board,path,mark);
         if(turn==BoardTurn.INVALID){missing();return;}
         // A discontinuous position, newly learned skin or marker-based answer must
         // repeat on a second independent decode. Never publish a transitional frame.
         // A piece can still bounce after it lands. Two independent reads must
         // agree on the whole board and turn before such a change is accepted.
-        boolean verify=((offBoard||!same)&&state==PracticeProbe.RECHECK)||
+        boolean verify=manualRecovery||((offBoard||!same)&&state==PracticeProbe.RECHECK)||
                 source>=0&&!same||path==BoardTurn.UNKNOWN||frame.model!=savedModel||
                 !sameGrid(savedGrid,frame.grid)||trusted!=null&&m.bottom!=trusted.bottom;
         if(verify&&(confirm==null||confirmTurn!=turn||confirmSource!=source||confirmModel!=frame.model||!sameGrid(confirm.grid,frame.grid)||
                 confirm.bottom!=m.bottom||!Arrays.equals(confirm.board,m.board))){
             // Give a newly located candidate its second decode even if location
             // itself took longer than the motion recovery timeout.
-            if(confirm==null)unconfirmedSince=-1;
+            if(!reviewGranted){
+                reviewGranted=true;unconfirmedSince=-1;
+            }
             confirm=m;confirmTurn=turn;confirmModel=frame.model;confirmSource=source;
             unsettled(true,timing.review(SystemClock.elapsedRealtime()));return;
         }
         if(turn==BoardTurn.UNKNOWN){
             verified(frame,m);
+            reference=m;referenceTurn=BoardTurn.UNKNOWN;observedAt=SystemClock.elapsedRealtime();
             confirm=unknown=m;listener.uncertain(m.bottom);retry(false,200);return;
         }
         m.red=turn==BoardTurn.RED;

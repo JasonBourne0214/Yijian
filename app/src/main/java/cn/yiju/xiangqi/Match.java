@@ -5,6 +5,7 @@ import android.graphics.*;
 import android.net.Uri;
 import android.util.Base64;
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 final class Match {
@@ -36,6 +37,7 @@ final class Match {
         Vision.Grid locateLines(){return Locator.find(pixels,w,h);}
     }
     static final class Setup {
+        private static final String[] SLOTS={"sample","sample.1","sample.2"};
         final SharedPreferences prefs;
         final String title;
         final boolean jj;
@@ -78,31 +80,48 @@ final class Match {
                 .putFloat("y0",g.y0/h).putFloat("y1",g.y1/h).putBoolean("bottom",redBelow);
             if(model!=null){
                 String raw=Base64.encodeToString(model.save(),Base64.NO_WRAP);
-                String old=prefs.getString("sample",null), prev=prefs.getString("sample.1",null);
-                if(old!=null&&!old.equals(raw)){
-                    if(prev!=null&&!prev.equals(raw))e.putString("sample.2",prev);
-                    e.putString("sample.1",old);
+                if(!raw.equals(prefs.getString(SLOTS[0],null))){
+                    ArrayList<Vision.Model> bank=new ArrayList<>(Arrays.asList(models()));
+                    Vision.Model.remember(bank,model);
+                    e.putString(SLOTS[0],raw);
+                    for(int i=1;i<SLOTS.length;i++){
+                        String backup=i<bank.size()?Base64.encodeToString(bank.get(i).save(),Base64.NO_WRAP):null;
+                        e.putString(SLOTS[i],backup);
+                    }
                 }
-                e.putString("sample",raw);
             }
             e.apply();
+        }
+        // A quiet midgame can have too few visible grid lines to locate the
+        // board afresh. Recheck the user's geometry against the current image
+        // with each remembered skin, before relying on automatic location.
+        Match known(Shot s,AutoBoard.Finder finder){
+            Vision.Model[] bank=models();
+            Vision.Grid saved=savedGrid(s.w,s.h);
+            for(int pass=Vision.valid(saved,s.w,s.h)?0:1;pass<2;pass++){
+                for(Vision.Model model:bank){
+                    Vision.Grid g=pass==0?finder.recover(saved,model,0):finder.relocate(model);
+                    if(g==null)continue;
+                    Match m=read(s,g,bottom(),model);
+                    if(m.doubts()==0&&m.plausible())return m;
+                }
+            }
+            return null;
         }
         // Prefer calibrated geometry. Re-detect the board if the layout or
         // image aspect ratio changed. Never accept an impossible position.
         Match detect(Shot s) {
-            Match known=null,found=null;
-            try{known=read(s,grid(s),bottom());}catch(IllegalArgumentException ignored){}
-            if(known!=null && known.plausible() && known.doubts()==0)return known;
             // The one-shot command uses the same grid recovery and fallback
             // skins as continuous capture. Keep manual correction available
             // if no complete, legal board can be established.
             AutoBoard.Finder finder=new AutoBoard.Finder(s.pixels,s.w,s.h,jj);
-            for(Vision.Model sample:models()){
-                Vision.Grid located=finder.relocate(sample);
-                if(located!=null)return new Match(Vision.read(s.pixels,s.w,s.h,located,sample,jj),bottom(),located);
-            }
-            AutoBoard direct=finder.midgame();
+            Match known=known(s,finder),found=null;
+            if(known!=null)return known;
+            AutoBoard direct=finder.anchored(savedGrid(s.w,s.h));
+            if(direct==null)direct=finder.midgame();
             if(direct!=null)return new Match(direct.scan,direct.bottom,direct.grid);
+            try{known=read(s,grid(s),bottom());}catch(IllegalArgumentException ignored){}
+            if(known!=null && known.plausible() && known.doubts()==0)return known;
             Vision.Grid g=s.locateLines();
             if(g!=null)try{found=read(s,g,bottom());}catch(IllegalArgumentException ignored){}
             if(found!=null && (known==null || (found.plausible() && (!known.plausible()||found.doubts()<known.doubts()))))return found;
@@ -114,8 +133,8 @@ final class Match {
             return Vision.Model.load(Base64.decode(raw,Base64.DEFAULT));
         }
         Vision.Model[] models(){
-            java.util.ArrayList<Vision.Model> list=new java.util.ArrayList<>(3);
-            for(String name:new String[]{"sample","sample.1","sample.2"}){
+            ArrayList<Vision.Model> list=new ArrayList<>(SLOTS.length);
+            for(String name:SLOTS){
                 String raw=prefs.getString(name,null);
                 if(raw!=null)try{list.add(Vision.Model.load(Base64.decode(raw,Base64.DEFAULT)));}
                 catch(IllegalArgumentException ignored){}
@@ -123,8 +142,12 @@ final class Match {
             return list.toArray(new Vision.Model[0]);
         }
         Match read(Shot s,Vision.Grid g,boolean below){
-            Vision.Model m=model();
-            return new Match(Vision.read(s.pixels,s.w,s.h,g,m,jj),below,g);
+            return read(s,g,below,model());
+        }
+        private Match read(Shot s,Vision.Grid g,boolean below,Vision.Model model){
+            Vision.Scan scan=Vision.read(s.pixels,s.w,s.h,g,model,jj);
+            ColdBoard.resolve(s.pixels,s.w,s.h,g,jj,scan);
+            return new Match(scan,below,g);
         }
     }
 

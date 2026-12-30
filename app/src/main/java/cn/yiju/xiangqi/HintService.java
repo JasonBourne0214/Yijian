@@ -23,7 +23,7 @@ import static cn.yiju.xiangqi.UI.*;
 public final class HintService extends Service {
     static volatile boolean running;
     private static final String STOP="cn.yiju.xiangqi.STOP", CHANNEL="board";
-    private static final int FIRST=0, ALIGN=1, HINT=2;
+    private static final int FIRST=0, ALIGN=1, HINT=2, REJOIN=3;
     private static final int NORMAL=WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE |
         WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL;
     private final Handler handler=new Handler(Looper.getMainLooper());
@@ -48,7 +48,7 @@ public final class HintService extends Service {
     private DockHandle fold;
     private TextView more,relocate;
     private volatile DockHandle.Mark handleMark;
-    private boolean contentHidden;
+    private boolean contentHidden,canAlign,alignable;
     private int lossMoves;
     private long lossSince=-1,lastPark=-10000;
     static final String LOOKS="cn.yiju.xiangqi.LOOKS";
@@ -239,6 +239,11 @@ public final class HintService extends Service {
         }
         choices.setVisibility(View.GONE);bar.addView(choices);
         rest=ui.txt("",13,MUTED,true);rest.setGravity(Gravity.CENTER);
+        rest.setOnClickListener(v->{
+            if(!canAlign||practice==null||busy||awayFromBoard()||editor!=null||sheet!=null)return;
+            stopPractice("对齐中局");
+            capture(REJOIN);
+        });
         bar.addView(rest,M,ui.d(50));
         menu=ui.col();ui.pad(menu,1,3);
         LinearLayout actions=ui.row();
@@ -275,9 +280,13 @@ public final class HintService extends Service {
         boolean cards=level==3&&displayed!=null&&!hide;
         choices.setVisibility(cards?View.VISIBLE:View.GONE);
         rest.setVisibility(level==3&&!cards?View.VISIBLE:View.GONE);
+        boolean delayed=looking&&lossSince>=0&&SystemClock.elapsedRealtime()-lossSince>4500;
+        canAlign=delayed&&practice!=null&&alignable;
+        rest.setClickable(canAlign);
+        rest.setTextColor(canAlign?DARK:MUTED);
         rest.setText(practice==null&&displayed==null&&!busy?"已暂停支招":
-                unknownTurn?"等待下一步，或确认轮到自己":looking&&lossSince>=0&&SystemClock.elapsedRealtime()-lossSince>4500?
-                "仍未识别？可在设置里导入开局图":practice!=null&&(!settled||positionNow==null)?"等待清晰棋盘":
+                unknownTurn?"已读清棋盘，等下一步自动判定":canAlign?"点这里对齐当前中局":
+                delayed&&!alignable?"画面未更新，可结束共享后重开":practice!=null&&(!settled||positionNow==null)?"等待清晰棋盘":
                 hide?"先想后看 · 走法已隐藏":"正在分析局面");
     }
     private void modeChanged(){
@@ -391,8 +400,9 @@ public final class HintService extends Service {
         ++serial;if(search!=null){search.cancel();search=null;}
         clearReview();forecast.clear();readyHint=null;positionNow=last=null;
         settled=shown=unknownTurn=looking=revealed=false;clearArrow();
-        if(bar.overlapsBoard())bar.seekingBoard();
-        lossMoves=0;lossSince=-1;handleMark=null;
+        // After a viewport change, our last board bounds may be stale.
+        parkDock();
+        lossMoves=0;lossSince=-1;
         practice.relocate();
     }
     private void placeDock(Vision.Grid grid){
@@ -404,6 +414,11 @@ public final class HintService extends Service {
     }
     private void parkDock(){
         handleMark=null;
+        if(level>1&&!bar.fitsBesideBoard()&&menu.getVisibility()!=View.VISIBLE){
+            // Temporary compact mode on short displays. Do not replace the
+            // user's preferred expansion level or pause the analysis.
+            level--;rising=true;applySize();
+        }
         lastPark=SystemClock.elapsedRealtime();
         bar.seekingBoard();
         holdUntil=lastPark+90;
@@ -418,7 +433,9 @@ public final class HintService extends Service {
         if(lossSince<0)lossSince=now;
         // If no grid exists yet the handle cannot tell us which squares
         // it covers. Try each edge once, never oscillate on a loading screen.
-        if(!"等画面".equals(why)&&bar.overlapsBoard()&&lossMoves<2&&
+        alignable=!"等画面".equals(why);
+        if(alignable&&!"识别较慢".equals(why)&&lossMoves<2&&
+                (bar.overlapsBoard()||now-lossSince>1800)&&
                 now-lossSince>900+lossMoves*1800&&now-lastPark>1300){
             lossMoves++;parkDock();
         }
@@ -548,6 +565,7 @@ public final class HintService extends Service {
     private void practiceFrame(Match position){
         if(practice==null||closed||editor!=null)return;
         placeDock(position.grid);
+        canAlign=false;
         // A verified skin or screen change can move the grid without changing
         // the game. Re-anchor a current hint instead of starting a new search.
         if(positionNow!=null&&position!=positionNow&&position.bottom==positionNow.bottom&&
@@ -560,6 +578,7 @@ public final class HintService extends Service {
         red=position.bottom;unknownTurn=looking=false;
         boolean restore=!settled;
         settled=true;
+        if(restore)refreshDock();
         if(changed){
             rememberOpponent(position);
             if(search!=null){search.cancel();search=null;}
@@ -659,6 +678,13 @@ public final class HintService extends Service {
         if(display!=null)try{display.setSurface(null);}catch(RuntimeException ignored){}
         if(reader!=null){reader.close();reader=null;}
     }
+    private void captureFailed(int kind,String why){
+        message(why);
+        if(kind==REJOIN){
+            Toast.makeText(this,why,Toast.LENGTH_SHORT).show();
+            startPractice();
+        }
+    }
     private void attach(int kind,int ticket){
         if(closed||ticket!=serial)return;
         try{
@@ -685,7 +711,7 @@ public final class HintService extends Service {
                     image=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
                     image.copyPixelsFromBuffer(src);
                 }catch(RuntimeException|OutOfMemoryError ex){
-                    detach();message("未读到画面");return;
+                    detach();captureFailed(kind,"未读到画面");return;
                 }
                 detach();
                 info.setText("正在识别…");
@@ -696,9 +722,9 @@ public final class HintService extends Service {
             },handler);
             display.setSurface(reader.getSurface());
             handler.postDelayed(()->{
-                if(ticket==serial&&reader!=null&&!closed){detach();message("超时，请重试");}
+                if(ticket==serial&&reader!=null&&!closed){detach();captureFailed(kind,"超时，请重试");}
             },3500);
-        }catch(RuntimeException|OutOfMemoryError e){detach();message("截屏失败");}
+        }catch(RuntimeException|OutOfMemoryError e){detach();captureFailed(kind,"截屏失败");}
     }
     private void post(int ticket,Runnable run){
         handler.post(()->{if(!closed&&ticket==serial)run.run();});
@@ -706,6 +732,13 @@ public final class HintService extends Service {
     private void process(Bitmap bitmap,int kind,int ticket){
         try{
             Match.Shot shot=new Match.Shot(bitmap);
+            if(kind==REJOIN){
+                post(ticket,()->openSheet(new AlignPanel(ui.c,shot,false,true,true,
+                    ()->{cancel();startPractice();},m->{
+                        dismiss(sheet);sheet=null;idle();startPractice();
+                    })));
+                return;
+            }
             if(kind!=HINT){post(ticket,()->align(shot,kind==FIRST));return;}
             Match m=setup.detect(shot);
             if(m==null){post(ticket,()->{last=null;align(shot,false);});return;}
@@ -719,6 +752,7 @@ public final class HintService extends Service {
                 else compute(m,ticket);
             });
         }catch(RuntimeException|OutOfMemoryError e){
+            if(kind==REJOIN){post(ticket,()->captureFailed(kind,"请显示完整竖屏棋盘"));return;}
             post(ticket,()->{last=null;if(level==1)setLevel(2);adjust.setVisibility(View.VISIBLE);message("请检查棋盘位置");menu.setVisibility(View.VISIBLE);
                 single.setVisibility(setup.ready()?View.VISIBLE:View.GONE);
                 reframe.setVisibility(setup.ready()?View.VISIBLE:View.GONE);check.setVisibility(View.GONE);});
